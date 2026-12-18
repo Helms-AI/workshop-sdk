@@ -1,0 +1,37 @@
+// swift-tools-version: 6.0
+// Generated from release.json by tools/release.py.
+import PackageDescription
+
+let package = Package(
+    name: "WorkshopSDK",
+    platforms: [.macOS(.v14)],
+    products: [
+        .library(name: "UIBase", targets: ["UIBase"]),
+        .library(name: "WorkshopTheme", targets: ["WorkshopTheme"]),
+        .library(name: "SPIKernel", targets: ["SPIKernel"]),
+        .library(name: "WorkshopContracts", targets: ["WorkshopContracts"]),
+        .library(name: "WorkshopUI", targets: ["WorkshopUI"]),
+        .library(name: "WorkshopPanels", targets: ["WorkshopPanels"]),
+        .library(name: "WorkshopKit", targets: ["WorkshopKit"]),
+        .library(name: "WorkshopMCP", targets: ["WorkshopMCP"]),
+    ],
+    targets: [
+        .target(name: "UIBase", dependencies: [], path: "packages/ui-base/Sources/UIBase"),
+        .testTarget(name: "UIBaseTests", dependencies: ["UIBase"], path: "packages/ui-base/Tests/UIBaseTests"),
+        .target(name: "WorkshopTheme", dependencies: [], path: "packages/workshop-theme/Sources/WorkshopTheme"),
+        .testTarget(name: "WorkshopThemeTests", dependencies: ["WorkshopTheme"], path: "packages/workshop-theme/Tests/WorkshopThemeTests"),
+        .target(name: "SPIKernel", dependencies: [], path: "packages/spi-kernel/Sources/SPIKernel"),
+        .testTarget(name: "SPIKernelTests", dependencies: ["SPIKernel"], path: "packages/spi-kernel/Tests/SPIKernelTests"),
+        .target(name: "WorkshopContracts", dependencies: ["WorkshopTheme"], path: "packages/workshop-contracts/Sources/WorkshopContracts"),
+        .testTarget(name: "WorkshopContractsTests", dependencies: ["WorkshopContracts", "WorkshopTheme"], path: "packages/workshop-contracts/Tests/WorkshopContractsTests"),
+        .target(name: "WorkshopUI", dependencies: ["UIBase", "WorkshopTheme"], path: "packages/workshop-ui/Sources/WorkshopUI"),
+        .testTarget(name: "WorkshopUITests", dependencies: ["WorkshopUI", "UIBase", "WorkshopTheme"], path: "packages/workshop-ui/Tests/WorkshopUITests"),
+        .target(name: "WorkshopPanels", dependencies: ["UIBase", "WorkshopTheme", "WorkshopUI", "WorkshopContracts"], path: "packages/workshop-panels/Sources/WorkshopPanels"),
+        .testTarget(name: "WorkshopPanelsTests", dependencies: ["WorkshopPanels", "UIBase", "WorkshopTheme", "WorkshopUI", "WorkshopContracts"], path: "packages/workshop-panels/Tests/WorkshopPanelsTests"),
+        .target(name: "WorkshopKit", dependencies: ["WorkshopContracts", "WorkshopTheme"], path: "packages/workshop-kit/Sources/WorkshopKit"),
+        .testTarget(name: "WorkshopKitTests", dependencies: ["WorkshopKit", "WorkshopContracts", "WorkshopTheme"], path: "packages/workshop-kit/Tests/WorkshopKitTests"),
+        .target(name: "WorkshopMCP", dependencies: [], path: "packages/workshop-kit/Sources/WorkshopMCP"),
+        .testTarget(name: "WorkshopMCPTests", dependencies: ["WorkshopMCP"], path: "packages/workshop-kit/Tests/WorkshopMCPTests"),
+    ],
+    swiftLanguageModes: [.v6]
+)

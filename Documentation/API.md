@@ -1,0 +1,52 @@
+# Authoring with Workshop SDK
+
+The SwiftPM identity is `workshop-sdk`. Each library has the same module and product name. Select products individually. The root manifest builds directly from the package directories, so an external dependency never needs a second source checkout.
+
+| Library | Use | Direct SDK dependencies |
+| --- | --- | --- |
+| UIBase | Component descriptors, paging, layout state, injected clipboard | None |
+| WorkshopTheme | Resolved colors, spacing, typography and SwiftUI environment values | None |
+| SPIKernel | Version selection, wire types and injected ports | None |
+| WorkshopContracts | Requests, replies, contributions and immutable inspection values | WorkshopTheme |
+| WorkshopUI | SwiftUI primitives, composition, streaming and docking layouts | UIBase, WorkshopTheme |
+| WorkshopPanels | Views for declarative panels and search | UIBase, WorkshopTheme, WorkshopUI, WorkshopContracts |
+| WorkshopKit | Panel builders, typed publications, draft validation and command data | WorkshopContracts, WorkshopTheme |
+| WorkshopMCP | In-memory JSON-RPC authoring sessions | None |
+
+The [release definition](../release.json) is the machine-readable dependency inventory. Frameworks come from Apple's SDK. Swift Testing is used only by tests. No external fonts, theme packages, scripts or plugin executables need to be installed. The Swift theme constants include Helms AI's generated values under the SDK license.
+
+## Start with a panel
+
+[PanelExample](../Examples/Sources/PanelExample/main.swift) builds a section, encodes and decodes it, then checks a slot. Assign unique IDs within one document and increment the revision when its content changes. Check `PluginPanel.valid` and `accepts(_:)` before processing an event. Keep state in your own provider. Consumers receive a document, never a native callback.
+
+## Publish a contract
+
+[ProviderExample](../Examples/Sources/ProviderExample/main.swift) pairs an `ExtensionPoint<String, Int>` with a main-actor handler. The publication checks the operation, contract and request ID before calling the handler. It echoes the ID in the reply. The sample rejects a delete request. See the [request fixture](../Fixtures/request.json) and [wire schema](../Schemas/request.schema.json).
+
+Use `SpiContainer(providers:pins:transport:)` to supply an immutable catalog. Pins associate a contract ID with a provider ID. The default transport can return explicitly injected static values. An unavailable provider or unsupported transport cannot start a process. Treat fallback presentation data and capability descriptors as untrusted until the consuming product has independently authorized the requested operation.
+
+A local policy simulation can report an allow decision. It cannot issue a grant. An invitation structure check cannot establish the signature or identity of the issuer. Verify both independently in the consuming product.
+
+## Contribute a command
+
+[CommandExample](../Examples/Sources/CommandExample/main.swift) turns a bounded expression into a checked `ProjectCommand`. The result proposes an ordered set of distinct steps. A consuming product decides which ones to offer. See the [command fixture](../Fixtures/command.json) and [schema](../Schemas/command.schema.json).
+
+## Test an MCP session
+
+```swift
+import WorkshopMCP
+
+struct Input: Decodable, Sendable { let title: String }
+struct Output: Encodable, Sendable { let count: Int }
+
+@MainActor func makeSession() throws -> AuthoringServer {
+    let tool = try AuthoringTool(name: "count", description: "Count characters", required: ["title"]) {
+        (input: Input) in Output(count: input.title.count)
+    }
+    return try AuthoringServer(name: "Example", version: "1", tools: [tool])
+}
+```
+
+Pass a complete JSON-RPC frame to `receive(_:)` per call. Initialize and send the initialized notification before listing or calling tools. Use a new server for each test. Required and optional fields are strings. Typed handlers return objects and can throw `AuthoringIssue.unavailable`. No connection, routing table, or state persists across sessions. [Session tests](../packages/workshop-kit/Tests/WorkshopMCPTests/AuthoringServerTests.swift) include failure frames.
+
+[API.txt](../API.txt) records compiler-visible declarations and conformance relationships used for compatibility checks. Its SHA-256 is available as `WorkshopSDKRelease.interfaceDigest` and in [preview.json](../preview.json).
