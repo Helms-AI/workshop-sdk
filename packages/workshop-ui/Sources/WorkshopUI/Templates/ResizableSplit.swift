@@ -75,18 +75,12 @@ public struct ResizeDivider: InspectableComponent {
         let isDragging = dragState.wrappedValue != 0
         let isActive = isHovering || isFocused || isDragging
 
-        ZStack {
-            if isDragging {
-                Rectangle()
-                    .fill(theme.color(\.accentSoft))
-                    .frame(width: max(theme.space.s1_5, 6))
-            }
-            Rectangle()
-                .fill(theme.color(isActive ? \.accent : \.line200))
-                .frame(width: isDragging ? 2.5 : (isActive ? 2 : Metrics.hairline))
-        }
-        .frame(width: max(theme.space.s2, 9))
-        .contentShape(Rectangle())
+        Rectangle()
+            .fill(theme.color(isActive ? \.accent : \.line200))
+            .frame(width: isDragging ? 2.5 : (isActive ? 2 : Metrics.hairline))
+            .frame(width: max(theme.space.s2, 9))
+            .background(isDragging ? theme.color(\.accentSoft) : .clear)
+            .contentShape(Rectangle())
         .animation(isDragging ? nil : theme.animation(\.fast, reduceMotion: reduceMotion), value: isActive)
         .onHover { isHovering = $0 }
         .workshopCursor(.resizeLeftRight)

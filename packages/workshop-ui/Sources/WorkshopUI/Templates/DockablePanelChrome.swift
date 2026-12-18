@@ -743,12 +743,7 @@ public struct DockableWorkspaceHost<
                     updateHover(edge: dockEdge, tab: true)
                 }
                 .help("Hover or click to open \(tab.title)")
-                .onHover { hovering in
-                    if hovering {
-                        onSelect?(tab.id)
-                    }
-                    updateHover(edge: dockEdge, tab: hovering)
-                }
+                .onHover { if $0 { onSelect?(tab.id) }; updateHover(edge: dockEdge, tab: $0) }
             }
             Spacer(minLength: 0)
         }
@@ -791,12 +786,7 @@ public struct DockableWorkspaceHost<
                 .workshopCursor(.pointingHand)
                 .help("Hover or click to open \(tab.title)")
                 .accessibilityLabel("Preview \(tab.title)")
-                .onHover { hovering in
-                    if hovering {
-                        onSelect?(tab.id)
-                    }
-                    updateHover(edge: .bottom, tab: hovering)
-                }
+                .onHover { if $0 { onSelect?(tab.id) }; updateHover(edge: .bottom, tab: $0) }
             }
         }
         .frame(maxWidth: .infinity)
@@ -904,24 +894,16 @@ public struct DockableWorkspaceHost<
             let edge: DockLocation = isLeading ? .leading : .trailing
             let isDragging = isLeading ? (leadingDragStart != nil) : (trailingDragStart != nil)
             let isHovered = hoveredDivider == edge
-            ZStack {
-                if isDragging {
-                    Rectangle()
-                        .fill(theme.color(\.accentSoft))
-                        .frame(width: theme.space.s1_5)
-                }
-                Rectangle()
-                    .fill(theme.color((isDragging || isHovered) ? \.accent : \.line200))
-                    .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
-                    .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
-            }
-            .frame(width: theme.space.s1_5)
-            .contentShape(Rectangle())
-            .frame(maxHeight: .infinity)
-            .onHover { inside in
-                hoveredDivider = inside ? edge : (hoveredDivider == edge ? nil : hoveredDivider)
-            }
-            .workshopCursor(.resizeLeftRight)
+            Rectangle()
+                .fill(theme.color((isDragging || isHovered) ? \.accent : \.line200))
+                .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
+                .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
+                .frame(width: theme.space.s1_5)
+                .background(isDragging ? theme.color(\.accentSoft) : .clear)
+                .contentShape(Rectangle())
+                .frame(maxHeight: .infinity)
+                .onHover { hoveredDivider = $0 ? edge : (hoveredDivider == edge ? nil : hoveredDivider) }
+                .workshopCursor(.resizeLeftRight)
             .gesture(
                 DragGesture(minimumDistance: 1, coordinateSpace: .global)
                     .onChanged { value in
@@ -975,24 +957,16 @@ public struct DockableWorkspaceHost<
         if let onResize {
             let isDragging = bottomDragStart != nil
             let isHovered = hoveredDivider == .bottom
-            ZStack {
-                if isDragging {
-                    Rectangle()
-                        .fill(theme.color(\.accentSoft))
-                        .frame(height: theme.space.s1_5)
-                }
-                Rectangle()
-                    .fill(theme.color((isDragging || isHovered) ? \.accent : \.line200))
-                    .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
-                    .frame(height: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
-            }
-            .frame(height: theme.space.s1_5)
-            .contentShape(Rectangle())
-            .frame(maxWidth: .infinity)
-            .onHover { inside in
-                hoveredDivider = inside ? .bottom : (hoveredDivider == .bottom ? nil : hoveredDivider)
-            }
-            .workshopCursor(.resizeUpDown)
+            Rectangle()
+                .fill(theme.color((isDragging || isHovered) ? \.accent : \.line200))
+                .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
+                .frame(height: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
+                .frame(height: theme.space.s1_5)
+                .background(isDragging ? theme.color(\.accentSoft) : .clear)
+                .contentShape(Rectangle())
+                .frame(maxWidth: .infinity)
+                .onHover { hoveredDivider = $0 ? .bottom : (hoveredDivider == .bottom ? nil : hoveredDivider) }
+                .workshopCursor(.resizeUpDown)
             .gesture(
                 DragGesture(minimumDistance: 1, coordinateSpace: .global)
                     .onChanged { value in

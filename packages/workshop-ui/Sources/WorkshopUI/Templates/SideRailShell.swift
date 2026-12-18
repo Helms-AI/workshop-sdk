@@ -264,19 +264,13 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
         let isDragging = edge == .leading ? leadingDragStart != nil : trailingDragStart != nil
         let isHovered = edge == .leading ? hoveringLeadingResize : hoveringTrailingResize
 
-        return ZStack {
-            if isDragging {
-                Rectangle()
-                    .fill(theme.color(\.accentSoft))
-                    .frame(width: theme.space.s1_5)
-            }
-            Rectangle()
-                .fill(theme.color(isDragging ? \.accent : (isHovered ? \.accent : \.line200)))
-                .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
-                .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
-        }
-        .frame(width: max(theme.space.s2, 8))
-        .contentShape(Rectangle())
+        return Rectangle()
+            .fill(theme.color((isDragging || isHovered) ? \.accent : \.line200))
+            .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
+            .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
+            .frame(width: max(theme.space.s2, 8))
+            .background(isDragging ? theme.color(\.accentSoft) : .clear)
+            .contentShape(Rectangle())
         .frame(maxHeight: .infinity)
         .gesture(
             DragGesture(minimumDistance: 1)
