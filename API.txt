@@ -9354,6 +9354,11 @@ WorkshopUI | WorkshopUI.DisclosureSection conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.DisclosureSection conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.DisclosureSection conformsTo SwiftUI.View
 WorkshopUI | WorkshopUI.DisclosureSection conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.DockEdgeTabItem conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.DockEdgeTabItem conformsTo Swift.Hashable
+WorkshopUI | WorkshopUI.DockEdgeTabItem conformsTo Swift.Identifiable
+WorkshopUI | WorkshopUI.DockEdgeTabItem conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.DockEdgeTabItem conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.DockPaneGroup conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.DockPaneGroup conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.DockPaneGroup conformsTo SwiftUI.View
@@ -9743,6 +9748,12 @@ WorkshopUI | WorkshopUI.WorkedSteps conformsTo UIBase.InspectableComponent
 WorkshopUI | WorkshopUI.WorkshopButtonStyle conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.WorkshopButtonStyle conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.WorkshopButtonStyle conformsTo SwiftUI.ButtonStyle
+WorkshopUI | WorkshopUI.WorkshopCursor conformsTo Swift.CaseIterable
+WorkshopUI | WorkshopUI.WorkshopCursor conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.WorkshopCursor conformsTo Swift.Hashable
+WorkshopUI | WorkshopUI.WorkshopCursor conformsTo Swift.RawRepresentable
+WorkshopUI | WorkshopUI.WorkshopCursor conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.WorkshopCursor conformsTo Swift.SendableMetatype
 WorkshopUI.ADEDockModeMemory | struct ADEDockModeMemory<Mode> where Mode : Equatable, Mode : Sendable
 WorkshopUI.ADEDockModeMemory.init() | init()
 WorkshopUI.ADEDockModeMemory.remember(_:) | mutating func remember(_ mode: Mode)
@@ -9923,6 +9934,11 @@ WorkshopUI.DisclosureSection.componentBody | @MainActor var componentBody: some 
 WorkshopUI.DisclosureSection.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
 WorkshopUI.DisclosureSection.init(_:isExpanded:content:) | @MainActor init(_ title: String, isExpanded: Binding<Bool>, @ViewBuilder content: () -> Content)
 WorkshopUI.DisclosureSection.init(_:isExpanded:trailing:content:) | @MainActor init(_ title: String, isExpanded: Binding<Bool>, @ViewBuilder trailing: () -> Trailing, @ViewBuilder content: () -> Content)
+WorkshopUI.DockEdgeTabItem | struct DockEdgeTabItem
+WorkshopUI.DockEdgeTabItem.id | let id: String
+WorkshopUI.DockEdgeTabItem.init(id:title:isSelected:) | init(id: String, title: String, isSelected: Bool = false)
+WorkshopUI.DockEdgeTabItem.isSelected | let isSelected: Bool
+WorkshopUI.DockEdgeTabItem.title | let title: String
 WorkshopUI.DockPaneGroup | @MainActor struct DockPaneGroup<ID, Content> where ID : Hashable, ID : Sendable, Content : View
 WorkshopUI.DockPaneGroup.componentBody | @MainActor var componentBody: some View { get }
 WorkshopUI.DockPaneGroup.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
@@ -9946,8 +9962,8 @@ WorkshopUI.DockableWorkspaceHost.bottomHeight | @MainActor let bottomHeight: Dou
 WorkshopUI.DockableWorkspaceHost.bottomPinned | @MainActor let bottomPinned: Bool
 WorkshopUI.DockableWorkspaceHost.componentBody | @MainActor var componentBody: some View { get }
 WorkshopUI.DockableWorkspaceHost.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
-WorkshopUI.DockableWorkspaceHost.init(leadingWidth:trailingWidth:bottomHeight:minCenterWidth:leadingPinned:trailingPinned:bottomPinned:leadingTabTitle:trailingTabTitle:bottomTabTitle:preferTrailing:onRevealSide:onResizeLeading:onResizeTrailing:onResizeBottom:main:leading:trailing:bottom:) | @MainActor init(leadingWidth: Double? = nil, trailingWidth: Double? = nil, bottomHeight: Double? = nil, minCenterWidth: Double = 480, leadingPinned: Bool = true, trailingPinned: Bool = true, bottomPinned: Bool = true, leadingTabTitle: String = "Left dock", trailingTabTitle: String = "Right dock", bottomTabTitle: String = "Bottom dock", preferTrailing: Bool = false, onRevealSide: (@MainActor @Sendable (DockLocation) -> Void)? = nil, onResizeLeading: ((Double) -> Void)? = nil, onResizeTrailing: ((Double) -> Void)? = nil, onResizeBottom: ((Double) -> Void)? = nil, @ViewBuilder main: () -> Main, @ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing, @ViewBuilder bottom: () -> Bottom)
-WorkshopUI.DockableWorkspaceHost.init(leadingWidth:trailingWidth:bottomHeight:minCenterWidth:leadingPinned:trailingPinned:bottomPinned:leadingTabTitle:trailingTabTitle:bottomTabTitle:preferTrailing:onRevealSide:onResizeLeading:onResizeTrailing:onResizeBottom:main:leading:trailing:bottom:floating:) | @MainActor init(leadingWidth: Double? = nil, trailingWidth: Double? = nil, bottomHeight: Double? = nil, minCenterWidth: Double = 480, leadingPinned: Bool = true, trailingPinned: Bool = true, bottomPinned: Bool = true, leadingTabTitle: String = "Left dock", trailingTabTitle: String = "Right dock", bottomTabTitle: String = "Bottom dock", preferTrailing: Bool = false, onRevealSide: (@MainActor @Sendable (DockLocation) -> Void)? = nil, onResizeLeading: ((Double) -> Void)? = nil, onResizeTrailing: ((Double) -> Void)? = nil, onResizeBottom: ((Double) -> Void)? = nil, @ViewBuilder main: () -> Main, @ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing, @ViewBuilder bottom: () -> Bottom, @ViewBuilder floating: () -> Floating)
+WorkshopUI.DockableWorkspaceHost.init(leadingWidth:trailingWidth:bottomHeight:minCenterWidth:leadingPinned:trailingPinned:bottomPinned:leadingTabTitle:trailingTabTitle:bottomTabTitle:leadingEdgeTabs:trailingEdgeTabs:bottomEdgeTabs:onSelectLeadingTab:onSelectTrailingTab:onSelectBottomTab:preferTrailing:onRevealSide:onResizeLeading:onResizeTrailing:onResizeBottom:main:leading:trailing:bottom:) | @MainActor init(leadingWidth: Double? = nil, trailingWidth: Double? = nil, bottomHeight: Double? = nil, minCenterWidth: Double = 480, leadingPinned: Bool = true, trailingPinned: Bool = true, bottomPinned: Bool = true, leadingTabTitle: String = "Left dock", trailingTabTitle: String = "Right dock", bottomTabTitle: String = "Bottom dock", leadingEdgeTabs: [DockEdgeTabItem] = [], trailingEdgeTabs: [DockEdgeTabItem] = [], bottomEdgeTabs: [DockEdgeTabItem] = [], onSelectLeadingTab: (@MainActor @Sendable (String) -> Void)? = nil, onSelectTrailingTab: (@MainActor @Sendable (String) -> Void)? = nil, onSelectBottomTab: (@MainActor @Sendable (String) -> Void)? = nil, preferTrailing: Bool = false, onRevealSide: (@MainActor @Sendable (DockLocation) -> Void)? = nil, onResizeLeading: ((Double) -> Void)? = nil, onResizeTrailing: ((Double) -> Void)? = nil, onResizeBottom: ((Double) -> Void)? = nil, @ViewBuilder main: () -> Main, @ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing, @ViewBuilder bottom: () -> Bottom)
+WorkshopUI.DockableWorkspaceHost.init(leadingWidth:trailingWidth:bottomHeight:minCenterWidth:leadingPinned:trailingPinned:bottomPinned:leadingTabTitle:trailingTabTitle:bottomTabTitle:leadingEdgeTabs:trailingEdgeTabs:bottomEdgeTabs:onSelectLeadingTab:onSelectTrailingTab:onSelectBottomTab:preferTrailing:onRevealSide:onResizeLeading:onResizeTrailing:onResizeBottom:main:leading:trailing:bottom:floating:) | @MainActor init(leadingWidth: Double? = nil, trailingWidth: Double? = nil, bottomHeight: Double? = nil, minCenterWidth: Double = 480, leadingPinned: Bool = true, trailingPinned: Bool = true, bottomPinned: Bool = true, leadingTabTitle: String = "Left dock", trailingTabTitle: String = "Right dock", bottomTabTitle: String = "Bottom dock", leadingEdgeTabs: [DockEdgeTabItem] = [], trailingEdgeTabs: [DockEdgeTabItem] = [], bottomEdgeTabs: [DockEdgeTabItem] = [], onSelectLeadingTab: (@MainActor @Sendable (String) -> Void)? = nil, onSelectTrailingTab: (@MainActor @Sendable (String) -> Void)? = nil, onSelectBottomTab: (@MainActor @Sendable (String) -> Void)? = nil, preferTrailing: Bool = false, onRevealSide: (@MainActor @Sendable (DockLocation) -> Void)? = nil, onResizeLeading: ((Double) -> Void)? = nil, onResizeTrailing: ((Double) -> Void)? = nil, onResizeBottom: ((Double) -> Void)? = nil, @ViewBuilder main: () -> Main, @ViewBuilder leading: () -> Leading, @ViewBuilder trailing: () -> Trailing, @ViewBuilder bottom: () -> Bottom, @ViewBuilder floating: () -> Floating)
 WorkshopUI.DockableWorkspaceHost.leadingPinned | @MainActor let leadingPinned: Bool
 WorkshopUI.DockableWorkspaceHost.leadingWidth | @MainActor let leadingWidth: Double?
 WorkshopUI.DockableWorkspaceHost.minCenterWidth | @MainActor let minCenterWidth: Double
@@ -10547,6 +10563,8 @@ WorkshopUI.View.surface(_:border:radius:dashed:) | @MainActor func surface(_ rol
 
 WorkshopUI.View.surfaceBorder(_:dashed:) | @MainActor func surfaceBorder(_ color: ThemeColor, dashed: Bool = false) -> some View
 
+WorkshopUI.View.workshopCursor(_:active:) | @MainActor func workshopCursor(_ cursor: WorkshopCursor, active: Bool = true) -> some View
+
 WorkshopUI.WindowShell | @MainActor struct WindowShell<Bar, Content, Footer> where Bar : View, Content : View, Footer : View
 WorkshopUI.WindowShell.body | @MainActor var body: some View { get }
 WorkshopUI.WindowShell.componentBody | @MainActor var componentBody: some View { get }
@@ -10600,3 +10618,14 @@ WorkshopUI.WorkshopButtonStyle.makeBody(configuration:) | @MainActor func makeBo
 
 WorkshopUI.WorkshopButtonStyle.size | @MainActor let size: ButtonSize
 WorkshopUI.WorkshopButtonStyle.variant | @MainActor let variant: ButtonVariant
+WorkshopUI.WorkshopCursor | enum WorkshopCursor
+WorkshopUI.WorkshopCursor.arrow | case arrow
+WorkshopUI.WorkshopCursor.closedHand | case closedHand
+WorkshopUI.WorkshopCursor.iBeam | case iBeam
+WorkshopUI.WorkshopCursor.init(rawValue:) | init?(rawValue: String)
+WorkshopUI.WorkshopCursor.nsCursor | @MainActor var nsCursor: NSCursor { get }
+WorkshopUI.WorkshopCursor.openHand | case openHand
+WorkshopUI.WorkshopCursor.pointerStyle | var pointerStyle: PointerStyle { get }
+WorkshopUI.WorkshopCursor.pointingHand | case pointingHand
+WorkshopUI.WorkshopCursor.resizeLeftRight | case resizeLeftRight
+WorkshopUI.WorkshopCursor.resizeUpDown | case resizeUpDown
