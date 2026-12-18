@@ -3,5 +3,16 @@
   "ceilingPercent": 95,
   "stepBasisPoints": 50,
   "stepUnits": 10,
-  "baseline": {}
+  "baseline": {
+    "lines": {
+      "covered": 27185,
+      "total": 28184
+    },
+    "statements": null,
+    "functions": {
+      "covered": 3407,
+      "total": 3677
+    },
+    "branches": null
+  }
 }
