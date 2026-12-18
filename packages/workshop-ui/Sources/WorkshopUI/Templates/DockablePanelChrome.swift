@@ -572,88 +572,67 @@ public struct DockableWorkspaceHost<
                 // and overlays stay warm without tearing down live panel subtrees on every peek.
                 .overlay(alignment: .leading) {
                     if layout.showsLeadingUnpinnedTab {
-                        HStack(spacing: 0) {
-                            leading
-                                .frame(width: layout.leadingOverlayWidth)
-                                .frame(maxHeight: .infinity)
-                                .clipped()
-                            verticalDivider(
-                                currentWidth: layout.leadingOverlayWidth,
-                                isLeading: true,
-                                onResize: onResizeLeading
-                            )
+                        unpinnedOverlay(
+                            edge: .leading,
+                            isShown: leadingOverlayShown,
+                            inset: EdgeInsets(top: 0, leading: theme.size.control, bottom: 0, trailing: 0),
+                            shadowOffset: CGSize(width: 4, height: 0)
+                        ) {
+                            HStack(spacing: 0) {
+                                leading
+                                    .frame(width: layout.leadingOverlayWidth)
+                                    .frame(maxHeight: .infinity)
+                                    .clipped()
+                                verticalDivider(
+                                    currentWidth: layout.leadingOverlayWidth,
+                                    isLeading: true,
+                                    onResize: onResizeLeading
+                                )
+                            }
                         }
-                        .background {
-                            Rectangle()
-                                .fill(theme.color(\.bg100))
-                                .shadow(color: .black.opacity(0.28), radius: 14, x: 4, y: 0)
-                        }
-                        .onHover { hovering in
-                            guard leadingOverlayShown || !hovering else { return }
-                            updateHover(edge: .leading, panel: hovering)
-                        }
-                        .padding(.leading, theme.size.control)
-                        .opacity(leadingOverlayShown ? 1 : 0)
-                        .allowsHitTesting(leadingOverlayShown)
-                        .accessibilityHidden(!leadingOverlayShown)
-                        .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: leadingOverlayShown)
                     }
                 }
                 .overlay(alignment: .trailing) {
                     if layout.showsTrailingUnpinnedTab {
-                        HStack(spacing: 0) {
-                            verticalDivider(
-                                currentWidth: layout.trailingOverlayWidth,
-                                isLeading: false,
-                                onResize: onResizeTrailing
-                            )
-                            trailing
-                                .frame(width: layout.trailingOverlayWidth)
-                                .frame(maxHeight: .infinity)
-                                .clipped()
+                        unpinnedOverlay(
+                            edge: .trailing,
+                            isShown: trailingOverlayShown,
+                            inset: EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: theme.size.control),
+                            shadowOffset: CGSize(width: -4, height: 0)
+                        ) {
+                            HStack(spacing: 0) {
+                                verticalDivider(
+                                    currentWidth: layout.trailingOverlayWidth,
+                                    isLeading: false,
+                                    onResize: onResizeTrailing
+                                )
+                                trailing
+                                    .frame(width: layout.trailingOverlayWidth)
+                                    .frame(maxHeight: .infinity)
+                                    .clipped()
+                            }
                         }
-                        .background {
-                            Rectangle()
-                                .fill(theme.color(\.bg100))
-                                .shadow(color: .black.opacity(0.28), radius: 14, x: -4, y: 0)
-                        }
-                        .onHover { hovering in
-                            guard trailingOverlayShown || !hovering else { return }
-                            updateHover(edge: .trailing, panel: hovering)
-                        }
-                        .padding(.trailing, theme.size.control)
-                        .opacity(trailingOverlayShown ? 1 : 0)
-                        .allowsHitTesting(trailingOverlayShown)
-                        .accessibilityHidden(!trailingOverlayShown)
-                        .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: trailingOverlayShown)
                     }
                 }
                 .overlay(alignment: .bottom) {
                     if layout.showsBottomUnpinnedTab {
-                        VStack(spacing: 0) {
-                            horizontalDivider(
-                                currentHeight: layout.bottomOverlayHeight,
-                                onResize: onResizeBottom
-                            )
-                            bottom
-                                .frame(height: layout.bottomOverlayHeight)
-                                .frame(maxWidth: .infinity)
-                                .clipped()
+                        unpinnedOverlay(
+                            edge: .bottom,
+                            isShown: bottomOverlayShown,
+                            inset: EdgeInsets(top: 0, leading: 0, bottom: theme.size.controlSm, trailing: 0),
+                            shadowOffset: CGSize(width: 0, height: -4)
+                        ) {
+                            VStack(spacing: 0) {
+                                horizontalDivider(
+                                    currentHeight: layout.bottomOverlayHeight,
+                                    onResize: onResizeBottom
+                                )
+                                bottom
+                                    .frame(height: layout.bottomOverlayHeight)
+                                    .frame(maxWidth: .infinity)
+                                    .clipped()
+                            }
                         }
-                        .background {
-                            Rectangle()
-                                .fill(theme.color(\.bg100))
-                                .shadow(color: .black.opacity(0.28), radius: 14, x: 0, y: -4)
-                        }
-                        .onHover { hovering in
-                            guard bottomOverlayShown || !hovering else { return }
-                            updateHover(edge: .bottom, panel: hovering)
-                        }
-                        .padding(.bottom, theme.size.controlSm)
-                        .opacity(bottomOverlayShown ? 1 : 0)
-                        .allowsHitTesting(bottomOverlayShown)
-                        .accessibilityHidden(!bottomOverlayShown)
-                        .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: bottomOverlayShown)
                     }
                 }
 
@@ -673,6 +652,30 @@ public struct DockableWorkspaceHost<
             }
         }
         .background(theme.color(\.bg000))
+    }
+
+    private func unpinnedOverlay<OverlayContent: View>(
+        edge: DockLocation,
+        isShown: Bool,
+        inset: EdgeInsets,
+        shadowOffset: CGSize,
+        @ViewBuilder content: () -> OverlayContent
+    ) -> some View {
+        content()
+            .background {
+                Rectangle()
+                    .fill(theme.color(\.bg100))
+                    .shadow(color: .black.opacity(0.28), radius: 14, x: shadowOffset.width, y: shadowOffset.height)
+            }
+            .onHover { hovering in
+                guard isShown || !hovering else { return }
+                updateHover(edge: edge, panel: hovering)
+            }
+            .padding(inset)
+            .opacity(isShown ? 1 : 0)
+            .allowsHitTesting(isShown)
+            .accessibilityHidden(!isShown)
+            .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isShown)
     }
 
     private func unpinnedSideTab(_ edge: SideRailEdge, title: String, isRevealed: Bool) -> some View {
