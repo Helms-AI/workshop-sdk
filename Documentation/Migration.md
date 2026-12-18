@@ -8,6 +8,12 @@
 | Earlier bundled SDK snapshots | Migrate source using the table below. Binary compatibility is not assumed. |
 | Harness SPI 0.2 and panel channels 0.1–0.3 | Keep published IDs and operations as written. |
 
+## Dock layouts in SDK 0.10.3
+
+Both `DockableWorkspaceHost` initializers from 0.10.1 remain available, including the overload with a `floating:` builder. Existing calls and references to their full Swift names need no changes. To use multiple tabs on an edge, pass the corresponding `leadingEdgeTabs`, `trailingEdgeTabs` or `bottomEdgeTabs` argument. The tab selection callbacks remain optional.
+
+If you tested an earlier 0.10.2 build, check the resolved commit. The initial candidate lacked the two original initializer names. Pin the verified 0.10.3 commit and use the interface digest from its signed `preview.json`. ABI epoch 2, the v2 manifest format and signed bindings are unchanged.
+
 ## From SDK 0.9.1
 
 The [signed bindings extension](Bindings.md) is optional. Applications using only the existing nine libraries can keep their dependency list. The v2 manifest reader, CLI and signed release format are unchanged. The added product changes the SDK-wide interface digest and retains ABI epoch 2. Read the digest from the verified release's `preview.json`. Review and pin each supported SDK digest separately. A matching ABI alone does not approve a new digest.
