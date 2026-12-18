@@ -13,6 +13,10 @@ env:
 
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [root, libraries, views]
     runs-on: xcode-27
     timeout-minutes: 40
     steps:
@@ -27,9 +31,9 @@ jobs:
           if git cat-file -e "$BASE_REF:.coverage-thresholds.json" 2>/dev/null; then
             git diff --exit-code "$BASE_REF" -- .coverage-thresholds.json
           fi
-          tools/isolated.sh bash tools/verify.sh
+          tools/isolated.sh bash tools/verify.sh ${{ matrix.scope }}
       - name: Save verified release files
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && matrix.scope == 'root'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: verified-sdk

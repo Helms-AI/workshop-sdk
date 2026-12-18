@@ -2,7 +2,7 @@
 # Run against a disposable copy. Keep runner credentials and existing caches outside.
 set -euo pipefail
 root=$(mktemp -d /private/tmp/workshop-sdk.XXXXXXXX)
-trap 'rm -rf "$root"' EXIT
+trap 'bash tools/cleanup.sh "$root"' EXIT
 mkdir -p "$root"/{home,tmp,workshop-sdk}
 rsync -a --exclude=.git --exclude=.build --exclude=.swiftpm --exclude=dist --exclude=__pycache__ ./ "$root/workshop-sdk/"
 touch "$root/patch.diff"

@@ -3,7 +3,7 @@
 set -euo pipefail
 if (( $# == 0 )); then echo 'Supply an exact version or commit' >&2; exit 2; fi
 root=$(mktemp -d /private/tmp/workshop-public.XXXXXXXX)
-trap 'rm -rf "$root"' EXIT
+trap 'bash tools/cleanup.sh "$root"' EXIT
 mkdir -p "$root"/{home,tmp,consumer,tools}
 cp -R Examples/Sources "$root/consumer/"
 cp -R Fixtures "$root/"
