@@ -14,6 +14,8 @@ let package = Package(
         .library(name: "WorkshopPanels", targets: ["WorkshopPanels"]),
         .library(name: "WorkshopKit", targets: ["WorkshopKit"]),
         .library(name: "WorkshopMCP", targets: ["WorkshopMCP"]),
+        .library(name: "WorkshopManifest", targets: ["WorkshopManifest"]),
+        .executable(name: "workshop-manifest", targets: ["ManifestCLI"]),
     ],
     targets: [
         .target(name: "UIBase", dependencies: [], path: "packages/ui-base/Sources/UIBase"),
@@ -32,6 +34,9 @@ let package = Package(
         .testTarget(name: "WorkshopKitTests", dependencies: ["WorkshopKit", "WorkshopContracts", "WorkshopTheme"], path: "packages/workshop-kit/Tests/WorkshopKitTests"),
         .target(name: "WorkshopMCP", dependencies: [], path: "packages/workshop-kit/Sources/WorkshopMCP"),
         .testTarget(name: "WorkshopMCPTests", dependencies: ["WorkshopMCP"], path: "packages/workshop-kit/Tests/WorkshopMCPTests"),
+        .target(name: "WorkshopManifest", dependencies: [], path: "packages/workshop-manifest/Sources/WorkshopManifest"),
+        .testTarget(name: "WorkshopManifestTests", dependencies: ["WorkshopManifest"], path: "packages/workshop-manifest/Tests/WorkshopManifestTests", resources: [.copy("Fixtures")]),
+        .executableTarget(name: "ManifestCLI", dependencies: ["WorkshopManifest"], path: "packages/workshop-manifest/Sources/ManifestCLI"),
     ],
     swiftLanguageModes: [.v6]
 )

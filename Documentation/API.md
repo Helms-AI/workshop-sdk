@@ -11,6 +11,7 @@ The SwiftPM identity is `workshop-sdk`. Each library has the same module and pro
 | WorkshopUI | SwiftUI primitives, composition, streaming and docking layouts | UIBase, WorkshopTheme |
 | WorkshopPanels | Views for declarative panels and search | UIBase, WorkshopTheme, WorkshopUI, WorkshopContracts |
 | WorkshopKit | Panel builders, typed publications, draft validation and command data | WorkshopContracts, WorkshopTheme |
+| WorkshopManifest | Offline v2 declaration, discovery and release inspection | None |
 | WorkshopMCP | In-memory JSON-RPC authoring sessions | None |
 
 The [release definition](../release.json) is the machine-readable dependency inventory. Frameworks come from Apple's SDK. Swift Testing is used only by tests. No external fonts, theme packages, scripts or plugin executables need to be installed. The Swift theme constants include Helms AI's generated values under the SDK license.
@@ -50,3 +51,16 @@ struct Output: Encodable, Sendable { let count: Int }
 Pass a complete JSON-RPC frame to `receive(_:)` per call. Initialize and send the initialized notification before listing or calling tools. Use a new server for each test. Required and optional fields are strings. Typed handlers return objects and can throw `AuthoringIssue.unavailable`. No connection, routing table, or state persists across sessions. [Session tests](../packages/workshop-kit/Tests/WorkshopMCPTests/AuthoringServerTests.swift) include failure frames.
 
 [API.txt](../API.txt) records compiler-visible declarations and conformance relationships used for compatibility checks. Its SHA-256 is available as `WorkshopSDKRelease.interfaceDigest` and in [preview.json](../preview.json).
+
+## Inspect a release
+
+Use [WorkshopManifest](../packages/workshop-manifest/README.md) for `workshop-plugin@2`, offline discovery, explicit migration and release signatures. The `workshop-manifest` executable is available at both package roots. The historical versions and synthetic digests under [Fixtures](../packages/workshop-manifest/Tests/WorkshopManifestTests/Fixtures) exercise compatibility. Obtain the installed SDK identity from `preview.json` or `WorkshopSDKRelease` when authoring a new release.
+
+```sh
+fixtures=packages/workshop-manifest/Tests/WorkshopManifestTests/Fixtures
+swift run workshop-manifest validate "$fixtures/valid.json"
+swift run workshop-manifest migrate "$fixtures/legacy.json" "$fixtures/valid.json"
+swift run workshop-manifest resolve "$fixtures/valid.json" "$fixtures/catalog.json"
+```
+
+The CLI accepts only caller-supplied inputs. The signing command accepts a temporary seed through standard input and writes a fresh output directory. It never enrolls a publisher. Provide the verification trust snapshot independently from the release being checked. The plugin's signed `release.json` and this SDK repository's build definition have different purposes.

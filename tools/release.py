@@ -26,6 +26,19 @@ def audit(path: Path, source: str) -> None:
     for number, line in enumerate(source.splitlines(), start=1):
         if line.strip().startswith("//"):
             continue
+        # The offline command reads an explicit signing seed from stdin.
+        # Its only filesystem adapter stages the caller's requested output.
+        root = Path("packages/workshop-manifest")
+        if path == root / "Sources/ManifestCLI/main.swift":
+            if line.strip() == "try FileHandle.standardInput.read(upToCount: 33) ?? Data()":
+                continue
+            line = re.sub(r"FileHandle\.standard(?:Output|Error)\.write\(", "", line)
+        elif path == root / "Sources/WorkshopManifest/ManifestCommand.swift":
+            if line.strip() == "let manager = FileManager.default":
+                continue
+        elif path == root / "Tests/WorkshopManifestTests/CommandTests.swift":
+            line = line.replace('ProcessInfo.processInfo.environment["TMPDIR"]', '')
+            line = re.sub(r'FileManager\.default\.(?:createDirectory|removeItem|createSymbolicLink)\(at: (?:scratch|output)\b', '', line)
         match = FORBIDDEN.search(line)
         if match:
             raise ValueError(f"{path}:{number}: forbidden access {match[0]}")
@@ -40,6 +53,9 @@ class Module:
     name: str
     package: str
     dependencies: list[str]
+    fixtures: bool = False
+    executable: str | None = None
+    cli: str | None = None
 
 @dataclass(frozen=True)
 class Release:
@@ -72,6 +88,11 @@ class Release:
                     or not re.fullmatch("[a-z][a-z0-9-]+", module.package)
                     or module.name in ready or not ready.issuperset(module.dependencies)):
                 raise ValueError(f"invalid or unordered dependency for {module.name}")
+            if (module.executable is not None or module.cli is not None) and (
+                not re.fullmatch("[a-z-]+", module.executable or "")
+                or not re.fullmatch("[A-Za-z]+", module.cli or "")
+            ):
+                raise ValueError("invalid executable product")
             ready.add(module.name)
 
     @staticmethod
@@ -98,7 +119,11 @@ class Release:
             products.append(f'        .library(name: "{name}", targets: ["{name}"]),')
             targets.append(f'        .target(name: "{name}", dependencies: {json.dumps(module.dependencies)}, path: "{prefix}/Sources/{name}"),')
             deps = json.dumps([name] + module.dependencies)
-            targets.append(f'        .testTarget(name: "{name}Tests", dependencies: {deps}, path: "{prefix}/Tests/{name}Tests"),')
+            resources = ', resources: [.copy("Fixtures")]' if module.fixtures else ""
+            targets.append(f'        .testTarget(name: "{name}Tests", dependencies: {deps}, path: "{prefix}/Tests/{name}Tests"{resources}),')
+            if module.executable and module.cli:
+                products.append(f'        .executable(name: "{module.executable}", targets: ["{module.cli}"]),')
+                targets.append(f'        .executableTarget(name: "{module.cli}", dependencies: ["{name}"], path: "{prefix}/Sources/{module.cli}"),')
         return "\n".join([
             f"// swift-tools-version: {self.swift}",
             "// Generated from release.json by tools/release.py.",

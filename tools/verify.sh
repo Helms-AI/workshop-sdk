@@ -34,7 +34,31 @@ fi
 run_tests .
 bin=$(swift build "${flags[@]}" --show-bin-path)
 mkdir -p dist
-python3 tools/ratchet.py "$bin"/codecov/*.json ../patch.diff dist/coverage.json
+# Exercise the CLI entry point, including its exit statuses, and include its object
+# file alongside the single Swift Testing runner in the LLVM export.
+cli="$bin/workshop-manifest"
+fixtures=packages/workshop-manifest/Tests/WorkshopManifestTests/Fixtures
+export LLVM_PROFILE_FILE="$TMPDIR/cli-%p.profraw"
+"$cli" validate "$fixtures/valid.json" > "$TMPDIR/valid.json"
+"$cli" capabilities "$fixtures/provider.json" > "$TMPDIR/capabilities.json"
+"$cli" migrate "$fixtures/legacy.json" "$fixtures/valid.json" > "$TMPDIR/migrated.json"
+cmp "$TMPDIR/valid.json" "$TMPDIR/migrated.json"
+"$cli" resolve "$fixtures/valid.json" "$fixtures/catalog.json" > "$TMPDIR/resolved.json"
+reject() {
+  local expected=$1
+  shift
+  local status=0
+  "$cli" "$@" >/dev/null 2>&1 || status=$?
+  [[ "$status" == "$expected" ]]
+}
+reject 64
+reject 65 validate "$fixtures/mutable.json"
+reject 65 resolve "$fixtures/incompatible.json" "$fixtures/catalog.json"
+unset LLVM_PROFILE_FILE
+xcrun llvm-profdata merge -sparse "$bin/codecov/default.profdata" "$TMPDIR"/cli-*.profraw -o "$TMPDIR/all.profdata"
+xcrun llvm-cov export "$bin/WorkshopSDKPackageTests.xctest/Contents/MacOS/WorkshopSDKPackageTests" \
+  -object "$cli" -instr-profile="$TMPDIR/all.profdata" > "$TMPDIR/all.json"
+python3 tools/ratchet.py "$TMPDIR/all.json" ../patch.diff dist/coverage.json
 python3 tools/release.py verify-api
 python3 tools/release.py package
 archive=$(python3 -c 'import json; print(json.load(open("preview.json"))["archive"])')
