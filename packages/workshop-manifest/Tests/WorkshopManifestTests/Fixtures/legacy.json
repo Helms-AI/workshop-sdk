@@ -1,0 +1,41 @@
+{
+  "schema": "workshop-plugin@1",
+  "id": "example.notes",
+  "name": "Notes",
+  "summary": "Review notes for the current project.",
+  "version": "1.2.3",
+  "license": "MIT",
+  "repositoryURL": "https://github.com/example/notes",
+  "buildStamp": {
+    "sdkVersion": "0.8.0",
+    "sdkAbiEpoch": 1,
+    "minWorkshopVersion": "0.1.0",
+    "sdkInterfaceSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "providedContracts": [],
+  "consumedContracts": [
+    {
+      "contract": "example@0.2",
+      "versionRange": "^0.2.0",
+      "isRequired": false,
+      "degradedHint": "Connect a notes provider to list notes."
+    }
+  ],
+  "stages": [
+    {
+      "id": "example.notes.stage",
+      "pluginID": "example.notes",
+      "title": "Notes",
+      "iconSystemName": "note.text",
+      "breadcrumbLabel": "Notes",
+      "shortcutKey": "n"
+    }
+  ],
+  "slashCommands": [
+    {
+      "command": "/notes",
+      "pluginID": "example.notes",
+      "summary": "Open project notes"
+    }
+  ]
+}

@@ -38,6 +38,10 @@ print(summary.contract, summary.valid)
 
 Commit your application's `Package.resolved` to retain the exact source revision. For a commit pin, use `.package(url: …, revision: "<verified commit>")` in place of the version requirement.
 
+## Validate a plugin
+
+Use the `WorkshopManifest` library or run `swift run workshop-manifest validate path/to/workshop-plugin.json` from the SDK directory. The [manifest guide](packages/workshop-manifest/README.md) covers signing, verification and migration.
+
 ## Work offline
 
 Download the SDK zip and `SHA256SUMS` from the [same release](https://github.com/Helms-AI/workshop-sdk/releases). Verify the signed provenance while connected. Once the archive is verified, the compiler and SDK are sufficient.

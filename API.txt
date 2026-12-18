@@ -8008,6 +8008,810 @@ WorkshopMCP.AuthoringServer.receive(_:) | @MainActor func receive(_ frame: Data)
 WorkshopMCP.AuthoringServer.receiveAsync(_:) | @MainActor func receiveAsync(_ frame: Data) async throws -> Data?
 WorkshopMCP.AuthoringTool | @MainActor struct AuthoringTool
 WorkshopMCP.AuthoringTool.init(name:description:required:optional:handle:) | @MainActor init<Input, Output>(name: String, description: String, required: [String] = [], optional: [String] = [], handle: @escaping @MainActor @Sendable (Input) throws -> Output) throws where Input : Decodable, Input : Sendable, Output : Encodable, Output : Sendable
+WorkshopManifest | WorkshopManifest.AccessScope conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.AccessScope conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.AccessScope conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.AccessScope conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.AccessScope conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.AccessScope conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.AccessScope conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Action conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Action conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Action conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Action conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Action conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.CaseIterable
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.AuthorityAction conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.AuthorityActor conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.AuthorityActor conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.AuthorityActor conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.AuthorityActor conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.AuthorityActor conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.AuthorityEffect conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.AuthorityEffect conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.AuthorityEffect conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.AuthorityEffect conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.AuthorityEffect conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.AuthorityEffect conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.AuthorityEffect conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.AuthorityOperation conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.AuthorityOperation conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.AuthorityOperation conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.AuthorityOperation conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.AuthorityOperation conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.AuthorityOperation conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.AuthorityPolicy conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.AuthorityPolicy conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.AuthorityPolicy conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.AuthorityPolicy conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.AuthorityPolicy conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.AuthorityRequest conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.AuthorityRequest conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.AuthorityRequest conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.AuthorityRequest conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.AuthorityRequest conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.CatalogAudience conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.CatalogAudience conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.CatalogAudience conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.CatalogAudience conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.CatalogAudience conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Contributions conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Contributions conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Contributions conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Contributions conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Contributions conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.DataUse conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.DataUse conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.DataUse conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.DataUse conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.DataUse conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.DataUse.Category conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.DataUse.Category conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.DataUse.Category conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.DataUse.Category conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.DataUse.Category conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.DataUse.Category conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.DataUse.Category conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.DataUse.Retention conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.DataUse.Retention conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.DataUse.Retention conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.DataUse.Retention conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.DataUse.Retention conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.DataUse.Retention conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.DataUse.Retention conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.DeclarationError conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.DeclarationError conformsTo Swift.Error
+WorkshopManifest | WorkshopManifest.DeclarationError conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.DeclarationError conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.DeclarationError conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Binding conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Binding conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Binding conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Binding conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Binding conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Cardinality conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Cardinality conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Cardinality conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Cardinality conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Discovery.Cardinality conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Discovery.Cardinality conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Cardinality conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Catalog conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Catalog conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Catalog conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Catalog conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Catalog conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Consumer conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Consumer conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Consumer conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Consumer conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Consumer conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Failure conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Failure conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Failure conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Failure conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Discovery.Failure conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Discovery.Failure conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Failure conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Fallback conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Fallback conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Fallback conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Fallback conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Discovery.Fallback conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Discovery.Fallback conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Fallback conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Issue conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Issue conformsTo Swift.Error
+WorkshopManifest | WorkshopManifest.Discovery.Issue conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Discovery.Issue conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Issue conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Offer conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Offer conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Offer conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Offer conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Offer conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Pin conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Pin conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Pin conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Pin conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Pin conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Tool conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Tool conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Tool conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Tool conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Tool conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Transport conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Transport conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Transport conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Transport conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Discovery.Transport conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Discovery.Transport conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Transport conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.CaseIterable
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Discovery.Visibility conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.EntitlementRecord conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.EntitlementRecord conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.EntitlementRecord conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.EntitlementRecord conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.EntitlementRecord conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.InspectedRelease conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.InspectedRelease conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.InspectedRelease conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.InstalledMetadata conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.InstalledMetadata conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.InstalledMetadata conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.InstalledMetadata conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.InstalledMetadata conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Lifecycle conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Lifecycle conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Lifecycle conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Lifecycle conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Lifecycle conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Lifecycle.Disable conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Disable conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Disable conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Lifecycle.Disable conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Lifecycle.Disable conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Lifecycle.Disable conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Lifecycle.Disable conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Lifecycle.Rollback conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Rollback conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Rollback conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Lifecycle.Rollback conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Lifecycle.Rollback conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Lifecycle.Rollback conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Lifecycle.Rollback conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Lifecycle.Uninstall conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Uninstall conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Uninstall conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Lifecycle.Uninstall conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Lifecycle.Uninstall conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Lifecycle.Uninstall conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Lifecycle.Uninstall conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Lifecycle.Update conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Update conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Lifecycle.Update conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Lifecycle.Update conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Lifecycle.Update conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Lifecycle.Update conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Lifecycle.Update conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.ManifestJSON.Failure conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.ManifestJSON.Failure conformsTo Swift.Error
+WorkshopManifest | WorkshopManifest.ManifestJSON.Failure conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.ManifestJSON.Failure conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.ManifestJSON.Failure conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.MarketplaceSnapshot conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.MarketplaceSnapshot conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.MarketplaceSnapshot.Failure conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.MarketplaceSnapshot.Failure conformsTo Swift.Error
+WorkshopManifest | WorkshopManifest.MarketplaceSnapshot.Failure conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.MarketplaceSnapshot.Failure conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.MarketplaceSnapshot.Failure conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Menu conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Menu conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Menu conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Menu conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Menu conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.PermissionRequest conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.PermissionRequest conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.PermissionRequest conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.PermissionRequest conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.PermissionRequest conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.PluginCapabilities conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.PluginCapabilities conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.PluginCapabilities conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.PluginCapabilities conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.PluginCapabilities conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.PluginDeclaration conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.PluginDeclaration conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.PluginDeclaration conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.PluginDeclaration conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.PluginDeclaration conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.PublisherRecord conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.PublisherRecord conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.PublisherRecord conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.PublisherRecord conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.PublisherRecord conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.CaseIterable
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.PublisherTier conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.ReleaseAttestation conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.ReleaseAttestation conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.ReleaseAttestation conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.ReleaseAttestation conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.ReleaseAttestation conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.ReleaseBundle conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.ReleaseBundle conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.ReleaseBundle conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.ReleaseBundle conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.ReleaseBundle conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.ReleaseBundle.Failure conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.ReleaseBundle.Failure conformsTo Swift.Error
+WorkshopManifest | WorkshopManifest.ReleaseBundle.Failure conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.ReleaseBundle.Failure conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.ReleaseBundle.Failure conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.ReleaseTrust conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.ReleaseTrust conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.ReleaseTrust conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.ReleaseTrust conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.ReleaseTrust conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.ResourceBudget conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.ResourceBudget conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.ResourceBudget conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.ResourceBudget conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.ResourceBudget conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.RuntimeDescriptor conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.RuntimeDescriptor conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.RuntimeDescriptor conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.SDKRelease conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.SDKRelease conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.SDKRelease conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.SDKRelease conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.SDKRelease conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Setting conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Setting conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Setting conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Setting conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Setting conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Setting.Kind conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Setting.Kind conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Setting.Kind conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Setting.Kind conformsTo Swift.Hashable
+WorkshopManifest | WorkshopManifest.Setting.Kind conformsTo Swift.RawRepresentable
+WorkshopManifest | WorkshopManifest.Setting.Kind conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Setting.Kind conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Shortcut conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Shortcut conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Shortcut conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Shortcut conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Shortcut conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.SignedRelease conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.SignedRelease conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.SignedRelease conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.SignedRelease conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.SignedRelease conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.SigningKeyRecord conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.SigningKeyRecord conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.SigningKeyRecord conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.SigningKeyRecord conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.SigningKeyRecord conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.SlashCommand conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.SlashCommand conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.SlashCommand conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.SlashCommand conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.SlashCommand conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Slot conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Slot conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Slot conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Slot conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Slot conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Stage conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Stage conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Stage conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Stage conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Stage conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.StorageSchema conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.StorageSchema conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.StorageSchema conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.StorageSchema conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.StorageSchema conformsTo Swift.SendableMetatype
+WorkshopManifest | WorkshopManifest.Theme conformsTo Swift.Decodable
+WorkshopManifest | WorkshopManifest.Theme conformsTo Swift.Encodable
+WorkshopManifest | WorkshopManifest.Theme conformsTo Swift.Equatable
+WorkshopManifest | WorkshopManifest.Theme conformsTo Swift.Sendable
+WorkshopManifest | WorkshopManifest.Theme conformsTo Swift.SendableMetatype
+WorkshopManifest.AccessScope | enum AccessScope
+WorkshopManifest.AccessScope.account | case account
+WorkshopManifest.AccessScope.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.AccessScope.installation | case installation
+WorkshopManifest.AccessScope.project | case project
+WorkshopManifest.AccessScope.session | case session
+WorkshopManifest.AccessScope.worktree | case worktree
+WorkshopManifest.Action | struct Action
+WorkshopManifest.Action.id | let id: String
+WorkshopManifest.Action.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Action.init(id:title:) | init(id: String, title: String)
+WorkshopManifest.Action.title | let title: String
+WorkshopManifest.AuthorityAction | enum AuthorityAction
+WorkshopManifest.AuthorityAction.deprecate | case deprecate
+WorkshopManifest.AuthorityAction.detail | case detail
+WorkshopManifest.AuthorityAction.disable | case disable
+WorkshopManifest.AuthorityAction.discover | case discover
+WorkshopManifest.AuthorityAction.download | case download
+WorkshopManifest.AuthorityAction.enable | case enable
+WorkshopManifest.AuthorityAction.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.AuthorityAction.install | case install
+WorkshopManifest.AuthorityAction.invoke | case invoke
+WorkshopManifest.AuthorityAction.publish | case publish
+WorkshopManifest.AuthorityAction.rollback | case rollback
+WorkshopManifest.AuthorityAction.uninstall | case uninstall
+WorkshopManifest.AuthorityAction.update | case update
+WorkshopManifest.AuthorityAction.withdraw | case withdraw
+WorkshopManifest.AuthorityActor | struct AuthorityActor
+WorkshopManifest.AuthorityActor.actorID | let actorID: String
+WorkshopManifest.AuthorityActor.init(actorID:organizationID:tier:teamID:) | init(actorID: String, organizationID: String, tier: PublisherTier, teamID: String? = nil)
+WorkshopManifest.AuthorityActor.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.AuthorityActor.organizationID | let organizationID: String
+WorkshopManifest.AuthorityActor.teamID | let teamID: String?
+WorkshopManifest.AuthorityActor.tier | let tier: PublisherTier
+WorkshopManifest.AuthorityEffect | enum AuthorityEffect
+WorkshopManifest.AuthorityEffect.allow | case allow
+WorkshopManifest.AuthorityEffect.deny | case deny
+WorkshopManifest.AuthorityEffect.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.AuthorityOperation | struct AuthorityOperation
+WorkshopManifest.AuthorityOperation.contractID | let contractID: String
+WorkshopManifest.AuthorityOperation.init(contractID:version:operation:) | init(contractID: String, version: String, operation: String)
+WorkshopManifest.AuthorityOperation.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.AuthorityOperation.operation | let operation: String
+WorkshopManifest.AuthorityOperation.version | let version: String
+WorkshopManifest.AuthorityPolicy | struct AuthorityPolicy
+WorkshopManifest.AuthorityPolicy.allows(_:for:at:) | func allows(_ request: AuthorityRequest, for release: ReleaseAttestation, at time: Int64) -> Bool
+WorkshopManifest.AuthorityPolicy.entitlements | let entitlements: [EntitlementRecord]
+WorkshopManifest.AuthorityPolicy.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.AuthorityPolicy.init(publisher:key:entitlements:policyRevision:) | init(publisher: PublisherRecord, key: SigningKeyRecord, entitlements: [EntitlementRecord], policyRevision: UInt64)
+WorkshopManifest.AuthorityPolicy.key | let key: SigningKeyRecord
+WorkshopManifest.AuthorityPolicy.policyRevision | let policyRevision: UInt64
+WorkshopManifest.AuthorityPolicy.publisher | let publisher: PublisherRecord
+WorkshopManifest.AuthorityRequest | struct AuthorityRequest
+WorkshopManifest.AuthorityRequest.action | let action: AuthorityAction
+WorkshopManifest.AuthorityRequest.actor | let actor: AuthorityActor
+WorkshopManifest.AuthorityRequest.environment | let environment: String
+WorkshopManifest.AuthorityRequest.init(actor:action:environment:operation:) | init(actor: AuthorityActor, action: AuthorityAction, environment: String, operation: AuthorityOperation? = nil)
+WorkshopManifest.AuthorityRequest.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.AuthorityRequest.operation | let operation: AuthorityOperation?
+WorkshopManifest.CatalogAudience | struct CatalogAudience
+WorkshopManifest.CatalogAudience.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.CatalogAudience.init(tiers:organizationID:teamID:) | init(tiers: [PublisherTier], organizationID: String? = nil, teamID: String? = nil)
+WorkshopManifest.CatalogAudience.organizationID | let organizationID: String?
+WorkshopManifest.CatalogAudience.teamID | let teamID: String?
+WorkshopManifest.CatalogAudience.tiers | let tiers: [PublisherTier]
+WorkshopManifest.Contributions | struct Contributions
+WorkshopManifest.Contributions.actions | let actions: [Action]
+WorkshopManifest.Contributions.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Contributions.init(stages:slots:actions:menus:settings:slashCommands:shortcuts:themes:) | init(stages: [Stage] = [], slots: [Slot] = [], actions: [Action] = [], menus: [Menu] = [], settings: [Setting] = [], slashCommands: [SlashCommand] = [], shortcuts: [Shortcut] = [], themes: [Theme] = [])
+WorkshopManifest.Contributions.menus | let menus: [Menu]
+WorkshopManifest.Contributions.settings | let settings: [Setting]
+WorkshopManifest.Contributions.shortcuts | let shortcuts: [Shortcut]
+WorkshopManifest.Contributions.slashCommands | let slashCommands: [SlashCommand]
+WorkshopManifest.Contributions.slots | let slots: [Slot]
+WorkshopManifest.Contributions.stages | let stages: [Stage]
+WorkshopManifest.Contributions.themes | let themes: [Theme]
+WorkshopManifest.DataUse | struct DataUse
+WorkshopManifest.DataUse.Category | enum Category
+WorkshopManifest.DataUse.Category.account | case account
+WorkshopManifest.DataUse.Category.configuration | case configuration
+WorkshopManifest.DataUse.Category.diagnostics | case diagnostics
+WorkshopManifest.DataUse.Category.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.DataUse.Category.projectContent | case projectContent
+WorkshopManifest.DataUse.Category.userInput | case userInput
+WorkshopManifest.DataUse.Retention | enum Retention
+WorkshopManifest.DataUse.Retention.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.DataUse.Retention.session | case session
+WorkshopManifest.DataUse.Retention.transient | case transient
+WorkshopManifest.DataUse.Retention.untilRemoval | case untilRemoval
+WorkshopManifest.DataUse.category | let category: DataUse.Category
+WorkshopManifest.DataUse.init(category:purpose:retention:permissionID:) | init(category: DataUse.Category, purpose: String, retention: DataUse.Retention, permissionID: String)
+WorkshopManifest.DataUse.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.DataUse.permissionID | let permissionID: String
+WorkshopManifest.DataUse.purpose | let purpose: String
+WorkshopManifest.DataUse.retention | let retention: DataUse.Retention
+WorkshopManifest.DeclarationError | enum DeclarationError
+WorkshopManifest.DeclarationError.ambiguousOwnership | case ambiguousOwnership
+WorkshopManifest.DeclarationError.invalidAction | case invalidAction
+WorkshopManifest.DeclarationError.invalidCommand | case invalidCommand
+WorkshopManifest.DeclarationError.invalidCompatibility | case invalidCompatibility
+WorkshopManifest.DeclarationError.invalidDataUse | case invalidDataUse
+WorkshopManifest.DeclarationError.invalidIdentity | case invalidIdentity
+WorkshopManifest.DeclarationError.invalidPath | case invalidPath
+WorkshopManifest.DeclarationError.invalidPermission | case invalidPermission
+WorkshopManifest.DeclarationError.invalidRelease | case invalidRelease
+WorkshopManifest.DeclarationError.invalidResource | case invalidResource
+WorkshopManifest.DeclarationError.invalidSDK | case invalidSDK
+WorkshopManifest.DeclarationError.invalidShortcut | case invalidShortcut
+WorkshopManifest.DeclarationError.invalidSlot | case invalidSlot
+WorkshopManifest.DeclarationError.invalidStage | case invalidStage
+WorkshopManifest.DeclarationError.invalidStorage | case invalidStorage
+WorkshopManifest.DeclarationError.migrationConflict | case migrationConflict
+WorkshopManifest.DeclarationError.unsupportedSchema | case unsupportedSchema
+WorkshopManifest.Discovery | struct Discovery
+WorkshopManifest.Discovery.Binding | struct Binding
+WorkshopManifest.Discovery.Binding.contract | let contract: String
+WorkshopManifest.Discovery.Binding.failure | let failure: Discovery.Failure
+WorkshopManifest.Discovery.Binding.fallback | let fallback: Discovery.Fallback
+WorkshopManifest.Discovery.Binding.init(contract:providers:fallback:failure:) | init(contract: String, providers: [Discovery.Offer], fallback: Discovery.Fallback, failure: Discovery.Failure)
+WorkshopManifest.Discovery.Binding.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Discovery.Binding.providers | let providers: [Discovery.Offer]
+WorkshopManifest.Discovery.Cardinality | enum Cardinality
+WorkshopManifest.Discovery.Cardinality.collection | case collection
+WorkshopManifest.Discovery.Cardinality.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Discovery.Cardinality.pipeline | case pipeline
+WorkshopManifest.Discovery.Cardinality.singleton | case singleton
+WorkshopManifest.Discovery.Catalog | struct Catalog
+WorkshopManifest.Discovery.Catalog.definitions | let definitions: [Data]
+WorkshopManifest.Discovery.Catalog.id | let id: String
+WorkshopManifest.Discovery.Catalog.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Discovery.Catalog.init(id:visibility:definitions:) | init(id: String, visibility: Discovery.Visibility, definitions: [Data])
+WorkshopManifest.Discovery.Catalog.visibility | let visibility: Discovery.Visibility
+WorkshopManifest.Discovery.Consumer | struct Consumer
+WorkshopManifest.Discovery.Consumer.cardinality | let cardinality: Discovery.Cardinality
+WorkshopManifest.Discovery.Consumer.contract | let contract: String
+WorkshopManifest.Discovery.Consumer.contractRange | let contractRange: String
+WorkshopManifest.Discovery.Consumer.degradedHint | let degradedHint: String?
+WorkshopManifest.Discovery.Consumer.failure | let failure: Discovery.Failure
+WorkshopManifest.Discovery.Consumer.fallback | let fallback: Discovery.Fallback
+WorkshopManifest.Discovery.Consumer.init(contract:contractRange:operations:requiredFeatures:cardinality:required:fallback:failure:degradedHint:) | init(contract: String, contractRange: String, operations: [String], requiredFeatures: [String], cardinality: Discovery.Cardinality, required: Bool, fallback: Discovery.Fallback, failure: Discovery.Failure, degradedHint: String? = nil)
+WorkshopManifest.Discovery.Consumer.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Discovery.Consumer.operations | let operations: [String]
+WorkshopManifest.Discovery.Consumer.required | let required: Bool
+WorkshopManifest.Discovery.Consumer.requiredFeatures | let requiredFeatures: [String]
+WorkshopManifest.Discovery.Failure | enum Failure
+WorkshopManifest.Discovery.Failure.failClosed | case failClosed
+WorkshopManifest.Discovery.Failure.failOpen | case failOpen
+WorkshopManifest.Discovery.Failure.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Discovery.Fallback | enum Fallback
+WorkshopManifest.Discovery.Fallback.disabled | case disabled
+WorkshopManifest.Discovery.Fallback.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Discovery.Fallback.none | case none
+WorkshopManifest.Discovery.Fallback.readOnly | case readOnly
+WorkshopManifest.Discovery.Issue | enum Issue
+WorkshopManifest.Discovery.Issue.ambiguous | case ambiguous
+WorkshopManifest.Discovery.Issue.digestMismatch | case digestMismatch
+WorkshopManifest.Discovery.Issue.duplicate | case duplicate
+WorkshopManifest.Discovery.Issue.incompatible | case incompatible
+WorkshopManifest.Discovery.Issue.invalidConsumer | case invalidConsumer
+WorkshopManifest.Discovery.Issue.invalidDefinition | case invalidDefinition
+WorkshopManifest.Discovery.Issue.invalidLegacyID | case invalidLegacyID
+WorkshopManifest.Discovery.Issue.invalidOffer | case invalidOffer
+WorkshopManifest.Discovery.Issue.invalidTool | case invalidTool
+WorkshopManifest.Discovery.Issue.unauthorized | case unauthorized
+WorkshopManifest.Discovery.Issue.unavailable | case unavailable
+WorkshopManifest.Discovery.Offer | struct Offer
+WorkshopManifest.Discovery.Offer.contract | let contract: String
+WorkshopManifest.Discovery.Offer.contractVersion | let contractVersion: String
+WorkshopManifest.Discovery.Offer.entrypoint | let entrypoint: String?
+WorkshopManifest.Discovery.Offer.features | let features: [String]
+WorkshopManifest.Discovery.Offer.id | let id: String
+WorkshopManifest.Discovery.Offer.init(contract:contractVersion:schemaDigest:id:operations:features:transport:entrypoint:) | init(contract: String, contractVersion: String, schemaDigest: String, id: String, operations: [String], features: [String], transport: Discovery.Transport, entrypoint: String? = nil)
+WorkshopManifest.Discovery.Offer.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Discovery.Offer.operations | let operations: [String]
+WorkshopManifest.Discovery.Offer.schemaDigest | let schemaDigest: String
+WorkshopManifest.Discovery.Offer.transport | let transport: Discovery.Transport
+WorkshopManifest.Discovery.Pin | struct Pin
+WorkshopManifest.Discovery.Pin.catalogID | let catalogID: String
+WorkshopManifest.Discovery.Pin.contract | let contract: String
+WorkshopManifest.Discovery.Pin.contractVersion | let contractVersion: String
+WorkshopManifest.Discovery.Pin.init(catalogID:visibility:contract:contractVersion:schemaDigest:) | init(catalogID: String, visibility: Discovery.Visibility, contract: String, contractVersion: String, schemaDigest: String)
+WorkshopManifest.Discovery.Pin.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Discovery.Pin.schemaDigest | let schemaDigest: String
+WorkshopManifest.Discovery.Pin.visibility | let visibility: Discovery.Visibility
+WorkshopManifest.Discovery.Tool | struct Tool
+WorkshopManifest.Discovery.Tool.id | let id: String
+WorkshopManifest.Discovery.Tool.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Discovery.Tool.init(id:version:) | init(id: String, version: String)
+WorkshopManifest.Discovery.Tool.version | let version: String
+WorkshopManifest.Discovery.Transport | enum Transport
+WorkshopManifest.Discovery.Transport.exec | case exec
+WorkshopManifest.Discovery.Transport.hybrid | case hybrid
+WorkshopManifest.Discovery.Transport.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Discovery.Transport.ipc | case ipc
+WorkshopManifest.Discovery.Transport.state | case state
+WorkshopManifest.Discovery.Transport.static | case `static`
+WorkshopManifest.Discovery.Visibility | enum Visibility
+WorkshopManifest.Discovery.Visibility.federated | case federated
+WorkshopManifest.Discovery.Visibility.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Discovery.Visibility.private | case `private`
+WorkshopManifest.Discovery.Visibility.public | case `public`
+WorkshopManifest.Discovery.consumers | let consumers: [Discovery.Consumer]
+WorkshopManifest.Discovery.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Discovery.init(offers:consumers:tools:legacyHostIDs:) | init(offers: [Discovery.Offer] = [], consumers: [Discovery.Consumer] = [], tools: [Discovery.Tool] = [], legacyHostIDs: [String] = [])
+WorkshopManifest.Discovery.legacyHostIDs | let legacyHostIDs: [String]
+WorkshopManifest.Discovery.offers | let offers: [Discovery.Offer]
+WorkshopManifest.Discovery.resolve(providers:catalogs:authorized:) | func resolve(providers: [Discovery.Offer], catalogs: [Discovery.Catalog], authorized: [Discovery.Pin]) throws(Discovery.Issue) -> [Discovery.Binding]
+WorkshopManifest.Discovery.tools | let tools: [Discovery.Tool]
+WorkshopManifest.Discovery.validate() | func validate() throws(Discovery.Issue)
+WorkshopManifest.EntitlementRecord | struct EntitlementRecord
+WorkshopManifest.EntitlementRecord.effect | let effect: AuthorityEffect
+WorkshopManifest.EntitlementRecord.id | let id: String
+WorkshopManifest.EntitlementRecord.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.EntitlementRecord.init(schema:id:effect:request:release:policyRevision:validFrom:validUntil:revoked:) | init(schema: String = EntitlementRecord.schemaID, id: String, effect: AuthorityEffect, request: AuthorityRequest, release: ReleaseAttestation, policyRevision: UInt64, validFrom: Int64, validUntil: Int64, revoked: Bool = false)
+WorkshopManifest.EntitlementRecord.policyRevision | let policyRevision: UInt64
+WorkshopManifest.EntitlementRecord.release | let release: ReleaseAttestation
+WorkshopManifest.EntitlementRecord.request | let request: AuthorityRequest
+WorkshopManifest.EntitlementRecord.revoked | let revoked: Bool
+WorkshopManifest.EntitlementRecord.schema | let schema: String
+WorkshopManifest.EntitlementRecord.schemaID | static let schemaID: String
+WorkshopManifest.EntitlementRecord.validFrom | let validFrom: Int64
+WorkshopManifest.EntitlementRecord.validUntil | let validUntil: Int64
+WorkshopManifest.InspectedRelease | struct InspectedRelease
+WorkshopManifest.InspectedRelease.attestation | let attestation: ReleaseAttestation
+WorkshopManifest.InspectedRelease.capabilities | let capabilities: PluginCapabilities
+WorkshopManifest.InspectedRelease.declaration | let declaration: PluginDeclaration
+WorkshopManifest.InstalledMetadata | struct InstalledMetadata
+WorkshopManifest.InstalledMetadata.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Lifecycle | struct Lifecycle
+WorkshopManifest.Lifecycle.Disable | enum Disable
+WorkshopManifest.Lifecycle.Disable.clearCache | case clearCache
+WorkshopManifest.Lifecycle.Disable.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Lifecycle.Disable.retain | case retain
+WorkshopManifest.Lifecycle.Rollback | enum Rollback
+WorkshopManifest.Lifecycle.Rollback.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Lifecycle.Rollback.preserve | case preserve
+WorkshopManifest.Lifecycle.Rollback.restoreSnapshot | case restoreSnapshot
+WorkshopManifest.Lifecycle.Uninstall | enum Uninstall
+WorkshopManifest.Lifecycle.Uninstall.confirmPurge | case confirmPurge
+WorkshopManifest.Lifecycle.Uninstall.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Lifecycle.Uninstall.retain | case retain
+WorkshopManifest.Lifecycle.Update | enum Update
+WorkshopManifest.Lifecycle.Update.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Lifecycle.Update.migrate | case migrate
+WorkshopManifest.Lifecycle.Update.preserve | case preserve
+WorkshopManifest.Lifecycle.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Lifecycle.init(onDisable:onUninstall:onUpdate:rollback:) | init(onDisable: Lifecycle.Disable, onUninstall: Lifecycle.Uninstall, onUpdate: Lifecycle.Update, rollback: Lifecycle.Rollback)
+WorkshopManifest.Lifecycle.onDisable | let onDisable: Lifecycle.Disable
+WorkshopManifest.Lifecycle.onUninstall | let onUninstall: Lifecycle.Uninstall
+WorkshopManifest.Lifecycle.onUpdate | let onUpdate: Lifecycle.Update
+WorkshopManifest.Lifecycle.rollback | let rollback: Lifecycle.Rollback
+WorkshopManifest.ManifestJSON | enum ManifestJSON
+WorkshopManifest.ManifestJSON.Failure | enum Failure
+WorkshopManifest.ManifestJSON.Failure.ambiguous | case ambiguous
+WorkshopManifest.ManifestJSON.Failure.limit | case limit
+WorkshopManifest.ManifestJSON.Failure.malformed | case malformed
+WorkshopManifest.ManifestJSON.Failure.unsupported | case unsupported
+WorkshopManifest.ManifestJSON.decode(_:from:) | static func decode<Value>(_ type: Value.Type, from data: Data) throws -> Value where Value : Decodable, Value : Encodable
+WorkshopManifest.ManifestJSON.encode(_:) | static func encode<Value>(_ value: Value) throws -> Data where Value : Encodable
+WorkshopManifest.MarketplaceSnapshot | struct MarketplaceSnapshot
+WorkshopManifest.MarketplaceSnapshot.Failure | enum Failure
+WorkshopManifest.MarketplaceSnapshot.Failure.changedRelease | case changedRelease
+WorkshopManifest.MarketplaceSnapshot.Failure.denied | case denied
+WorkshopManifest.MarketplaceSnapshot.init(policy:catalogs:pins:providers:) | init(policy: AuthorityPolicy, catalogs: [Discovery.Catalog], pins: [Discovery.Pin], providers: [Discovery.Offer])
+WorkshopManifest.MarketplaceSnapshot.install(_:artifact:request:expectedDigest:at:) | func install(_ candidate: ReleaseBundle, artifact: Data, request: AuthorityRequest, expectedDigest: String, at time: Int64) throws -> InstalledMetadata
+WorkshopManifest.MarketplaceSnapshot.restore(_:artifact:request:expectedDigest:at:) | func restore(_ record: InstalledMetadata, artifact: Data, request: AuthorityRequest, expectedDigest: String, at time: Int64) throws -> RuntimeDescriptor
+WorkshopManifest.Menu | struct Menu
+WorkshopManifest.Menu.actionID | let actionID: String
+WorkshopManifest.Menu.id | let id: String
+WorkshopManifest.Menu.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Menu.init(id:title:actionID:) | init(id: String, title: String, actionID: String)
+WorkshopManifest.Menu.title | let title: String
+WorkshopManifest.PermissionRequest | struct PermissionRequest
+WorkshopManifest.PermissionRequest.id | let id: String
+WorkshopManifest.PermissionRequest.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.PermissionRequest.init(id:operation:scope:reason:) | init(id: String, operation: String, scope: AccessScope, reason: String)
+WorkshopManifest.PermissionRequest.operation | let operation: String
+WorkshopManifest.PermissionRequest.reason | let reason: String
+WorkshopManifest.PermissionRequest.scope | let scope: AccessScope
+WorkshopManifest.PluginCapabilities | struct PluginCapabilities
+WorkshopManifest.PluginCapabilities.consumes | let consumes: [Discovery.Consumer]
+WorkshopManifest.PluginCapabilities.init(_:) | init(_ declaration: PluginDeclaration) throws
+WorkshopManifest.PluginCapabilities.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.PluginCapabilities.plugin | let plugin: String
+WorkshopManifest.PluginCapabilities.provides | let provides: [Discovery.Offer]
+WorkshopManifest.PluginCapabilities.spiVersion | let spiVersion: String
+WorkshopManifest.PluginCapabilities.version | let version: String
+WorkshopManifest.PluginDeclaration | struct PluginDeclaration
+WorkshopManifest.PluginDeclaration.architectures | let architectures: [String]
+WorkshopManifest.PluginDeclaration.channel | let channel: String
+WorkshopManifest.PluginDeclaration.contributions | let contributions: Contributions
+WorkshopManifest.PluginDeclaration.dataUse | let dataUse: [DataUse]
+WorkshopManifest.PluginDeclaration.discovery | let discovery: Discovery
+WorkshopManifest.PluginDeclaration.id | let id: String
+WorkshopManifest.PluginDeclaration.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle)
+WorkshopManifest.PluginDeclaration.license | let license: String
+WorkshopManifest.PluginDeclaration.lifecycle | let lifecycle: Lifecycle
+WorkshopManifest.PluginDeclaration.migrate(from:supplement:) | static func migrate(from data: Data, supplement: PluginDeclaration) throws -> PluginDeclaration
+WorkshopManifest.PluginDeclaration.name | let name: String
+WorkshopManifest.PluginDeclaration.organizationID | let organizationID: String
+WorkshopManifest.PluginDeclaration.permissions | let permissions: [PermissionRequest]
+WorkshopManifest.PluginDeclaration.platforms | let platforms: [String]
+WorkshopManifest.PluginDeclaration.publisherID | let publisherID: String
+WorkshopManifest.PluginDeclaration.read(_:) | static func read(_ data: Data) throws -> PluginDeclaration
+WorkshopManifest.PluginDeclaration.repositoryURL | let repositoryURL: String
+WorkshopManifest.PluginDeclaration.resources | let resources: ResourceBudget
+WorkshopManifest.PluginDeclaration.schema | let schema: String
+WorkshopManifest.PluginDeclaration.schemaID | static let schemaID: String
+WorkshopManifest.PluginDeclaration.sdk | let sdk: SDKRelease
+WorkshopManifest.PluginDeclaration.sourceRevision | let sourceRevision: String
+WorkshopManifest.PluginDeclaration.storage | let storage: [StorageSchema]
+WorkshopManifest.PluginDeclaration.summary | let summary: String
+WorkshopManifest.PluginDeclaration.validate() | func validate() throws
+WorkshopManifest.PluginDeclaration.version | let version: String
+WorkshopManifest.PluginDeclaration.workshopRange | let workshopRange: String
+WorkshopManifest.PublisherRecord | struct PublisherRecord
+WorkshopManifest.PublisherRecord.allowedOperations | let allowedOperations: [AuthorityOperation]
+WorkshopManifest.PublisherRecord.audience | let audience: CatalogAudience
+WorkshopManifest.PublisherRecord.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.PublisherRecord.init(schema:publisherID:organizationID:namespace:tier:audience:allowedOperations:policyRevision:validFrom:validUntil:revoked:) | init(schema: String = PublisherRecord.schemaID, publisherID: String, organizationID: String, namespace: String, tier: PublisherTier, audience: CatalogAudience, allowedOperations: [AuthorityOperation], policyRevision: UInt64, validFrom: Int64, validUntil: Int64, revoked: Bool = false)
+WorkshopManifest.PublisherRecord.namespace | let namespace: String
+WorkshopManifest.PublisherRecord.organizationID | let organizationID: String
+WorkshopManifest.PublisherRecord.policyRevision | let policyRevision: UInt64
+WorkshopManifest.PublisherRecord.publisherID | let publisherID: String
+WorkshopManifest.PublisherRecord.revoked | let revoked: Bool
+WorkshopManifest.PublisherRecord.schema | let schema: String
+WorkshopManifest.PublisherRecord.schemaID | static let schemaID: String
+WorkshopManifest.PublisherRecord.tier | let tier: PublisherTier
+WorkshopManifest.PublisherRecord.validFrom | let validFrom: Int64
+WorkshopManifest.PublisherRecord.validUntil | let validUntil: Int64
+WorkshopManifest.PublisherTier | enum PublisherTier
+WorkshopManifest.PublisherTier.external | case external
+WorkshopManifest.PublisherTier.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.PublisherTier.internal | case `internal`
+WorkshopManifest.PublisherTier.system | case system
+WorkshopManifest.ReleaseAttestation | struct ReleaseAttestation
+WorkshopManifest.ReleaseAttestation.allowedOperations | let allowedOperations: [AuthorityOperation]
+WorkshopManifest.ReleaseAttestation.artifactDigest | let artifactDigest: String
+WorkshopManifest.ReleaseAttestation.audience | let audience: CatalogAudience
+WorkshopManifest.ReleaseAttestation.capabilitiesDigest | let capabilitiesDigest: String
+WorkshopManifest.ReleaseAttestation.channel | let channel: String
+WorkshopManifest.ReleaseAttestation.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.ReleaseAttestation.init(schema:publisherID:organizationID:pluginID:namespace:version:channel:artifactDigest:manifestDigest:capabilitiesDigest:keyID:tier:audience:allowedOperations:policyRevision:validFrom:validUntil:) | init(schema: String = ReleaseAttestation.schemaID, publisherID: String, organizationID: String, pluginID: String, namespace: String, version: String, channel: String, artifactDigest: String, manifestDigest: String, capabilitiesDigest: String, keyID: String, tier: PublisherTier, audience: CatalogAudience, allowedOperations: [AuthorityOperation], policyRevision: UInt64, validFrom: Int64, validUntil: Int64)
+WorkshopManifest.ReleaseAttestation.isBound(to:key:policyRevision:at:) | func isBound(to publisher: PublisherRecord, key: SigningKeyRecord, policyRevision: UInt64, at time: Int64) -> Bool
+WorkshopManifest.ReleaseAttestation.isValid(at:) | func isValid(at time: Int64) -> Bool
+WorkshopManifest.ReleaseAttestation.keyID | let keyID: String
+WorkshopManifest.ReleaseAttestation.manifestDigest | let manifestDigest: String
+WorkshopManifest.ReleaseAttestation.namespace | let namespace: String
+WorkshopManifest.ReleaseAttestation.organizationID | let organizationID: String
+WorkshopManifest.ReleaseAttestation.pluginID | let pluginID: String
+WorkshopManifest.ReleaseAttestation.policyRevision | let policyRevision: UInt64
+WorkshopManifest.ReleaseAttestation.publisherID | let publisherID: String
+WorkshopManifest.ReleaseAttestation.schema | let schema: String
+WorkshopManifest.ReleaseAttestation.schemaID | static let schemaID: String
+WorkshopManifest.ReleaseAttestation.tier | let tier: PublisherTier
+WorkshopManifest.ReleaseAttestation.validFrom | let validFrom: Int64
+WorkshopManifest.ReleaseAttestation.validUntil | let validUntil: Int64
+WorkshopManifest.ReleaseAttestation.version | let version: String
+WorkshopManifest.ReleaseBundle | struct ReleaseBundle
+WorkshopManifest.ReleaseBundle.Failure | enum Failure
+WorkshopManifest.ReleaseBundle.Failure.invalidArtifact | case invalidArtifact
+WorkshopManifest.ReleaseBundle.Failure.invalidSignature | case invalidSignature
+WorkshopManifest.ReleaseBundle.Failure.mismatch | case mismatch
+WorkshopManifest.ReleaseBundle.Failure.signingScope | case signingScope
+WorkshopManifest.ReleaseBundle.capabilities | let capabilities: Data
+WorkshopManifest.ReleaseBundle.digest(_:) | static func digest(_ bytes: Data) -> String
+WorkshopManifest.ReleaseBundle.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.ReleaseBundle.init(manifest:capabilities:release:) | init(manifest: Data, capabilities: Data, release: Data)
+WorkshopManifest.ReleaseBundle.inspect(artifact:trust:at:) | func inspect(artifact: Data, trust: ReleaseTrust, at time: Int64) throws -> InspectedRelease
+WorkshopManifest.ReleaseBundle.manifest | let manifest: Data
+WorkshopManifest.ReleaseBundle.release | let release: Data
+WorkshopManifest.ReleaseBundle.sign(_:artifact:trust:at:using:) | static func sign(_ declaration: PluginDeclaration, artifact: Data, trust: ReleaseTrust, at time: Int64, using signer: Curve25519.Signing.PrivateKey) throws -> ReleaseBundle
+WorkshopManifest.ReleaseTrust | struct ReleaseTrust
+WorkshopManifest.ReleaseTrust.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.ReleaseTrust.init(publisher:key:policyRevision:) | init(publisher: PublisherRecord, key: SigningKeyRecord, policyRevision: UInt64)
+WorkshopManifest.ReleaseTrust.key | let key: SigningKeyRecord
+WorkshopManifest.ReleaseTrust.policyRevision | let policyRevision: UInt64
+WorkshopManifest.ReleaseTrust.publisher | let publisher: PublisherRecord
+WorkshopManifest.ReleaseVersion | enum ReleaseVersion
+WorkshopManifest.ReleaseVersion.isExact(_:) | static func isExact(_ value: String) -> Bool
+WorkshopManifest.ReleaseVersion.isRange(_:) | static func isRange(_ value: String) -> Bool
+WorkshopManifest.ReleaseVersion.matches(contract:version:) | static func matches(contract: String, version: String) -> Bool
+WorkshopManifest.ReleaseVersion.satisfies(_:range:) | static func satisfies(_ value: String, range: String) -> Bool
+WorkshopManifest.ResourceBudget | struct ResourceBudget
+WorkshopManifest.ResourceBudget.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.ResourceBudget.init(memoryMiB:maxProcesses:timeoutSeconds:) | init(memoryMiB: Int, maxProcesses: Int, timeoutSeconds: Int)
+WorkshopManifest.ResourceBudget.maxProcesses | let maxProcesses: Int
+WorkshopManifest.ResourceBudget.memoryMiB | let memoryMiB: Int
+WorkshopManifest.ResourceBudget.timeoutSeconds | let timeoutSeconds: Int
+WorkshopManifest.RuntimeDescriptor | struct RuntimeDescriptor
+WorkshopManifest.RuntimeDescriptor.bindings | let bindings: [Discovery.Binding]
+WorkshopManifest.RuntimeDescriptor.declaration | let declaration: PluginDeclaration
+WorkshopManifest.SDKRelease | struct SDKRelease
+WorkshopManifest.SDKRelease.abiEpoch | let abiEpoch: Int
+WorkshopManifest.SDKRelease.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.SDKRelease.init(version:abiEpoch:interfaceSHA256:) | init(version: String, abiEpoch: Int, interfaceSHA256: String)
+WorkshopManifest.SDKRelease.interfaceSHA256 | let interfaceSHA256: String
+WorkshopManifest.SDKRelease.version | let version: String
+WorkshopManifest.Setting | struct Setting
+WorkshopManifest.Setting.Kind | enum Kind
+WorkshopManifest.Setting.Kind.init(rawValue:) | init?(rawValue: String)
+WorkshopManifest.Setting.Kind.integer | case integer
+WorkshopManifest.Setting.Kind.text | case text
+WorkshopManifest.Setting.Kind.toggle | case toggle
+WorkshopManifest.Setting.id | let id: String
+WorkshopManifest.Setting.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Setting.init(id:title:kind:) | init(id: String, title: String, kind: Setting.Kind)
+WorkshopManifest.Setting.kind | let kind: Setting.Kind
+WorkshopManifest.Setting.title | let title: String
+WorkshopManifest.Shortcut | struct Shortcut
+WorkshopManifest.Shortcut.actionID | let actionID: String
+WorkshopManifest.Shortcut.id | let id: String
+WorkshopManifest.Shortcut.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Shortcut.init(id:keys:actionID:) | init(id: String, keys: String, actionID: String)
+WorkshopManifest.Shortcut.keys | let keys: String
+WorkshopManifest.SignedRelease | struct SignedRelease
+WorkshopManifest.SignedRelease.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.SignedRelease.init(payload:signature:) | init(payload: Data, signature: Data)
+WorkshopManifest.SignedRelease.payload | let payload: Data
+WorkshopManifest.SignedRelease.signature | let signature: Data
+WorkshopManifest.SigningKeyRecord | struct SigningKeyRecord
+WorkshopManifest.SigningKeyRecord.channel | let channel: String
+WorkshopManifest.SigningKeyRecord.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.SigningKeyRecord.init(schema:keyID:publicKey:publisherID:organizationID:pluginID:namespace:channel:policyRevision:validFrom:validUntil:revoked:) | init(schema: String = SigningKeyRecord.schemaID, keyID: String, publicKey: String, publisherID: String, organizationID: String, pluginID: String, namespace: String, channel: String, policyRevision: UInt64, validFrom: Int64, validUntil: Int64, revoked: Bool = false)
+WorkshopManifest.SigningKeyRecord.keyID | let keyID: String
+WorkshopManifest.SigningKeyRecord.namespace | let namespace: String
+WorkshopManifest.SigningKeyRecord.organizationID | let organizationID: String
+WorkshopManifest.SigningKeyRecord.pluginID | let pluginID: String
+WorkshopManifest.SigningKeyRecord.policyRevision | let policyRevision: UInt64
+WorkshopManifest.SigningKeyRecord.publicKey | let publicKey: String
+WorkshopManifest.SigningKeyRecord.publisherID | let publisherID: String
+WorkshopManifest.SigningKeyRecord.revoked | let revoked: Bool
+WorkshopManifest.SigningKeyRecord.schema | let schema: String
+WorkshopManifest.SigningKeyRecord.schemaID | static let schemaID: String
+WorkshopManifest.SigningKeyRecord.validFrom | let validFrom: Int64
+WorkshopManifest.SigningKeyRecord.validUntil | let validUntil: Int64
+WorkshopManifest.SlashCommand | struct SlashCommand
+WorkshopManifest.SlashCommand.actionID | let actionID: String
+WorkshopManifest.SlashCommand.command | let command: String
+WorkshopManifest.SlashCommand.init(command:pluginID:summary:actionID:) | init(command: String, pluginID: String, summary: String, actionID: String)
+WorkshopManifest.SlashCommand.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.SlashCommand.pluginID | let pluginID: String
+WorkshopManifest.SlashCommand.summary | let summary: String
+WorkshopManifest.Slot | struct Slot
+WorkshopManifest.Slot.id | let id: String
+WorkshopManifest.Slot.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Slot.init(id:parentID:) | init(id: String, parentID: String)
+WorkshopManifest.Slot.parentID | let parentID: String
+WorkshopManifest.Stage | struct Stage
+WorkshopManifest.Stage.breadcrumbLabel | let breadcrumbLabel: String
+WorkshopManifest.Stage.iconSystemName | let iconSystemName: String
+WorkshopManifest.Stage.id | let id: String
+WorkshopManifest.Stage.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Stage.init(id:pluginID:title:iconSystemName:breadcrumbLabel:shortcutKey:) | init(id: String, pluginID: String, title: String, iconSystemName: String, breadcrumbLabel: String, shortcutKey: String? = nil)
+WorkshopManifest.Stage.pluginID | let pluginID: String
+WorkshopManifest.Stage.shortcutKey | let shortcutKey: String?
+WorkshopManifest.Stage.title | let title: String
+WorkshopManifest.StorageSchema | struct StorageSchema
+WorkshopManifest.StorageSchema.id | let id: String
+WorkshopManifest.StorageSchema.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.StorageSchema.init(id:version:scope:schemaPath:) | init(id: String, version: Int, scope: AccessScope, schemaPath: String)
+WorkshopManifest.StorageSchema.schemaPath | let schemaPath: String
+WorkshopManifest.StorageSchema.scope | let scope: AccessScope
+WorkshopManifest.StorageSchema.version | let version: Int
+WorkshopManifest.Theme | struct Theme
+WorkshopManifest.Theme.id | let id: String
+WorkshopManifest.Theme.init(from:) | init(from decoder: any Decoder) throws
+WorkshopManifest.Theme.init(id:path:) | init(id: String, path: String)
+WorkshopManifest.Theme.path | let path: String
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.Sendable
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.SendableMetatype
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo SwiftUI.View

@@ -1,0 +1,15 @@
+{
+  "id": "example@0.2",
+  "name": "Example listing",
+  "version": "0.2.4",
+  "spiVersion": "0.2",
+  "summary": "Lists public fixture entries without running a provider.",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "supportedTransports": ["exec", "ipc"],
+  "features": { "required": [], "optional": ["details"] },
+  "operations": {
+    "list": { "required": true, "summary": "List the fixture entries." },
+    "inspect": { "feature": "details", "summary": "Describe a fixture entry." }
+  }
+}

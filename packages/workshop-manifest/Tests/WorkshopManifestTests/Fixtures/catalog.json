@@ -1,0 +1,21 @@
+{
+  "catalogs": [
+    {
+      "id": "sample",
+      "visibility": "public",
+      "definitions": [
+        "ewogICJpZCI6ICJleGFtcGxlQDAuMiIsCiAgIm5hbWUiOiAiRXhhbXBsZSBsaXN0aW5nIiwKICAidmVyc2lvbiI6ICIwLjIuNCIsCiAgInNwaVZlcnNpb24iOiAiMC4yIiwKICAic3VtbWFyeSI6ICJMaXN0cyBwdWJsaWMgZml4dHVyZSBlbnRyaWVzIHdpdGhvdXQgcnVubmluZyBhIHByb3ZpZGVyLiIsCiAgImNhcmRpbmFsaXR5IjogInNpbmdsZXRvbiIsCiAgImZhaWxNb2RlIjogImZhaWwtY2xvc2VkIiwKICAic3VwcG9ydGVkVHJhbnNwb3J0cyI6IFsiZXhlYyIsICJpcGMiXSwKICAiZmVhdHVyZXMiOiB7ICJyZXF1aXJlZCI6IFtdLCAib3B0aW9uYWwiOiBbImRldGFpbHMiXSB9LAogICJvcGVyYXRpb25zIjogewogICAgImxpc3QiOiB7ICJyZXF1aXJlZCI6IHRydWUsICJzdW1tYXJ5IjogIkxpc3QgdGhlIGZpeHR1cmUgZW50cmllcy4iIH0sCiAgICAiaW5zcGVjdCI6IHsgImZlYXR1cmUiOiAiZGV0YWlscyIsICJzdW1tYXJ5IjogIkRlc2NyaWJlIGEgZml4dHVyZSBlbnRyeS4iIH0KICB9Cn0K"
+      ]
+    }
+  ],
+  "pins": [
+    {
+      "catalogID": "sample",
+      "visibility": "public",
+      "contract": "example@0.2",
+      "contractVersion": "0.2.4",
+      "schemaDigest": "2aa69324004b5a88b4253da41566824db7cf4f6e3cca04abe97488b1ee026042"
+    }
+  ],
+  "providers": []
+}
