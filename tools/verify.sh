@@ -3,7 +3,8 @@
 set -euo pipefail
 python3 -m unittest discover -s tests
 python3 tools/release.py check
-flags=(--disable-sandbox --build-system native -j 5 -Xswiftc -warnings-as-errors -Xswiftc -strict-concurrency=complete)
+# Swift Testing runs suites in parallel. Concurrent increments must not be lost.
+flags=(-Xswiftc -Xllvm -Xswiftc -instrprof-atomic-counter-update-all --disable-sandbox --build-system native -j 5 -Xswiftc -warnings-as-errors -Xswiftc -strict-concurrency=complete)
 run_tests() {
   local package=$1
   echo "Testing $package"

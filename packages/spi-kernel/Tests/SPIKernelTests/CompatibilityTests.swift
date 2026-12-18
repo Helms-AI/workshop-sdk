@@ -96,6 +96,19 @@ struct CompatibilityTests {
         #expect(Set(AssistantMemoryKind.allCases.map(\.label)).count == 4)
     }
 
+    @Test func exactVersionIsNotAChannel() {
+        for suffix in ["0.2.0", "1.2", "1.0.0", "1.2.0-beta", "1.2.3+build"] {
+            #expect(SpiSemver.contractChannelEpoch("example/reviews@" + suffix) == nil)
+        }
+    }
+
+    @Test func matchingPrereleaseIdentifiersIgnoreBuildMetadata() {
+        for version in ["1.0.0-beta", "1.0.0-beta.1", "0.3.2-rc.1.test"] {
+            #expect(SpiSemver.compare(version, version) == 0)
+            #expect(SpiSemver.compare(version + "+one", version + "+two") == 0)
+        }
+    }
+
     @Test func semverPrecedenceAndRangeBoundaries() {
         let ordered = ["alpha", "alpha.1", "alpha.beta", "beta", "beta.2", "beta.11", "rc.1"]
         for (earlier, later) in zip(ordered, ordered.dropFirst()) {
@@ -123,5 +136,36 @@ struct CompatibilityTests {
             "sync": .object([:])
         ]))
         #expect(try port.sync()?.synced != true)
+    }
+}
+
+extension CompatibilityTests {
+    @Test func invalidChannelsAndOversizedVersionsDoNotMatch() {
+        #expect(!SpiSemver.contractVersionMatchesChannel(contractId: "reviews@1.0.0", version: "1.0.0"))
+        #expect(!SpiSemver.contractVersionMatchesChannel(contractId: "reviews@1", version: "1.0.18446744073709551616"))
+        #expect(SpiSemver.compare("bad", "broken") == -1)
+        #expect(SpiSemver.compare("broken", "bad") == 1)
+        #expect(SpiSemver.compare("broken", "broken") == 0)
+    }
+
+    @Test func nullIsNotAnEmptyObject() throws {
+        let null = try JSONDecoder().decode(SpiJsonValue.self, from: Data("null".utf8))
+        #expect(null == .null)
+        #expect(null.objectValue == nil)
+        #expect(SpiJsonValue.object([:]).objectValue == [:])
+    }
+
+    @Test func scopedHandlerFailureNeverFallsThroughToDefault() throws {
+        enum Offline: Error { case disconnected }
+        let descriptor = try #require(ADESpiMode.defaultSettingsDescriptors.first)
+        let scoped = StaticDemoSpiTransport(handlers: [descriptor.id: ["read": { _, _ in throw Offline.disconnected }]])
+        let fallback = StaticDemoSpiTransport(defaultHandlers: ["read": { _, _ in .bool(true) }])
+        let result = try StaticDemoSpiTransport.combining([scoped, fallback]).invoke(
+            descriptor: descriptor, op: "read", params: [:])
+        #expect(!result.ok)
+        #expect(result.provider == descriptor.id)
+        #expect(result.contractVersion == descriptor.contractVersion)
+        #expect(result.error?.code == "INTERNAL")
+        #expect(result.result == nil)
     }
 }

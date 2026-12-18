@@ -406,6 +406,14 @@ struct ExtensionPointAndMarketplaceTests {
         #expect(PluginReply(id: "r", value: 2).value == 2)
     }
 
+    @Test func stableCatalogRejectsUnrepresentableComponents() {
+        for version in ["1.x.0", "1.0.0-rc", "1..1", "1.0.-1", "4294967296.0.0"] {
+            #expect(!Marketplace.release(version))
+            #expect(!Marketplace.newer(version, than: "1.0.0"))
+        }
+        #expect(Marketplace.release("4294967295.0.0"))
+    }
+
     @Test func releasesCompareNumerically() {
         #expect(Marketplace.release("10.0.1"))
         #expect(!Marketplace.release("01.0.0"))

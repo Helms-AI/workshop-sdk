@@ -29,3 +29,7 @@ class IsolationTests(unittest.TestCase):
         script = Path("tools/verify.sh").read_text()
         self.assertIn("2>&1 | tee", script)
         self.assertIn("pipefail", script)
+
+    def test_parallel_profiles_use_atomic_counters(self) -> None:
+        flags = Path("tools/verify.sh").read_text()
+        self.assertIn("-Xswiftc -Xllvm -Xswiftc -instrprof-atomic-counter-update-all", flags)
