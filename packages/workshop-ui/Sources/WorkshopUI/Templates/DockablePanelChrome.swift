@@ -157,6 +157,7 @@ public struct DockablePanelChrome<HeaderAccessory: View, Content: View, Footer: 
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
+        .workshopCursor(.pointingHand)
         .help("Move \(policy.title)")
         .accessibilityLabel("Dock location for \(policy.title)")
     }
@@ -289,6 +290,20 @@ public struct DockableWorkspaceLayout: Sendable, Equatable {
     }
 }
 
+/// One tab shown along a collapsed dock edge strip in `DockableWorkspaceHost`.
+@available(macOS 14, *)
+public struct DockEdgeTabItem: Identifiable, Sendable, Equatable, Hashable {
+    public let id: String
+    public let title: String
+    public let isSelected: Bool
+
+    public init(id: String, title: String, isSelected: Bool = false) {
+        self.id = id
+        self.title = title
+        self.isSelected = isSelected
+    }
+}
+
 /// Four-zone dockable workspace container (leading, trailing, bottom, and floating) that preserves
 /// a minimum center width by auto-collapsing lower-priority drawers when horizontal space is tight.
 @available(macOS 14, *)
@@ -309,6 +324,12 @@ public struct DockableWorkspaceHost<
     private let leadingTabTitle: String
     private let trailingTabTitle: String
     private let bottomTabTitle: String
+    private let leadingEdgeTabs: [DockEdgeTabItem]
+    private let trailingEdgeTabs: [DockEdgeTabItem]
+    private let bottomEdgeTabs: [DockEdgeTabItem]
+    private let onSelectLeadingTab: (@MainActor (String) -> Void)?
+    private let onSelectTrailingTab: (@MainActor (String) -> Void)?
+    private let onSelectBottomTab: (@MainActor (String) -> Void)?
     private let preferTrailing: Bool
     private let onRevealSide: (@MainActor (DockLocation) -> Void)?
     private let resizesLeading: Bool
@@ -327,6 +348,7 @@ public struct DockableWorkspaceHost<
     @State private var leadingDragStart: Double?
     @State private var trailingDragStart: Double?
     @State private var bottomDragStart: Double?
+    @State private var hoveredDivider: DockLocation?
     @State private var leadingHover = DockHoverOverlayState()
     @State private var trailingHover = DockHoverOverlayState()
     @State private var bottomHover = DockHoverOverlayState()
@@ -348,6 +370,12 @@ public struct DockableWorkspaceHost<
         leadingTabTitle: String = "Left dock",
         trailingTabTitle: String = "Right dock",
         bottomTabTitle: String = "Bottom dock",
+        leadingEdgeTabs: [DockEdgeTabItem] = [],
+        trailingEdgeTabs: [DockEdgeTabItem] = [],
+        bottomEdgeTabs: [DockEdgeTabItem] = [],
+        onSelectLeadingTab: (@MainActor (String) -> Void)? = nil,
+        onSelectTrailingTab: (@MainActor (String) -> Void)? = nil,
+        onSelectBottomTab: (@MainActor (String) -> Void)? = nil,
         preferTrailing: Bool = false,
         onRevealSide: (@MainActor (DockLocation) -> Void)? = nil,
         onResizeLeading: ((Double) -> Void)? = nil,
@@ -369,6 +397,12 @@ public struct DockableWorkspaceHost<
         self.leadingTabTitle = leadingTabTitle
         self.trailingTabTitle = trailingTabTitle
         self.bottomTabTitle = bottomTabTitle
+        self.leadingEdgeTabs = leadingEdgeTabs
+        self.trailingEdgeTabs = trailingEdgeTabs
+        self.bottomEdgeTabs = bottomEdgeTabs
+        self.onSelectLeadingTab = onSelectLeadingTab
+        self.onSelectTrailingTab = onSelectTrailingTab
+        self.onSelectBottomTab = onSelectBottomTab
         self.preferTrailing = preferTrailing
         self.onRevealSide = onRevealSide
         self.resizesLeading = onResizeLeading != nil
@@ -509,7 +543,12 @@ public struct DockableWorkspaceHost<
             ZStack(alignment: .bottomTrailing) {
                 HStack(spacing: 0) {
                     if layout.showsLeadingUnpinnedTab {
-                        unpinnedSideTab(.leading, title: leadingTabTitle, isRevealed: leadingOverlayShown)
+                        unpinnedSideTab(
+                            .leading,
+                            tabs: resolvedEdgeTabs(leadingEdgeTabs, fallbackTitle: leadingTabTitle),
+                            isRevealed: leadingOverlayShown,
+                            onSelect: onSelectLeadingTab
+                        )
                     } else if layout.recoveryEdge == .leading {
                         recoveryTab(.leading)
                     } else if layout.showsLeading {
@@ -530,7 +569,11 @@ public struct DockableWorkspaceHost<
                             .clipped()
 
                         if layout.showsBottomUnpinnedTab {
-                            unpinnedBottomTab(title: bottomTabTitle, isRevealed: bottomOverlayShown)
+                            unpinnedBottomTab(
+                                tabs: resolvedEdgeTabs(bottomEdgeTabs, fallbackTitle: bottomTabTitle),
+                                isRevealed: bottomOverlayShown,
+                                onSelect: onSelectBottomTab
+                            )
                         } else if layout.showsBottom {
                             horizontalDivider(
                                 currentHeight: layout.bottomHeight,
@@ -545,7 +588,12 @@ public struct DockableWorkspaceHost<
                     .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity)
 
                     if layout.showsTrailingUnpinnedTab {
-                        unpinnedSideTab(.trailing, title: trailingTabTitle, isRevealed: trailingOverlayShown)
+                        unpinnedSideTab(
+                            .trailing,
+                            tabs: resolvedEdgeTabs(trailingEdgeTabs, fallbackTitle: trailingTabTitle),
+                            isRevealed: trailingOverlayShown,
+                            onSelect: onSelectTrailingTab
+                        )
                     } else if layout.recoveryEdge == .trailing {
                         recoveryTab(.trailing)
                     } else if layout.showsTrailing {
@@ -567,15 +615,14 @@ public struct DockableWorkspaceHost<
                         : Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion),
                     value: layout
                 )
-                // Floating hover overlays for unpinned docks — mounted via edge-aligned overlays
-                // so hover tracking stays strictly within the drawer bounds (never full-window)
-                // and overlays stay warm without tearing down live panel subtrees on every peek.
+                // Floating hover overlays for unpinned docks — mounted flush against the window edge
+                // so the collapsed edge tabs hide completely whenever the drawer is expanded.
                 .overlay(alignment: .leading) {
                     if layout.showsLeadingUnpinnedTab {
                         unpinnedOverlay(
                             edge: .leading,
                             isShown: leadingOverlayShown,
-                            inset: EdgeInsets(top: 0, leading: theme.size.control, bottom: 0, trailing: 0),
+                            inset: EdgeInsets(),
                             shadowOffset: CGSize(width: 4, height: 0)
                         ) {
                             HStack(spacing: 0) {
@@ -597,7 +644,7 @@ public struct DockableWorkspaceHost<
                         unpinnedOverlay(
                             edge: .trailing,
                             isShown: trailingOverlayShown,
-                            inset: EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: theme.size.control),
+                            inset: EdgeInsets(),
                             shadowOffset: CGSize(width: -4, height: 0)
                         ) {
                             HStack(spacing: 0) {
@@ -619,7 +666,7 @@ public struct DockableWorkspaceHost<
                         unpinnedOverlay(
                             edge: .bottom,
                             isShown: bottomOverlayShown,
-                            inset: EdgeInsets(top: 0, leading: 0, bottom: theme.size.controlSm, trailing: 0),
+                            inset: EdgeInsets(),
                             shadowOffset: CGSize(width: 0, height: -4)
                         ) {
                             VStack(spacing: 0) {
@@ -678,45 +725,88 @@ public struct DockableWorkspaceHost<
             .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isShown)
     }
 
-    private func unpinnedSideTab(_ edge: SideRailEdge, title: String, isRevealed: Bool) -> some View {
+    private func resolvedEdgeTabs(_ items: [DockEdgeTabItem], fallbackTitle: String) -> [DockEdgeTabItem] {
+        items.isEmpty ? [DockEdgeTabItem(id: "default", title: fallbackTitle, isSelected: true)] : items
+    }
+
+    private func unpinnedSideTab(
+        _ edge: SideRailEdge,
+        tabs: [DockEdgeTabItem],
+        isRevealed: Bool,
+        onSelect: (@MainActor (String) -> Void)?
+    ) -> some View {
         let dockEdge: DockLocation = (edge == .leading) ? .leading : .trailing
-        return VerticalTab(title: title, edge: edge, isExpanded: isRevealed) {
-            updateHover(edge: dockEdge, tab: !isRevealed)
+        return VStack(spacing: theme.space.s1) {
+            ForEach(tabs) { tab in
+                VerticalTab(title: tab.title, edge: edge, isExpanded: false) {
+                    onSelect?(tab.id)
+                    updateHover(edge: dockEdge, tab: true)
+                }
+                .help("Hover or click to open \(tab.title)")
+                .onHover { hovering in
+                    if hovering {
+                        onSelect?(tab.id)
+                    }
+                    updateHover(edge: dockEdge, tab: hovering)
+                }
+            }
+            Spacer(minLength: 0)
         }
-        .help("Hover to preview \(title) over the surface")
+        .padding(.vertical, theme.space.s2)
         .frame(width: theme.size.control)
-        .frame(maxHeight: .infinity)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(theme.color(\.bg100))
         .overlay(alignment: edge == .leading ? .trailing : .leading) {
             Hairline(.vertical)
         }
-        .onHover { hovering in
-            updateHover(edge: dockEdge, tab: hovering)
-        }
+        .opacity(isRevealed ? 0 : 1)
+        .allowsHitTesting(!isRevealed)
+        .accessibilityHidden(isRevealed)
+        .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isRevealed)
     }
 
-    private func unpinnedBottomTab(title: String, isRevealed: Bool) -> some View {
-        Button {
-            updateHover(edge: .bottom, tab: !isRevealed)
-        } label: {
-            HStack(spacing: theme.space.s1_5) {
-                Image(systemName: isRevealed ? "chevron.down" : "chevron.up")
-                    .font(theme.font(\.caption, weight: .semibold))
-                Text(title)
-                    .font(theme.font(\.caption, weight: .medium))
+    private func unpinnedBottomTab(
+        tabs: [DockEdgeTabItem],
+        isRevealed: Bool,
+        onSelect: (@MainActor (String) -> Void)?
+    ) -> some View {
+        HStack(spacing: theme.space.s2) {
+            ForEach(tabs) { tab in
+                Button {
+                    onSelect?(tab.id)
+                    updateHover(edge: .bottom, tab: true)
+                } label: {
+                    HStack(spacing: theme.space.s1_5) {
+                        Image(systemName: "chevron.up")
+                            .font(theme.font(\.caption, weight: .semibold))
+                        Text(tab.title)
+                            .font(theme.font(\.caption, weight: .medium))
+                    }
+                    .foregroundStyle(tab.isSelected ? theme.color(\.text100) : theme.color(\.text200))
+                    .padding(.horizontal, theme.space.s2_5)
+                    .frame(height: theme.size.controlSm)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .workshopCursor(.pointingHand)
+                .help("Hover or click to open \(tab.title)")
+                .accessibilityLabel("Preview \(tab.title)")
+                .onHover { hovering in
+                    if hovering {
+                        onSelect?(tab.id)
+                    }
+                    updateHover(edge: .bottom, tab: hovering)
+                }
             }
-            .foregroundStyle(isRevealed ? theme.color(\.text100) : theme.color(\.text200))
-            .frame(maxWidth: .infinity)
-            .frame(height: theme.size.controlSm)
-            .background(theme.color(\.bg100))
-            .overlay(alignment: .top) { Hairline(.horizontal) }
         }
-        .buttonStyle(.plain)
-        .help("Hover to preview \(title) over the surface")
-        .accessibilityLabel("Preview \(title)")
-        .onHover { hovering in
-            updateHover(edge: .bottom, tab: hovering)
-        }
+        .frame(maxWidth: .infinity)
+        .frame(height: theme.size.controlSm)
+        .background(theme.color(\.bg100))
+        .overlay(alignment: .top) { Hairline(.horizontal) }
+        .opacity(isRevealed ? 0 : 1)
+        .allowsHitTesting(!isRevealed)
+        .accessibilityHidden(isRevealed)
+        .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isRevealed)
     }
 
     private func updateHover(edge: DockLocation, tab: Bool? = nil, panel: Bool? = nil, dragging: Bool? = nil) {
@@ -811,13 +901,27 @@ public struct DockableWorkspaceHost<
         onResize: ((Double) -> Void)?
     ) -> some View {
         if let onResize {
+            let edge: DockLocation = isLeading ? .leading : .trailing
+            let isDragging = isLeading ? (leadingDragStart != nil) : (trailingDragStart != nil)
+            let isHovered = hoveredDivider == edge
             ZStack {
-                Color.clear
-                    .frame(width: theme.space.s1_5)
-                    .contentShape(Rectangle())
-                Hairline(.vertical)
+                if isDragging {
+                    Rectangle()
+                        .fill(theme.color(\.accentSoft))
+                        .frame(width: theme.space.s1_5)
+                }
+                Rectangle()
+                    .fill(theme.color((isDragging || isHovered) ? \.accent : \.line200))
+                    .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
+                    .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
             }
+            .frame(width: theme.space.s1_5)
+            .contentShape(Rectangle())
             .frame(maxHeight: .infinity)
+            .onHover { inside in
+                hoveredDivider = inside ? edge : (hoveredDivider == edge ? nil : hoveredDivider)
+            }
+            .workshopCursor(.resizeLeftRight)
             .gesture(
                 DragGesture(minimumDistance: 1, coordinateSpace: .global)
                     .onChanged { value in
@@ -869,13 +973,26 @@ public struct DockableWorkspaceHost<
         onResize: ((Double) -> Void)?
     ) -> some View {
         if let onResize {
+            let isDragging = bottomDragStart != nil
+            let isHovered = hoveredDivider == .bottom
             ZStack {
-                Color.clear
-                    .frame(height: theme.space.s1_5)
-                    .contentShape(Rectangle())
-                Hairline(.horizontal)
+                if isDragging {
+                    Rectangle()
+                        .fill(theme.color(\.accentSoft))
+                        .frame(height: theme.space.s1_5)
+                }
+                Rectangle()
+                    .fill(theme.color((isDragging || isHovered) ? \.accent : \.line200))
+                    .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
+                    .frame(height: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
             }
+            .frame(height: theme.space.s1_5)
+            .contentShape(Rectangle())
             .frame(maxWidth: .infinity)
+            .onHover { inside in
+                hoveredDivider = inside ? .bottom : (hoveredDivider == .bottom ? nil : hoveredDivider)
+            }
+            .workshopCursor(.resizeUpDown)
             .gesture(
                 DragGesture(minimumDistance: 1, coordinateSpace: .global)
                     .onChanged { value in
@@ -919,6 +1036,12 @@ extension DockableWorkspaceHost where Floating == EmptyView {
         leadingTabTitle: String = "Left dock",
         trailingTabTitle: String = "Right dock",
         bottomTabTitle: String = "Bottom dock",
+        leadingEdgeTabs: [DockEdgeTabItem] = [],
+        trailingEdgeTabs: [DockEdgeTabItem] = [],
+        bottomEdgeTabs: [DockEdgeTabItem] = [],
+        onSelectLeadingTab: (@MainActor (String) -> Void)? = nil,
+        onSelectTrailingTab: (@MainActor (String) -> Void)? = nil,
+        onSelectBottomTab: (@MainActor (String) -> Void)? = nil,
         preferTrailing: Bool = false,
         onRevealSide: (@MainActor (DockLocation) -> Void)? = nil,
         onResizeLeading: ((Double) -> Void)? = nil,
@@ -940,6 +1063,12 @@ extension DockableWorkspaceHost where Floating == EmptyView {
             leadingTabTitle: leadingTabTitle,
             trailingTabTitle: trailingTabTitle,
             bottomTabTitle: bottomTabTitle,
+            leadingEdgeTabs: leadingEdgeTabs,
+            trailingEdgeTabs: trailingEdgeTabs,
+            bottomEdgeTabs: bottomEdgeTabs,
+            onSelectLeadingTab: onSelectLeadingTab,
+            onSelectTrailingTab: onSelectTrailingTab,
+            onSelectBottomTab: onSelectBottomTab,
             preferTrailing: preferTrailing,
             onRevealSide: onRevealSide,
             onResizeLeading: onResizeLeading,

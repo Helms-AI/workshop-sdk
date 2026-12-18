@@ -79,6 +79,7 @@ private struct IconButtonBody<Label: View>: View {
             .offset(y: isEnabled && isPressed ? Metrics.pressDepth : 0)
             .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isHovered)
             .onHover { isHovered = $0 }
+            .workshopCursor(.pointingHand)
     }
 }
 

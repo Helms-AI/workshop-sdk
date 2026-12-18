@@ -43,6 +43,7 @@ private struct SwitchToggleBody: View {
         .focused($isFocused)
         .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
         .onHover { isHovered = $0 }
+        .workshopCursor(.pointingHand)
         .accessibilityAddTraits(.isToggle)
         .accessibilityValue(configuration.isOn ? "On" : "Off")
     }
@@ -113,6 +114,7 @@ private struct CheckboxToggleBody: View {
         .focused($isFocused)
         .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
         .onHover { isHovered = $0 }
+        .workshopCursor(.pointingHand)
         .accessibilityAddTraits(.isToggle)
         .accessibilityValue(configuration.isOn ? "Checked" : "Unchecked")
     }

@@ -74,6 +74,7 @@ public struct SearchBar<Trailing: View>: InspectableComponent {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .workshopCursor(.pointingHand)
                 .disabled(!isEnabled)
                 .accessibilityLabel("Clear search")
             }

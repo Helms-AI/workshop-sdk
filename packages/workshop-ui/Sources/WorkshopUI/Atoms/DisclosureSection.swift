@@ -65,6 +65,7 @@ public struct DisclosureSection<Trailing: View, Content: View>: InspectableCompo
                 }
                 .buttonStyle(.plain)
                 .focused($isFocused)
+                .workshopCursor(.pointingHand)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityLabel(title)
                 .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")

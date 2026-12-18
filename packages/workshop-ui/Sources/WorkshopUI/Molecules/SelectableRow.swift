@@ -98,6 +98,7 @@ public struct SelectableRow<Content: View>: InspectableComponent {
         .buttonStyle(.plain)
         .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: state)
         .onHover { isHovered = $0 }
+        .workshopCursor(.pointingHand)
         .accessibilityLabel(accessibilityName)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }

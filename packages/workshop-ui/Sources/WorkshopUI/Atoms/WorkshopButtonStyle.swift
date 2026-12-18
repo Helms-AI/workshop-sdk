@@ -121,6 +121,7 @@ struct WorkshopButtonBody<Label: View>: View {
             .offset(y: look.offset)
             .animation(Motion.animation(\.base, in: theme, reduceMotion: reduceMotion), value: isHovered)
             .onHover { isHovered = $0 }
+            .workshopCursor(.pointingHand)
             .inspectable(
                 ComponentDescriptor(
                     id: "atom.button.\(variant.rawValue)",

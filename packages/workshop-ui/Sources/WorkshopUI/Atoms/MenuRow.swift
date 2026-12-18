@@ -94,6 +94,7 @@ public struct MenuRow<Trailing: View>: InspectableComponent {
         .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
         .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isHovered)
         .onHover { isHovered = $0 }
+        .workshopCursor(.pointingHand)
         .accessibilityLabel(title)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }

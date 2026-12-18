@@ -76,6 +76,7 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
         .modifier(SelectChrome(isHovered: isHovered, isInvalid: isInvalid))
         .focusRing(isFocused: isFocused)
         .onHover { isHovered = $0 }
+        .workshopCursor(.pointingHand)
         .accessibilityLabel(accessibilityName)
         .accessibilityValue(title)
     }

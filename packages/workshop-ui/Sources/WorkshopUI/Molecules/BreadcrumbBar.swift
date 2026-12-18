@@ -79,6 +79,7 @@ public struct BreadcrumbBar<Trailing: View>: InspectableComponent {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .workshopCursor(.pointingHand)
                     .onHover { isOver in
                         hoveredID = isOver ? item.id : (hoveredID == item.id ? nil : hoveredID)
                     }
