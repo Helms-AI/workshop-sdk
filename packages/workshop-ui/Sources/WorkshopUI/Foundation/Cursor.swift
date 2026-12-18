@@ -58,61 +58,13 @@ private struct WorkshopCursorModifier: ViewModifier {
     let cursor: WorkshopCursor
     let active: Bool
     @Environment(\.isEnabled) private var isEnabled
-    @State private var token = UUID()
 
     func body(content: Content) -> some View {
         let shouldApply = active && isEnabled
         if #available(macOS 15, *) {
             content.pointerStyle(shouldApply ? cursor.pointerStyle : .default)
         } else {
-            #if canImport(AppKit)
             content
-                .onHover { hovering in
-                    if hovering && shouldApply {
-                        WorkshopCursorCoordinator.shared.enter(token: token, cursor: cursor)
-                    } else {
-                        WorkshopCursorCoordinator.shared.leave(token: token)
-                    }
-                }
-                .onChange(of: shouldApply) { _, nowActive in
-                    if !nowActive {
-                        WorkshopCursorCoordinator.shared.leave(token: token)
-                    }
-                }
-                .onDisappear {
-                    WorkshopCursorCoordinator.shared.leave(token: token)
-                }
-            #else
-            content
-            #endif
         }
     }
 }
-
-#if canImport(AppKit)
-/// Reference-counted fallback cursor stack for macOS 14 that prevents stuck cursors
-/// across fast hover transitions and view unmounts.
-@MainActor
-private final class WorkshopCursorCoordinator {
-    static let shared = WorkshopCursorCoordinator()
-    private var activeStack: [(token: UUID, cursor: WorkshopCursor)] = []
-
-    func enter(token: UUID, cursor: WorkshopCursor) {
-        activeStack.removeAll { $0.token == token }
-        activeStack.append((token, cursor))
-        applyTop()
-    }
-
-    func leave(token: UUID) {
-        let before = activeStack.count
-        activeStack.removeAll { $0.token == token }
-        if activeStack.count != before {
-            applyTop()
-        }
-    }
-
-    private func applyTop() {
-        (activeStack.last?.cursor.nsCursor ?? .arrow).set()
-    }
-}
-#endif
