@@ -33,4 +33,4 @@ Run `tools/remote.sh` with the previous exact release, the candidate and the pre
 
 ## Initial distribution history
 
-The `0.9.0` source tag remains available for reproducing the original build. Its parallel coverage report fluctuated below the promoted baseline, blocking archive signing. It is not an approved offline distribution. The `0.9.1` workflow uses atomic LLVM profile updates and explicit boundary tests. It preserves the `0.9.0` API and ABI. Use the signed release assets for distribution.
+The `0.9.0` source tag remains available for reproducing the original build. Its parallel coverage report fluctuated below the promoted baseline, blocking archive signing. It is not an approved offline distribution. The `0.9.1` workflow uses atomic LLVM profile updates and explicit boundary tests. It runs each package's tests in parallel and measures the combined suite serially. It preserves the `0.9.0` API and ABI. Use the signed release assets for distribution.

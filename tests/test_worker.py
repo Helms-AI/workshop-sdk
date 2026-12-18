@@ -33,3 +33,9 @@ class IsolationTests(unittest.TestCase):
     def test_parallel_profiles_use_atomic_counters(self) -> None:
         flags = Path("tools/verify.sh").read_text()
         self.assertIn("-Xswiftc -Xllvm -Xswiftc -instrprof-atomic-counter-update-all", flags)
+
+    def test_aggregate_profiles_use_serial_test_execution(self) -> None:
+        script = Path("tools/verify.sh").read_text()
+        self.assertIn("run_tests . --no-parallel", script)
+        self.assertIn('swift test "${flags[@]}" "$@"', script)
+        self.assertIn('run_tests "packages/$name"\n', script)

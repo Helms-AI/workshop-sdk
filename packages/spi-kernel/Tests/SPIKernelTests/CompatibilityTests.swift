@@ -155,6 +155,28 @@ extension CompatibilityTests {
         #expect(SpiJsonValue.object([:]).objectValue == [:])
     }
 
+    @Test func wireNumbersMustBeFiniteAndIntegersMustBeWhole() {
+        for value in [SpiJsonValue.double(.infinity), .double(.nan), .string("42"), .bool(true), .null] {
+            #expect(!value.isNumber)
+            #expect(!value.isInteger)
+        }
+        #expect(SpiJsonValue.double(-3.25).isNumber)
+        #expect(!SpiJsonValue.double(-3.25).isInteger)
+        #expect(SpiJsonValue.double(-3).isInteger)
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(SpiJsonValue.self, from: Data("1e999".utf8))
+        }
+    }
+
+    @Test func zeroMajorCaretRangesRespectMissingComponents() {
+        for range in ["^0", "^0.x", "^0.X.X"] {
+            #expect(SpiSemver.satisfies("0.0.0", range: range))
+            #expect(SpiSemver.satisfies("0.99.99", range: range))
+            #expect(!SpiSemver.satisfies("1.0.0", range: range))
+        }
+        #expect(!SpiSemver.satisfies("0.1.0", range: "^0.0"))
+    }
+
     @Test func scopedHandlerFailureNeverFallsThroughToDefault() throws {
         enum Offline: Error { case disconnected }
         let descriptor = try #require(ADESpiMode.defaultSettingsDescriptors.first)
