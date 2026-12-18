@@ -1,0 +1,7 @@
+{
+  "diffPercent": 90,
+  "ceilingPercent": 95,
+  "stepBasisPoints": 50,
+  "stepUnits": 10,
+  "baseline": {}
+}

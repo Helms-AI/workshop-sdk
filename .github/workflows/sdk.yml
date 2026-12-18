@@ -1,0 +1,96 @@
+name: SDK verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['[0-9]*']
+
+permissions:
+  contents: read
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
+jobs:
+  verify:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify SDK in a fresh offline worker
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/main' && github.event.before) || github.sha }}
+        run: |
+          if git cat-file -e "$BASE_REF:.coverage-thresholds.json" 2>/dev/null; then
+            git diff --exit-code "$BASE_REF" -- .coverage-thresholds.json
+          fi
+          tools/isolated.sh bash tools/verify.sh
+      - name: Save verified release files
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-sdk
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 3
+
+  promote:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-sdk
+          path: dist
+      - name: Promote the measured baseline
+        run: |
+          cp dist/coverage.json .coverage-thresholds.json
+          git add .coverage-thresholds.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Promote SDK coverage baseline'
+            git push origin HEAD:main
+          fi
+
+  publish:
+    needs: verify
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      attestations: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-sdk
+          path: dist
+      - name: Check the tagged inputs
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          test "$(jq -r .version release.json)" = "$GITHUB_REF_NAME"
+          cmp release.json dist/release.json
+          (cd dist && sha256sum -c SHA256SUMS)
+      - id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Publish a new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          cp "$BUNDLE" dist/provenance.jsonl
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag \
+            --title "Workshop SDK $GITHUB_REF_NAME" \
+            --notes "SwiftPM commit \`$GITHUB_SHA\`. See preview.json for the ABI and interface digest. Verify the zip against SHA256SUMS and the signed provenance bundle."

@@ -1,0 +1,19 @@
+{
+  "version": "0.9.0",
+  "abiEpoch": 2,
+  "interfaceDigest": "7eb9d4ca99b871b55f6b994c4a8744d1c8f7abc415005e74992173a78d512129",
+  "swift": "6.0",
+  "macOS": 14,
+  "archive": "workshop-sdk-0.9.0.zip",
+  "package": "workshop-sdk",
+  "products": [
+    "UIBase",
+    "WorkshopTheme",
+    "SPIKernel",
+    "WorkshopContracts",
+    "WorkshopUI",
+    "WorkshopPanels",
+    "WorkshopKit",
+    "WorkshopMCP"
+  ]
+}

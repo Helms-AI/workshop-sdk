@@ -1,0 +1,16 @@
+{
+  "version": "0.9.0",
+  "abiEpoch": 2,
+  "swift": "6.0",
+  "macOS": 14,
+  "modules": [
+    {"name":"UIBase","package":"ui-base","dependencies":[]},
+    {"name":"WorkshopTheme","package":"workshop-theme","dependencies":[]},
+    {"name":"SPIKernel","package":"spi-kernel","dependencies":[]},
+    {"name":"WorkshopContracts","package":"workshop-contracts","dependencies":["WorkshopTheme"]},
+    {"name":"WorkshopUI","package":"workshop-ui","dependencies":["UIBase","WorkshopTheme"]},
+    {"name":"WorkshopPanels","package":"workshop-panels","dependencies":["UIBase","WorkshopTheme","WorkshopUI","WorkshopContracts"]},
+    {"name":"WorkshopKit","package":"workshop-kit","dependencies":["WorkshopContracts","WorkshopTheme"]},
+    {"name":"WorkshopMCP","package":"workshop-kit","dependencies":[]}
+  ]
+}

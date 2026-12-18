@@ -1,0 +1,4 @@
+# GitHub's hosted Xcode image, pending inclusion in actionlint's label registry.
+self-hosted-runner:
+  labels:
+    - xcode-27

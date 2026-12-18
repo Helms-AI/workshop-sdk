@@ -1,0 +1,35 @@
+# Compatibility and migration
+
+| Input | Supported use |
+| --- | --- |
+| Swift tools 6.0 or newer within Swift 6, macOS 14+ | Source packages, Swift 6 language mode |
+| Xcode 27.2, Apple silicon | Release validation, API extraction and coverage |
+| ABI epoch 2 | Current source interface. Rebuild clients that link against an older epoch. |
+| Earlier bundled SDK snapshots | Migrate source using the table below. Binary compatibility is not assumed. |
+| Harness SPI 0.2 and panel channels 0.1–0.3 | Keep published IDs and operations as written. |
+
+This is the first standalone SDK line. Earlier bundled snapshots had inconsistent version stamps and no standalone supported Git tag. The initial compatibility report establishes a public baseline. Existing installations can keep their original bundled versions.
+
+| Previous dependency | Migration |
+| --- | --- |
+| Local library directories or hidden linker flags | Use one root package and the same module names. Read the archive name and preview products from `preview.json`. |
+| Live transport, home or workspace discovery, polling and provider process helpers | Inject `SpiContainer(providers:pins:transport:)`. Keep configuration, binding and execution in the product. Empty catalogs have no ambient providers. |
+| Shared registries, receipts, trust tiers, data erasure or process management | Keep authority in the product. Pass a scoped protocol implementation and immutable values. Supply supported contracts to `HostContractCatalog` explicitly. |
+| Concrete providers and service-specific MCP tools | Supply a typed handler to `AuthoringTool`. Each `AuthoringServer` owns its session. |
+| System clipboard access | Inject `ClipboardWriting` or `SystemClipboard(write:)`. The default copy control is unavailable. |
+| Absolute component source paths | Use the module-qualified file ID for inspection. |
+| Legacy draft catalogs | Rebuild from the original typed output or text recipe and revision. New catalogs use “Workshop project”. |
+| Legacy plugin builder | `WorkshopPluginBuilder.validateManifest` only lints a workshop-plugin@1 declaration. Rebuild artifacts and attest them separately. |
+
+Compatibility names such as `@helms-ai/ade-harness@1`, `@helms-ai/ade-harness@2` and `ade/harness@1.0` carry their original spelling. Do not convert a host identifier into a public channel by stripping its version.
+
+For an existing provider, replace discovery with an explicit catalog.
+
+```swift
+import SPIKernel
+
+func lookup(_ providers: [SpiProviderDescriptor], using transport: any SpiTransport) -> SpiSelectionPlan {
+    let catalog = SpiContainer(providers: providers, transport: transport)
+    return catalog.resolve(contract: "@helms-ai/ade-harness@2", contractRange: "^2.0.0")
+}
+```

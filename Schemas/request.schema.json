@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review count request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spi","id","contract","op","params"],
+  "properties": {
+    "spi": {"const":"0.2"},
+    "id": {"type":"string","minLength":1},
+    "contract": {"const":"example/reviews@1.0"},
+    "op": {"const":"count"},
+    "params": {"enum":["open","closed"]}
+  }
+}

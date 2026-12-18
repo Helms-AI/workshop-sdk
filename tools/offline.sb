@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read-data file-write* (subpath "/Users") (subpath "/Volumes") (subpath "/Network") (subpath "/Library/Keychains") (subpath "/Applications/Workshop.app"))
+(deny appleevent-send)
+(deny mach-lookup (global-name-regex #"(?i:workshop|helms|pasteboard|securityd)"))
+(deny process-info* (target others))
