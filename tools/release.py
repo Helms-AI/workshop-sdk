@@ -209,6 +209,17 @@ def distribution(definition: Release) -> None:
         for p in sorted(folder.iterdir()) if p.is_file() and p.name != "SHA256SUMS"
     ))
 
+def consumer(pin: str) -> str:
+    if re.fullmatch("[a-f0-9]{40}", pin):
+        strategy = "revision"
+    elif re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", pin):
+        strategy = "exact"
+    else:
+        raise ValueError("provide a full revision or an exact release")
+    local = Path("Examples/Package.swift").read_text()
+    spec = f'.package(url: "https://github.com/Helms-AI/workshop-sdk.git", {strategy}: "{pin}")'
+    return local.replace('.package(name: sdk, path: "..")', spec)
+
 def main(action: str) -> None:
     definition = Release.read()
     definition.validate(subprocess.check_output(["swift", "--version"], text=True))

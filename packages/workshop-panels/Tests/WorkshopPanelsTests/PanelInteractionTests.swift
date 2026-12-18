@@ -100,3 +100,56 @@ struct PanelInteractionTests {
         #expect(draft == nil)
     }
 }
+
+extension PanelInteractionTests {
+    @Test func contactCanBeOpenedAndCancelledFromAPerson() throws {
+        var inputs: [PluginPanel.Input] = []
+        let window = mount(PanelLeaf(.person(PanelSearchContractTests.ada)) { inputs.append($0) })
+        defer { window.close() }
+        let root = try #require(window.contentView)
+        window.recalculateKeyViewLoop()
+        let contact = try #require(root.nextKeyView)
+        try #require(window.makeFirstResponder(contact))
+        root.layoutSubtreeIfNeeded()
+        try press("Message Ada", in: window)
+        try press("Cancel", in: window)
+        #expect(inputs.isEmpty)
+    }
+
+    @Test func cancelSearchContactReturnsToTheSuggestion() throws {
+        var inputs: [PluginPanel.Input] = []
+        let option = PanelSearchContractTests.ada
+        let window = mount(PanelLeaf(.search(prompt: "Find", query: "", options: [option], action: "Invite")) {
+            inputs.append($0)
+        })
+        defer { window.close() }
+        try press("Ada", in: window)
+        try press("Message", in: window)
+        try press("Cancel", in: window)
+        #expect(inputs.isEmpty)
+        try press("Invite", in: window)
+        #expect(inputs == [.choose(option.id)])
+    }
+}
+
+extension PanelInteractionTests {
+    @Test func staleFormBindingCannotReopenOrEditAnotherDraft() throws {
+        let saved = PanelContactDraft(option: "a", kind: .message, subject: "Review", body: "Hello")
+        var active: PanelContactDraft? = saved
+        let storage = Binding(get: { active }, set: { active = $0 })
+        #expect(storage.contactDraft(for: "b") == nil)
+        let form = try #require(storage.contactDraft(for: "a"))
+        form.wrappedValue.body = "Updated"
+        #expect(active?.body == "Updated")
+        active = nil
+        #expect(form.wrappedValue == saved)
+        form.wrappedValue.subject = "Late edit"
+        #expect(active == nil)
+        for next in [PanelContactDraft(option: "a", kind: .mention), PanelContactDraft(option: "b", kind: .message)] {
+            active = next
+            #expect(form.wrappedValue == saved)
+            form.wrappedValue.body = "Late edit"
+            #expect(active == next)
+        }
+    }
+}

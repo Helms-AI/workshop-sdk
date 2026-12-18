@@ -16,3 +16,12 @@ class ConsumerTests(unittest.TestCase):
             valid = json.loads(Path(f"Fixtures/{name}.json").read_text())
             self.assertEqual(set(valid), set(schema["required"]))
             self.assertFalse(schema["additionalProperties"])
+
+    def test_remote_pins(self) -> None:
+        from tools import release
+        for value in ("main", "latest", "HEAD", "0.9", "4" * 39):
+            with self.assertRaises(ValueError):
+                release.consumer(value)
+        self.assertIn('revision: "' + 'f' * 40 + '"', release.consumer("f" * 40))
+        self.assertIn('exact: "2.5.1"', release.consumer("2.5.1"))
+        self.assertNotIn('path: ".."', release.consumer("2.5.1"))

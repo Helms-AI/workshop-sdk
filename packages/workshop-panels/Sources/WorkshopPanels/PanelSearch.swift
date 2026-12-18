@@ -35,6 +35,27 @@ struct PanelContactDraft: Equatable, Sendable {
     }
 }
 
+extension Binding where Value == PanelContactDraft? {
+    /// SwiftUI may read a field as its form disappears. Keep that read local to
+    /// the outgoing draft and discard late edits after cancellation or replacement.
+    @MainActor
+    func contactDraft(for option: String) -> Binding<PanelContactDraft>? {
+        guard let original = wrappedValue, original.option == option else { return nil }
+        return Binding<PanelContactDraft>(
+            get: {
+                guard let live = wrappedValue, live.option == option, live.kind == original.kind else {
+                    return original
+                }
+                return live
+            },
+            set: { edited in
+                guard let live = wrappedValue, live.option == option, live.kind == original.kind else { return }
+                wrappedValue = edited
+            }
+        )
+    }
+}
+
 /// Words and small rules shared by the search field, the person row and the card.
 @available(macOS 14, *)
 enum PanelContactText {
@@ -243,7 +264,7 @@ struct PanelCard: InspectableComponent {
                 }
                 .padding(.leading, theme.space.s4)
             }
-            if let current = Binding($draft), current.wrappedValue.option == option.id {
+            if let current = $draft.contactDraft(for: option.id) {
                 PanelContactForm(name: option.label, draft: current, send: { input in
                     send(input)
                     draft = nil
@@ -472,7 +493,7 @@ struct PanelPerson: InspectableComponent {
             .frame(minHeight: theme.size.row)
             .contentShape(Rectangle())
             .onHover { over = $0 }
-            if let current = Binding($draft), current.wrappedValue.option == option.id {
+            if let current = $draft.contactDraft(for: option.id) {
                 PanelContactForm(name: option.label, draft: current, send: { input in
                     send(input)
                     draft = nil

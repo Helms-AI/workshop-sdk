@@ -26,3 +26,7 @@ grep '  workshop-sdk-.*\.zip$' SHA256SUMS | shasum -a 256 -c -
 2. Identify the last unaffected release in the consumer's verified history. Recheck its provenance and checksums, restore the exact package requirement and lockfile, and rebuild in a fresh cache. For local packages, repoint the dependency to a separately verified extraction.
 3. Run all three examples and the consumer suite before re-enabling distribution. Keep older supported releases available. Never retag a release or substitute a file under an existing checksum.
 4. If no earlier standalone release exists, disable that integration and keep the last known good application build. Publish a corrected version with a new tag after review. Confirm the compromised digest remains denied.
+
+## Test an external upgrade and rollback
+
+Run `tools/remote.sh` with the previous exact release, the candidate and the previous release again, in that order. A full commit SHA also works before a tag is available. The tool creates a consumer with a new home directory, disables credential helpers, checks for a single resolved package, then denies network access while building and running the panel, provider and command. For the first release, use the verified extraction commit as the earlier pin.
