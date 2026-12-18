@@ -235,7 +235,20 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
             content()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(theme.color(\.bg100))
+        .background {
+            if isOverlay {
+                Rectangle()
+                    .fill(theme.color(\.bg100))
+                    .shadow(
+                        color: theme.color(\.scrim).opacity(0.32),
+                        radius: theme.space.s3,
+                        x: edge == .leading ? theme.space.s1 : -theme.space.s1,
+                        y: 0
+                    )
+            } else {
+                theme.color(\.bg100)
+            }
+        }
         .overlay(alignment: edge == .leading ? .trailing : .leading) {
             if isOverlay {
                 Rectangle()
@@ -243,12 +256,6 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
                     .frame(width: Metrics.hairline)
             }
         }
-        .shadow(
-            color: isOverlay ? theme.color(\.scrim).opacity(0.32) : .clear,
-            radius: isOverlay ? theme.space.s3 : 0,
-            x: isOverlay ? (edge == .leading ? theme.space.s1 : -theme.space.s1) : 0,
-            y: 0
-        )
     }
 
     // MARK: - Resize Handle
