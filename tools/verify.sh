@@ -71,3 +71,5 @@ unzip -q "dist/$archive" -d "../SDK path with spaces"
 cd "../SDK path with spaces/workshop-sdk"
 python3 tools/release.py check
 bash tools/examples.sh
+swift run "${flags[@]}" --package-path Examples/Bindings BindingsExample \
+  "$(cat packages/workshop-bindings/Tests/WorkshopBindingsTests/Fixtures/provider.json)"

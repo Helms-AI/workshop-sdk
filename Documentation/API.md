@@ -13,6 +13,7 @@ The SwiftPM identity is `workshop-sdk`. Each library has the same module and pro
 | WorkshopKit | Panel builders, typed publications, draft validation and command data | WorkshopContracts, WorkshopTheme |
 | WorkshopManifest | Offline v2 declaration, discovery and release inspection | None |
 | WorkshopMCP | In-memory JSON-RPC authoring sessions | None |
+| WorkshopBindings | [Signed actions, panels, controls and slots](Bindings.md) | WorkshopManifest, WorkshopContracts |
 
 The [release definition](../release.json) is the machine-readable dependency inventory. Frameworks come from Apple's SDK. Swift Testing is used only by tests. No external fonts, theme packages, scripts or plugin executables need to be installed. The Swift theme constants include Helms AI's generated values under the SDK license.
 

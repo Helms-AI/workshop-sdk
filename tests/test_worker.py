@@ -39,3 +39,9 @@ class IsolationTests(unittest.TestCase):
         self.assertIn("run_tests . --no-parallel", script)
         self.assertIn('swift test "${flags[@]}" "$@"', script)
         self.assertIn('run_tests "packages/$name"\n', script)
+
+    def test_archive_exercises_independent_binding_consumer(self) -> None:
+        script = Path("tools/verify.sh").read_text()
+        self.assertIn("--package-path Examples/Bindings", script)
+        self.assertIn("BindingsExample", script)
+        self.assertIn('package: "workshop-sdk"', Path("Examples/Bindings/Package.swift").read_text())

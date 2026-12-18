@@ -1,0 +1,143 @@
+{
+  "schema": "workshop-plugin@2",
+  "id": "example.notes",
+  "publisherID": "publisher-example",
+  "organizationID": "org-example",
+  "name": "Notes",
+  "summary": "Review notes for the current project.",
+  "version": "1.2.3",
+  "channel": "stable",
+  "license": "MIT",
+  "repositoryURL": "https://github.com/example/notes",
+  "sourceRevision": "0123456789abcdef0123456789abcdef01234567",
+  "workshopRange": ">=0.1.0",
+  "sdk": {
+    "version": "0.8.0",
+    "abiEpoch": 1,
+    "interfaceSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "platforms": [
+    "macOS"
+  ],
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "discovery": {
+    "offers": [
+      {
+        "contract": "example@0.2",
+        "contractVersion": "0.2.4",
+        "schemaDigest": "2aa69324004b5a88b4253da41566824db7cf4f6e3cca04abe97488b1ee026042",
+        "id": "fixture",
+        "operations": [
+          "list"
+        ],
+        "features": [],
+        "transport": "exec",
+        "entrypoint": "bin/notes"
+      }
+    ],
+    "consumers": [],
+    "tools": [],
+    "legacyHostIDs": []
+  },
+  "contributions": {
+    "stages": [
+      {
+        "id": "example.notes.stage",
+        "pluginID": "example.notes",
+        "title": "Notes",
+        "iconSystemName": "note.text",
+        "breadcrumbLabel": "Notes",
+        "shortcutKey": "n"
+      }
+    ],
+    "slots": [
+      {
+        "id": "example.notes.list",
+        "parentID": "example.notes.stage"
+      },
+      {
+        "id": "example.notes.detail",
+        "parentID": "example.notes.list"
+      }
+    ],
+    "actions": [
+      {
+        "id": "example.notes.open",
+        "title": "Open notes"
+      }
+    ],
+    "menus": [
+      {
+        "id": "example.notes.menu",
+        "title": "Notes",
+        "actionID": "example.notes.open"
+      }
+    ],
+    "settings": [
+      {
+        "id": "example.notes.wrap",
+        "title": "Wrap lines",
+        "kind": "toggle"
+      }
+    ],
+    "slashCommands": [
+      {
+        "command": "/notes",
+        "pluginID": "example.notes",
+        "summary": "Open project notes",
+        "actionID": "example.notes.open"
+      }
+    ],
+    "shortcuts": [
+      {
+        "id": "example.notes.shortcut",
+        "keys": "command+shift+n",
+        "actionID": "example.notes.open"
+      }
+    ],
+    "themes": [
+      {
+        "id": "example.notes.paper",
+        "path": "Themes/paper.json"
+      }
+    ]
+  },
+  "storage": [
+    {
+      "id": "example.notes.preferences",
+      "version": 1,
+      "scope": "project",
+      "schemaPath": "Schemas/preferences.json"
+    }
+  ],
+  "resources": {
+    "memoryMiB": 64,
+    "maxProcesses": 1,
+    "timeoutSeconds": 30
+  },
+  "permissions": [
+    {
+      "id": "example.notes.read",
+      "operation": "read",
+      "scope": "project",
+      "reason": "Display notes for this project."
+    }
+  ],
+  "dataUse": [
+    {
+      "category": "projectContent",
+      "purpose": "Display project notes.",
+      "retention": "session",
+      "permissionID": "example.notes.read"
+    }
+  ],
+  "lifecycle": {
+    "onDisable": "retain",
+    "onUninstall": "confirmPurge",
+    "onUpdate": "migrate",
+    "rollback": "restoreSnapshot"
+  }
+}

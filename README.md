@@ -14,7 +14,7 @@ let package = Package(
     name: "Reviews",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/Helms-AI/workshop-sdk.git", exact: "0.9.1")
+        .package(url: "https://github.com/Helms-AI/workshop-sdk.git", exact: "0.10.0")
     ],
     targets: [
         .executableTarget(name: "Reviews", dependencies: [
@@ -41,6 +41,10 @@ Commit your application's `Package.resolved` to retain the exact source revision
 ## Validate a plugin
 
 Use the `WorkshopManifest` library or run `swift run workshop-manifest validate path/to/workshop-plugin.json` from the SDK directory. The [manifest guide](packages/workshop-manifest/README.md) covers signing, verification and migration.
+
+## Bind actions and panels
+
+Add the optional `WorkshopBindings` library to sign and verify explicit routes from actions to provider operations and from stages to declarative panels. The [binding guide](Documentation/Bindings.md) includes a runnable Swift example. Existing v2 declarations and release files stay unchanged.
 
 ## Work offline
 

@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "WorkshopMCP", targets: ["WorkshopMCP"]),
         .library(name: "WorkshopManifest", targets: ["WorkshopManifest"]),
         .executable(name: "workshop-manifest", targets: ["ManifestCLI"]),
+        .library(name: "WorkshopBindings", targets: ["WorkshopBindings"]),
     ],
     targets: [
         .target(name: "UIBase", dependencies: [], path: "packages/ui-base/Sources/UIBase"),
@@ -37,6 +38,8 @@ let package = Package(
         .target(name: "WorkshopManifest", dependencies: [], path: "packages/workshop-manifest/Sources/WorkshopManifest"),
         .testTarget(name: "WorkshopManifestTests", dependencies: ["WorkshopManifest"], path: "packages/workshop-manifest/Tests/WorkshopManifestTests", resources: [.copy("Fixtures")]),
         .executableTarget(name: "ManifestCLI", dependencies: ["WorkshopManifest"], path: "packages/workshop-manifest/Sources/ManifestCLI"),
+        .target(name: "WorkshopBindings", dependencies: ["WorkshopManifest", "WorkshopContracts"], path: "packages/workshop-bindings/Sources/WorkshopBindings"),
+        .testTarget(name: "WorkshopBindingsTests", dependencies: ["WorkshopBindings", "WorkshopManifest", "WorkshopContracts"], path: "packages/workshop-bindings/Tests/WorkshopBindingsTests", resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]
 )

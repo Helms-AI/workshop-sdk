@@ -1,5 +1,5 @@
 {
-  "version": "0.9.1",
+  "version": "0.10.0",
   "abiEpoch": 2,
   "swift": "6.0",
   "macOS": 14,
@@ -12,6 +12,7 @@
     {"name":"WorkshopPanels","package":"workshop-panels","dependencies":["UIBase","WorkshopTheme","WorkshopUI","WorkshopContracts"]},
     {"name":"WorkshopKit","package":"workshop-kit","dependencies":["WorkshopContracts","WorkshopTheme"]},
     {"name":"WorkshopMCP","package":"workshop-kit","dependencies":[]},
-    {"name":"WorkshopManifest","package":"workshop-manifest","dependencies":[],"fixtures":true,"executable":"workshop-manifest","cli":"ManifestCLI"}
+    {"name":"WorkshopManifest","package":"workshop-manifest","dependencies":[],"fixtures":true,"executable":"workshop-manifest","cli":"ManifestCLI"},
+    {"name":"WorkshopBindings","package":"workshop-bindings","dependencies":["WorkshopManifest","WorkshopContracts"],"fixtures":true}
   ]
 }
