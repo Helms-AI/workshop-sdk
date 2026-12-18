@@ -137,12 +137,26 @@ class Release:
     def generate(self, digest: str) -> dict[Path, str]:
         stamp = f"""// Generated from release.json and the public API snapshot.
 public enum WorkshopSDKRelease {{
-    public static let version: String = "{self.version}"
-    public static let abiEpoch: Int = {self.abiEpoch}
-    public static let interfaceDigest: String = "{digest}"
+    public static let version: String = stamp.sdkVersion
+    public static let abiEpoch: Int = stamp.sdkAbiEpoch
+    public static let interfaceDigest: String = stamp.sdkInterfaceSHA256
+
+    private static let stamp: WorkshopPluginBuildStamp = {{
+        WorkshopPluginBuildStamp(
+            sdkVersion: "{self.version}",
+            sdkAbiEpoch: {self.abiEpoch},
+            sdkInterfaceSHA256: "{digest}"
+        )
+    }}()
 }}
 """
+        readme = Path("README.md")
+        install, count = re.subn(
+            r'(?<=workshop-sdk\.git", exact: ")[^"]+', self.version, readme.read_text())
+        if count != 1:
+            raise ValueError("expected one SDK installation example")
         return {
+            readme: install,
             Path("Package.swift"): self.manifest(),
             Path("packages/workshop-contracts/Sources/WorkshopContracts/WorkshopSDKRelease.swift"): stamp,
             Path("preview.json"): json.dumps({

@@ -155,3 +155,77 @@ struct InvitationTests {
         }
     }
 }
+
+extension InvitationTests {
+    /// Earlier providers may omit envelope metadata and return only operation-specific fields.
+    private struct MinimalReplies: SpiTransport {
+        let results: [String: SpiJsonValue]
+
+        func invoke(descriptor: SpiProviderDescriptor, op: String, params: [String: SpiJsonValue]) throws -> SpiWireResponse {
+            SpiWireResponse(id: op, ok: results[op] != nil, result: results[op])
+        }
+    }
+
+    private func minimalCatalog(replies: [String: SpiJsonValue]) -> SpiContainer {
+        let target = SpiProviderDescriptor(
+            contract: InviteTargetPort.contract, contractVersion: "1.0.0", id: "target",
+            features: ["target:sample@1"], transport: "static"
+        )
+        let attestor = SpiProviderDescriptor(
+            contract: IdentityAttestorPort.contract, contractVersion: "1.0.0", id: "attestor",
+            features: ["issuer:example"], transport: "static"
+        )
+        return SpiContainer(providers: [target, attestor], transport: MinimalReplies(results: replies))
+    }
+
+    @Test func minimalRepliesRetainTheRequestScopeAndSelectedProviders() throws {
+        let catalog = minimalCatalog(replies: [
+            "resolve-principal": .object(["issuer": .string(address.issuer), "subject": .string(address.subject)]),
+            "mint-attestation": proof("sample"),
+            "prepare-claim": .object([
+                "endpoint": .string(endpoint), "namespace": .string("space"),
+                "claimId": .string("example"), "expiresAt": .string("2025-03-01T00:01:00Z")
+            ]),
+            "redeem-claim": .object([
+                "connectionId": .string("connection"), "endpoint": .string(endpoint), "namespace": .string("space"),
+                "operatorAddress": .string("example"), "credentialRef": .string("synthetic")
+            ])
+        ])
+        let identity = IdentityAttestorPort(container: catalog)
+        let recipient = try identity.resolvePrincipal(issuer: address.issuer, handle: "user")
+        #expect(recipient.displayHandle == "user")
+        let attestation = try identity.mintAttestation(
+            principal: recipient, audience: "sample", devicePublicKey: "sample", nonce: "example"
+        )
+        #expect(attestation.providerId == "attestor")
+        let target = InviteTargetPort(container: catalog)
+        let claim = try target.prepareClaim(
+            targetContract: "sample@1", endpoint: endpoint, namespace: "space", room: "room",
+            recipient: recipient, scopeMetadata: ["project": "example"]
+        )
+        #expect(claim.targetContract == "sample@1")
+        #expect(claim.providerId == "target")
+        #expect(claim.room == "room")
+        #expect(claim.scopeMetadata == ["project": "example"])
+        let connection = try target.redeemClaim(claim: claim, attestation: attestation, projectScope: "example")
+        #expect(connection.providerId == "target")
+        #expect(connection.targetContract == claim.targetContract)
+        #expect(connection.projectScope == "example")
+    }
+
+    @Test func rejectionWithoutErrorDetailsStillFailsClosed() {
+        let catalog = minimalCatalog(replies: [:])
+        let identity = IdentityAttestorPort(container: catalog)
+        let target = InviteTargetPort(container: catalog)
+        #expect(throws: InvitationFrameworkError.providerFailure(
+            .init(code: "PROVIDER_ERROR", message: "Provider attestor rejected resolve-principal")
+        )) {
+            try identity.resolvePrincipal(issuer: address.issuer, handle: "user")
+        }
+        #expect(throws: InvitationFrameworkError.providerFailure(
+            .init(code: "PROVIDER_ERROR", message: "Provider target rejected prepare-claim")
+        )) {
+            try target.prepareClaim(targetContract: "sample@1", endpoint: endpoint, namespace: "space", recipient: address)
+        }
+    }
+}

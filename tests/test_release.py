@@ -7,7 +7,10 @@ class GeneratedReleaseTests(unittest.TestCase):
     def test_stamp_exists(self) -> None:
         stamp = Path("packages/workshop-contracts/Sources/WorkshopContracts/WorkshopSDKRelease.swift")
         self.assertTrue(stamp.is_file())
-        self.assertRegex(stamp.read_text(), r'interfaceDigest: String = "[a-f0-9]{64}"')
+        import hashlib
+        self.assertRegex(stamp.read_text(), r'sdkInterfaceSHA256: "[a-f0-9]{64}"')
+        self.assertIn('interfaceDigest: String = stamp.sdkInterfaceSHA256', stamp.read_text())
+        self.assertIn(hashlib.sha256(Path("API.txt").read_bytes()).hexdigest(), stamp.read_text())
 
     def test_package_products(self) -> None:
         manifest = Path("Package.swift")
@@ -42,3 +45,14 @@ class ReleaseGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "review"):
             Release.read().compare("old\n", "new\n", None)
         self.assertEqual(Release.read().compare("old\n", "old\nnew\n", None).removed, [])
+
+class PatchReleaseTests(unittest.TestCase):
+    def test_examples_and_build_stamp_follow_patch_versions(self) -> None:
+        release = replace(Release.read(), version="1.2.3")
+        files = release.generate("a" * 64)
+        self.assertIn(Path("README.md"), files.keys())
+        self.assertIn('exact: "1.2.3"', files[Path("README.md")])
+        stamp = files[Path("packages/workshop-contracts/Sources/WorkshopContracts/WorkshopSDKRelease.swift")]
+        self.assertIn('sdkVersion: "1.2.3"', stamp)
+        self.assertIn(f'sdkAbiEpoch: {release.abiEpoch}', stamp)
+        self.assertIn('sdkInterfaceSHA256: "' + "a" * 64 + '"', stamp)
