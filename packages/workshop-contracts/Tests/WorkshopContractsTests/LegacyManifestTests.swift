@@ -42,6 +42,15 @@ struct LegacyManifestTests {
         #expect(check(package(stamp: .init(sdkAbiEpoch: 0))) == .requiresTransparentSdkRebuild(fromEpoch: 0, toEpoch: WorkshopSDKRelease.abiEpoch))
     }
 
+    @Test func hostMinimumIgnoresBuildMetadataOnMatchingPrereleases() {
+        let minimum = WorkshopPluginBuildStamp(minWorkshopVersion: "1.0.0-rc.2+minimum")
+        let candidate = package(stamp: minimum)
+        for host in ["1.0.0-rc.2", "1.0.0-rc.2+local", "1.0.0-rc.10", "1.0.0-rc.alpha"] {
+            #expect(check(candidate, host: .init(workshopVersion: host)) == .readyToHotMount)
+        }
+        #expect(blocked(check(candidate, host: .init(workshopVersion: "1.0.0-rc.1"))))
+    }
+
     @Test func channelsAndPrereleases() {
         func ready(_ contract: String, _ version: String, _ range: String) -> Bool {
             check(package(offers: [.init(contract: contract, version: version)],
