@@ -264,7 +264,7 @@ public struct RulebookEnginePort: Sendable {
             return nil
         }
         return RulebookSyncResult(
-            synced: payload.synced ?? payload.ok ?? true,
+            synced: payload.synced ?? payload.ok ?? false,
             changedFiles: payload.changedFiles ?? [],
             checkOnly: payload.checkOnly ?? checkOnly,
             providerId: response.provider
