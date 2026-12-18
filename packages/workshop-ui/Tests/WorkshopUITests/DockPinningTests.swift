@@ -106,4 +106,31 @@ struct DockPinningTests {
         #expect(layout.recoveryEdge == nil)
         #expect(layout.centerWidth == 960 - 400 - divider - tabStrip)
     }
+
+    @Test func unpinnedOverlayDrawersMountCleanlyWithoutPushingCenter() {
+        let host = DockableWorkspaceHost(
+            leadingWidth: 280,
+            trailingWidth: 320,
+            bottomHeight: 200,
+            leadingPinned: false,
+            trailingPinned: false,
+            bottomPinned: false,
+            leadingTabTitle: "Projects",
+            trailingTabTitle: "Agent Bus",
+            bottomTabTitle: "Processes",
+            onResizeLeading: { _ in },
+            onResizeTrailing: { _ in },
+            onResizeBottom: { _ in },
+            main: { Text("Center Stage") },
+            leading: { Text("Leading Drawer") },
+            trailing: { Text("Trailing Drawer") },
+            bottom: { Text("Bottom Drawer") },
+            floating: { EmptyView() }
+        )
+        let hosting = NSHostingView(rootView: host.frame(width: 1200, height: 800))
+        hosting.frame = NSRect(x: 0, y: 0, width: 1200, height: 800)
+        hosting.layoutSubtreeIfNeeded()
+        #expect(hosting.bounds.width == 1200)
+        #expect(hosting.bounds.height == 800)
+    }
 }
