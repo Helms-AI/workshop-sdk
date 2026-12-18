@@ -56,3 +56,12 @@ class PatchReleaseTests(unittest.TestCase):
         self.assertIn('sdkVersion: "1.2.3"', stamp)
         self.assertIn(f'sdkAbiEpoch: {release.abiEpoch}', stamp)
         self.assertIn('sdkInterfaceSHA256: "' + "a" * 64 + '"', stamp)
+
+class BindingProductTests(unittest.TestCase):
+    def test_bindings_are_an_optional_overlay(self) -> None:
+        definition = Release.read()
+        graph = {module.name: module.dependencies for module in definition.modules}
+        self.assertEqual(graph.get("WorkshopBindings"), ["WorkshopManifest", "WorkshopContracts"])
+        self.assertEqual(graph["WorkshopManifest"], [])
+        self.assertNotIn("WorkshopBindings", graph["WorkshopContracts"])
+        self.assertIn('.library(name: "WorkshopBindings", targets: ["WorkshopBindings"])', definition.manifest())

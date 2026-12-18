@@ -1,10 +1,10 @@
 {
-  "version": "0.9.1",
+  "version": "0.10.0",
   "abiEpoch": 2,
-  "interfaceDigest": "8b94fc89a43b015a62888d25406ca9e7b6fb5f2d3e62867dfd01a8ac7d009e67",
+  "interfaceDigest": "4d070361b001f64e68f2d1a13b8e9f976a5b8fd73822e61e1977d9f69d31d1b0",
   "swift": "6.0",
   "macOS": 14,
-  "archive": "workshop-sdk-0.9.1.zip",
+  "archive": "workshop-sdk-0.10.0.zip",
   "package": "workshop-sdk",
   "products": [
     "UIBase",
@@ -15,6 +15,7 @@
     "WorkshopPanels",
     "WorkshopKit",
     "WorkshopMCP",
-    "WorkshopManifest"
+    "WorkshopManifest",
+    "WorkshopBindings"
   ]
 }

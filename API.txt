@@ -5656,6 +5656,117 @@ UIBase.View.onOutsidePress(active:perform:) | @ViewBuilder @MainActor func onOut
 
 UIBase.View.slotChild(_:) | @MainActor func slotChild(_ slotID: String) -> some View
 
+WorkshopBindings | WorkshopBindings.ActionBinding conformsTo Swift.Decodable
+WorkshopBindings | WorkshopBindings.ActionBinding conformsTo Swift.Encodable
+WorkshopBindings | WorkshopBindings.ActionBinding conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.ActionBinding conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.ActionBinding conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.BindingPins conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.BindingPins conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.BindingPins conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.BoundAction conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.BoundAction conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.BoundAction conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.ContributionBindings conformsTo Swift.Decodable
+WorkshopBindings | WorkshopBindings.ContributionBindings conformsTo Swift.Encodable
+WorkshopBindings | WorkshopBindings.ContributionBindings conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.ContributionBindings conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.ContributionBindings conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.ControlBinding conformsTo Swift.Decodable
+WorkshopBindings | WorkshopBindings.ControlBinding conformsTo Swift.Encodable
+WorkshopBindings | WorkshopBindings.ControlBinding conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.ControlBinding conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.ControlBinding conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.PanelSlotBinding conformsTo Swift.Decodable
+WorkshopBindings | WorkshopBindings.PanelSlotBinding conformsTo Swift.Encodable
+WorkshopBindings | WorkshopBindings.PanelSlotBinding conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.PanelSlotBinding conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.PanelSlotBinding conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.SignedBindings.Failure conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.SignedBindings.Failure conformsTo Swift.Error
+WorkshopBindings | WorkshopBindings.SignedBindings.Failure conformsTo Swift.Hashable
+WorkshopBindings | WorkshopBindings.SignedBindings.Failure conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.SignedBindings.Failure conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.StageBinding conformsTo Swift.Decodable
+WorkshopBindings | WorkshopBindings.StageBinding conformsTo Swift.Encodable
+WorkshopBindings | WorkshopBindings.StageBinding conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.StageBinding conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.StageBinding conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.StageBinding.Failure conformsTo Swift.Equatable
+WorkshopBindings | WorkshopBindings.StageBinding.Failure conformsTo Swift.Error
+WorkshopBindings | WorkshopBindings.StageBinding.Failure conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.StageBinding.Failure conformsTo Swift.SendableMetatype
+WorkshopBindings | WorkshopBindings.VerifiedBindings conformsTo Swift.Sendable
+WorkshopBindings | WorkshopBindings.VerifiedBindings conformsTo Swift.SendableMetatype
+WorkshopBindings.ActionBinding | struct ActionBinding
+WorkshopBindings.ActionBinding.actionID | let actionID: String
+WorkshopBindings.ActionBinding.init(actionID:offerID:operation:) | init(actionID: String, offerID: String, operation: AuthorityOperation)
+WorkshopBindings.ActionBinding.init(from:) | init(from decoder: any Decoder) throws
+WorkshopBindings.ActionBinding.offerID | let offerID: String
+WorkshopBindings.ActionBinding.operation | let operation: AuthorityOperation
+WorkshopBindings.BindingPins | struct BindingPins
+WorkshopBindings.BindingPins.bindingsDigest | let bindingsDigest: String
+WorkshopBindings.BindingPins.init(releaseDigest:bindingsDigest:) | init(releaseDigest: String, bindingsDigest: String)
+WorkshopBindings.BindingPins.releaseDigest | let releaseDigest: String
+WorkshopBindings.BoundAction | struct BoundAction
+WorkshopBindings.BoundAction.action | let action: Action
+WorkshopBindings.BoundAction.offer | let offer: Discovery.Offer
+WorkshopBindings.BoundAction.operation | let operation: AuthorityOperation
+WorkshopBindings.ContributionBindings | struct ContributionBindings
+WorkshopBindings.ContributionBindings.actions | let actions: [ActionBinding]
+WorkshopBindings.ContributionBindings.init(actions:stages:) | init(actions: [ActionBinding] = [], stages: [StageBinding] = [])
+WorkshopBindings.ContributionBindings.init(from:) | init(from decoder: any Decoder) throws
+WorkshopBindings.ContributionBindings.stages | let stages: [StageBinding]
+WorkshopBindings.ControlBinding | struct ControlBinding
+WorkshopBindings.ControlBinding.actionID | let actionID: String
+WorkshopBindings.ControlBinding.controlID | let controlID: String
+WorkshopBindings.ControlBinding.init(controlID:actionID:) | init(controlID: String, actionID: String)
+WorkshopBindings.ControlBinding.init(from:) | init(from decoder: any Decoder) throws
+WorkshopBindings.PanelSlotBinding | struct PanelSlotBinding
+WorkshopBindings.PanelSlotBinding.init(from:) | init(from decoder: any Decoder) throws
+WorkshopBindings.PanelSlotBinding.init(nodeID:slotID:) | init(nodeID: String, slotID: String)
+WorkshopBindings.PanelSlotBinding.nodeID | let nodeID: String
+WorkshopBindings.PanelSlotBinding.slotID | let slotID: String
+WorkshopBindings.SignedBindings | enum SignedBindings
+WorkshopBindings.SignedBindings.Failure | enum Failure
+WorkshopBindings.SignedBindings.Failure.changedBindings | case changedBindings
+WorkshopBindings.SignedBindings.Failure.changedRelease | case changedRelease
+WorkshopBindings.SignedBindings.Failure.duplicateAction | case duplicateAction
+WorkshopBindings.SignedBindings.Failure.duplicateStage | case duplicateStage
+WorkshopBindings.SignedBindings.Failure.invalidAction | case invalidAction
+WorkshopBindings.SignedBindings.Failure.invalidSignature | case invalidSignature
+WorkshopBindings.SignedBindings.Failure.unsupportedSchema | case unsupportedSchema
+WorkshopBindings.SignedBindings.Failure.wrongKey | case wrongKey
+WorkshopBindings.SignedBindings.schemaID | static let schemaID: String
+WorkshopBindings.SignedBindings.sign(_:for:artifact:trust:at:using:) | static func sign(_ bindings: ContributionBindings, for bundle: ReleaseBundle, artifact: Data, trust: ReleaseTrust, at time: Int64, using signer: Curve25519.Signing.PrivateKey) throws -> Data
+WorkshopBindings.SignedBindings.verify(_:for:artifact:trust:pins:at:) | static func verify(_ data: Data, for bundle: ReleaseBundle, artifact: Data, trust: ReleaseTrust, pins: BindingPins, at time: Int64) throws -> VerifiedBindings
+WorkshopBindings.StageBinding | struct StageBinding
+WorkshopBindings.StageBinding.Failure | enum Failure
+WorkshopBindings.StageBinding.Failure.duplicateControl(_:) | case duplicateControl(String)
+WorkshopBindings.StageBinding.Failure.duplicateSlot(_:) | case duplicateSlot(String)
+WorkshopBindings.StageBinding.Failure.duplicateSlotNode(_:) | case duplicateSlotNode(String)
+WorkshopBindings.StageBinding.Failure.inertControl(_:) | case inertControl(String)
+WorkshopBindings.StageBinding.Failure.invalidPanel | case invalidPanel
+WorkshopBindings.StageBinding.Failure.nonSlotNode(_:) | case nonSlotNode(String)
+WorkshopBindings.StageBinding.Failure.unknownAction(_:) | case unknownAction(String)
+WorkshopBindings.StageBinding.Failure.unknownControl(_:) | case unknownControl(String)
+WorkshopBindings.StageBinding.Failure.unknownSlotNode(_:) | case unknownSlotNode(String)
+WorkshopBindings.StageBinding.Failure.unknownStage(_:) | case unknownStage(String)
+WorkshopBindings.StageBinding.Failure.unmappedSlot(_:) | case unmappedSlot(String)
+WorkshopBindings.StageBinding.Failure.unownedSlot(_:) | case unownedSlot(String)
+WorkshopBindings.StageBinding.controls | let controls: [ControlBinding]
+WorkshopBindings.StageBinding.init(from:) | init(from decoder: any Decoder) throws
+WorkshopBindings.StageBinding.init(stageID:panel:controls:slots:) | init(stageID: String, panel: PluginPanel, controls: [ControlBinding] = [], slots: [PanelSlotBinding] = [])
+WorkshopBindings.StageBinding.panel | let panel: PluginPanel
+WorkshopBindings.StageBinding.slots | let slots: [PanelSlotBinding]
+WorkshopBindings.StageBinding.stageID | let stageID: String
+WorkshopBindings.VerifiedBindings | struct VerifiedBindings
+WorkshopBindings.VerifiedBindings.action(for:) | func action(for actionID: String) -> BoundAction?
+WorkshopBindings.VerifiedBindings.action(forStage:event:) | func action(forStage stageID: String, event: PluginPanel.Event) -> BoundAction?
+WorkshopBindings.VerifiedBindings.panel(for:) | func panel(for stageID: String) -> PluginPanel?
+WorkshopBindings.VerifiedBindings.pins | let pins: BindingPins
+WorkshopBindings.VerifiedBindings.release | let release: InspectedRelease
+WorkshopBindings.VerifiedBindings.stage(for:) | func stage(for stageID: String) -> StageBinding?
 WorkshopContracts | WorkshopContracts.ADEBusAdmissionError conformsTo Foundation.LocalizedError
 WorkshopContracts | WorkshopContracts.ADEBusAdmissionError conformsTo Swift.Equatable
 WorkshopContracts | WorkshopContracts.ADEBusAdmissionError conformsTo Swift.Error

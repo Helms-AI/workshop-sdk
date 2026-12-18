@@ -8,7 +8,15 @@
 | Earlier bundled SDK snapshots | Migrate source using the table below. Binary compatibility is not assumed. |
 | Harness SPI 0.2 and panel channels 0.1–0.3 | Keep published IDs and operations as written. |
 
-This is the first standalone SDK line. Earlier bundled snapshots had inconsistent version stamps and no standalone supported Git tag. The initial compatibility report establishes a public baseline. Existing installations can keep their original bundled versions.
+## From SDK 0.9.1
+
+The [signed bindings extension](Bindings.md) is optional. Applications using only the existing nine libraries can keep their dependency list. The v2 manifest reader, CLI and signed release format are unchanged. The added product changes the SDK-wide interface digest and retains ABI epoch 2. Read the digest from the verified release's `preview.json`. Review and pin each supported SDK digest separately. A matching ABI alone does not approve a new digest.
+
+For rollback, restore the previous lockfile and verified SDK archive. Disable contributions that depend on the extension when the reader cannot verify them. Keep approved binding pins alongside the associated release pin for later revalidation.
+
+## Earlier bundled snapshots
+
+Earlier bundled snapshots had inconsistent version stamps and no standalone supported Git tag. The initial compatibility report establishes a public baseline. Existing installations can keep their original bundled versions.
 
 | Previous dependency | Migration |
 | --- | --- |
