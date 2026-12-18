@@ -263,16 +263,20 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
     private func railResizeHandle(edge: SideRailEdge, title: String) -> some View {
         let isDragging = edge == .leading ? leadingDragStart != nil : trailingDragStart != nil
         let isHovered = edge == .leading ? hoveringLeadingResize : hoveringTrailingResize
-        let isActive = isDragging || isHovered
 
         return ZStack {
-            Color.clear
-                .frame(width: theme.space.s1_5)
-                .contentShape(Rectangle())
+            if isDragging {
+                Rectangle()
+                    .fill(theme.color(\.accentSoft))
+                    .frame(width: theme.space.s1_5)
+            }
             Rectangle()
-                .fill(theme.color(isActive ? \.signal : \.line200))
-                .frame(width: Metrics.hairline)
+                .fill(theme.color(isDragging ? \.accent : (isHovered ? \.accent : \.line200)))
+                .opacity(isDragging ? 1 : (isHovered ? 0.75 : 1))
+                .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
         }
+        .frame(width: max(theme.space.s2, 8))
+        .contentShape(Rectangle())
         .frame(maxHeight: .infinity)
         .gesture(
             DragGesture(minimumDistance: 1)
@@ -307,25 +311,13 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
                     }
                 }
         )
-        #if canImport(AppKit)
         .onHover { inside in
             switch edge {
             case .leading: hoveringLeadingResize = inside
             case .trailing: hoveringTrailingResize = inside
             }
-            if inside {
-                NSCursor.resizeLeftRight.set()
-            } else {
-                NSCursor.arrow.set()
-            }
         }
-        .onDisappear {
-            switch edge {
-            case .leading: hoveringLeadingResize = false
-            case .trailing: hoveringTrailingResize = false
-            }
-        }
-        #endif
+        .workshopCursor(.resizeLeftRight)
         .accessibilityElement()
         .accessibilityLabel(Text("Resize \(title)"))
         .accessibilityValue(Text("\(Int(layout[edge].width)) points"))

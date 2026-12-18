@@ -74,6 +74,7 @@ struct SegmentButton<Value: Hashable & Sendable>: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
+        .workshopCursor(.pointingHand)
         .accessibilityAddTraits(isPressed ? [.isSelected] : [])
     }
 }

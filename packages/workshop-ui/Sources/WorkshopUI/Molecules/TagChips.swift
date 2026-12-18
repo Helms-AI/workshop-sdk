@@ -160,6 +160,7 @@ struct TagChipView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .workshopCursor(.pointingHand)
             .accessibilityLabel("Remove \(chip.label)")
         }
         .foregroundStyle(theme.color(\.accentText))

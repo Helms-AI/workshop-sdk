@@ -238,6 +238,7 @@ public struct DataTable<Row: Identifiable & Sendable, EmptyContent: View>: Inspe
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .workshopCursor(.pointingHand)
             .accessibilityLabel("Sort by \(column.spec.title)")
         } else {
             Text(column.spec.title.uppercased())

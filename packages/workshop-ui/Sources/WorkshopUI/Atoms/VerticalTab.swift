@@ -44,6 +44,7 @@ private struct VerticalTabBody: View {
             .contentShape(Rectangle())
             .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
             .onHover { isHovered = $0 }
+            .workshopCursor(.pointingHand)
     }
 
     private var ground: KeyPath<ThemeTokens.Colors, ThemeColor> {

@@ -71,33 +71,25 @@ public struct ResizeDivider: InspectableComponent {
     }
 
     public var componentBody: some View {
-        let isActive = isHovering || isFocused
         let dragState = externalDrag ?? $localDrag
+        let isDragging = dragState.wrappedValue != 0
+        let isActive = isHovering || isFocused || isDragging
 
-        Rectangle()
-            .fill(theme.color(isActive ? \.accent : \.line200))
-            .frame(width: isActive ? 2 : Metrics.hairline)
-            .frame(width: max(theme.space.s2, 9))
-            .contentShape(Rectangle())
-            .animation(theme.animation(\.fast, reduceMotion: reduceMotion), value: isActive)
-            #if canImport(AppKit)
-            .onHover { inside in
-                isHovering = inside
-                if inside {
-                    NSCursor.resizeLeftRight.set()
-                } else {
-                    NSCursor.arrow.set()
-                }
+        ZStack {
+            if isDragging {
+                Rectangle()
+                    .fill(theme.color(\.accentSoft))
+                    .frame(width: max(theme.space.s1_5, 6))
             }
-            .onDisappear {
-                if isHovering {
-                    isHovering = false
-                    NSCursor.arrow.set()
-                }
-            }
-            #else
-            .onHover { isHovering = $0 }
-            #endif
+            Rectangle()
+                .fill(theme.color(isActive ? \.accent : \.line200))
+                .frame(width: isDragging ? 2.5 : (isActive ? 2 : Metrics.hairline))
+        }
+        .frame(width: max(theme.space.s2, 9))
+        .contentShape(Rectangle())
+        .animation(isDragging ? nil : theme.animation(\.fast, reduceMotion: reduceMotion), value: isActive)
+        .onHover { isHovering = $0 }
+        .workshopCursor(.resizeLeftRight)
             .focusable()
             .focused($isFocused)
             .focusEffectDisabled()

@@ -141,6 +141,7 @@ public struct ToastCard: InspectableComponent {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .workshopCursor(.pointingHand)
                 .accessibilityLabel("Dismiss notification")
             }
 
