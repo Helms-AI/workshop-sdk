@@ -445,4 +445,151 @@ struct TerminalContractsCoverageTests {
         #expect(try boundSurface.health() == health)
         #expect(try boundSurface.themeTokens(themeID: "helms.default") == tokens)
     }
+
+    @Test func snapshotDecodingDefaultsAndResizeDeltaChanges() throws {
+        // Default lastDeliveredSeq when omitted from JSON.
+        let minimalAttachment = try JSONDecoder().decode(
+            TerminalPaneAttachmentSnapshot.self,
+            from: Data(#"{"paneID":"pane-1"}"#.utf8)
+        )
+        #expect(minimalAttachment.lastDeliveredSeq == 0)
+
+        // Default attachments array when omitted from JSON.
+        let spec = TerminalPaneSpec(id: "pane-1", title: "Shell 1", launchKind: .shell, workingDirectory: "/example")
+        let preset = TerminalWallPreset(id: "p-min", name: "Min", projectID: "proj", root: .pane(spec))
+        let presetData = try JSONEncoder().encode(preset)
+        let presetJSON = String(decoding: presetData, as: UTF8.self)
+        let snapshotJSON = #"{"preset":\#(presetJSON),"savedViewport":{"width":800,"height":600}}"#
+        let decodedSnap = try JSONDecoder().decode(
+            TerminalWallPresetSnapshot.self,
+            from: Data(snapshotJSON.utf8)
+        )
+        #expect(decodedSnap.attachments.isEmpty)
+
+        // Resize delta reports didChange == true when rows differ even if cols match.
+        let rowOnlyDelta = TerminalWallResizeDelta(
+            paneID: "pane-1",
+            runID: "run-1",
+            previousCols: 80,
+            previousRows: 24,
+            targetCols: 80,
+            targetRows: 30
+        )
+        #expect(rowOnlyDelta.didChange == true)
+
+        let unchangedDelta = TerminalWallResizeDelta(
+            paneID: "pane-1",
+            runID: "run-1",
+            previousCols: 80,
+            previousRows: 24,
+            targetCols: 80,
+            targetRows: 24
+        )
+        #expect(unchangedDelta.didChange == false)
+
+        // Semver wildcard minor expansion and isolated collection execution.
+        #expect(SpiSemver.satisfies("1.2.3", range: "1.*") == true)
+        let contributor = try JSONDecoder().decode(
+            SpiCollectionContributor.self,
+            from: Data(#"{"id":"a","ok":true}"#.utf8)
+        )
+        let isolated = SpiCollection.executeIsolated(contributors: [contributor])
+        #expect(isolated.successIds == ["a"])
+
+        // Restore planning with an attachment missing saved dimensions, plus focused/zoomed/runID.
+        let restoreSnapshot = TerminalWallPresetSnapshot(
+            preset: preset,
+            savedViewport: TerminalWallViewportSize(width: 800, height: 600),
+            focusedPaneID: "pane-1",
+            zoomedPaneID: "pane-1",
+            attachments: [
+                TerminalPaneAttachmentSnapshot(paneID: "pane-1", runID: "run-1", lastDeliveredSeq: 2, lastCols: nil, lastRows: nil)
+            ]
+        )
+        let restorePlan = TerminalWallTreeOps.planRestore(
+            snapshot: restoreSnapshot,
+            into: TerminalWallViewportSize(width: 1000, height: 700)
+        )
+        #expect(restorePlan.attachments.count == 1)
+        #expect(restorePlan.focusedPaneID == "pane-1")
+        #expect(restorePlan.zoomedPaneID == "pane-1")
+        #expect(restorePlan.replayRequests.count == 1)
+
+        // Semver wildcard variations.
+        #expect(SpiSemver.satisfies("1.2.3", range: "1.x") == true)
+        #expect(SpiSemver.satisfies("1.2.3", range: "1.2.*") == true)
+        #expect(SpiSemver.satisfies("2.0.0", range: "1.*") == false)
+
+        // Replay batch with invalid base64 frame hits fallback byte count branch in applyReplayConstraints.
+        let badFrame = TerminalByteFrame(
+            runID: "run-gap",
+            seq: 1,
+            channel: .stdout,
+            dataBase64: "!!!not-base64!!!",
+            timestamp: "2026-12-18T00:00:01Z"
+        )
+        let badBatch = TerminalReplayBatch(
+            run: TerminalRunDescriptor(
+                runID: "run-gap",
+                projectID: "proj",
+                paneID: "pane-1",
+                origin: .shell,
+                command: "/bin/zsh",
+                workingDirectory: "/example",
+                lifecycle: .running,
+                startedAt: "2026-12-18T00:00:00Z"
+            ),
+            frames: [badFrame],
+            latestSeq: 1
+        )
+        let procDesc = SpiProviderDescriptor(
+            contract: TerminalProcessPort.contract, contractVersion: "1.0.0", id: "bad-proc",
+            features: ["replay"], transport: "injected"
+        )
+        let procContainer = SpiContainer(
+            providers: [procDesc],
+            pins: [TerminalProcessPort.contract: procDesc.id],
+            transport: StaticDemoSpiTransport(defaultHandlers: [
+                "replay": { _, _ in try SpiJsonValue.fromEncodable(badBatch) }
+            ])
+        )
+        let badPort = TerminalProcessPort(container: procContainer)
+        let limited = try badPort.replay(
+            TerminalReplayRequest(runID: "run-gap", afterSeq: 0, maxBytes: 4)
+        )
+        #expect(limited.hasMore == true)
+        let unchanged = try badPort.replay(
+            TerminalReplayRequest(runID: "run-gap", afterSeq: 0, channels: [.stdout])
+        )
+        #expect(unchanged.frames.count == 1)
+
+        // Replay batch with evicted earliest seq triggers gap detection without crashing.
+        let runDesc = TerminalRunDescriptor(
+            runID: "run-gap",
+            projectID: "proj",
+            paneID: "pane-1",
+            origin: .shell,
+            command: "/bin/zsh",
+            workingDirectory: "/example",
+            lifecycle: .running,
+            startedAt: "2026-12-18T00:00:00Z"
+        )
+        var assembler = TerminalByteStreamAssembler(runID: "run-gap")
+        let gapBatch = TerminalReplayBatch(
+            run: runDesc,
+            frames: [
+                TerminalByteFrame(
+                    runID: "run-gap",
+                    seq: 6,
+                    channel: .stdout,
+                    dataBase64: Data("hi".utf8).base64EncodedString(),
+                    timestamp: "2026-12-18T00:00:01Z"
+                )
+            ],
+            latestSeq: 6,
+            earliestAvailableSeq: 5
+        )
+        let gapResult = assembler.ingest(gapBatch)
+        #expect(!gapResult.gaps.isEmpty)
+    }
 }

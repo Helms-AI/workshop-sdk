@@ -359,6 +359,59 @@ public struct DockableWorkspaceHost<
     @State private var trailingCollapseTask: Task<Void, Never>?
     @State private var bottomCollapseTask: Task<Void, Never>?
 
+    /// Backward-compatible initializer preserving the 0.10.1 signature.
+    public init(
+        leadingWidth: Double? = nil,
+        trailingWidth: Double? = nil,
+        bottomHeight: Double? = nil,
+        minCenterWidth: Double = 480,
+        leadingPinned: Bool = true,
+        trailingPinned: Bool = true,
+        bottomPinned: Bool = true,
+        leadingTabTitle: String = "Left dock",
+        trailingTabTitle: String = "Right dock",
+        bottomTabTitle: String = "Bottom dock",
+        preferTrailing: Bool = false,
+        onRevealSide: (@MainActor (DockLocation) -> Void)? = nil,
+        onResizeLeading: ((Double) -> Void)? = nil,
+        onResizeTrailing: ((Double) -> Void)? = nil,
+        onResizeBottom: ((Double) -> Void)? = nil,
+        @ViewBuilder main: () -> Main,
+        @ViewBuilder leading: () -> Leading,
+        @ViewBuilder trailing: () -> Trailing,
+        @ViewBuilder bottom: () -> Bottom,
+        @ViewBuilder floating: () -> Floating
+    ) {
+        self.init(
+            leadingWidth: leadingWidth,
+            trailingWidth: trailingWidth,
+            bottomHeight: bottomHeight,
+            minCenterWidth: minCenterWidth,
+            leadingPinned: leadingPinned,
+            trailingPinned: trailingPinned,
+            bottomPinned: bottomPinned,
+            leadingTabTitle: leadingTabTitle,
+            trailingTabTitle: trailingTabTitle,
+            bottomTabTitle: bottomTabTitle,
+            leadingEdgeTabs: [],
+            trailingEdgeTabs: [],
+            bottomEdgeTabs: [],
+            onSelectLeadingTab: nil,
+            onSelectTrailingTab: nil,
+            onSelectBottomTab: nil,
+            preferTrailing: preferTrailing,
+            onRevealSide: onRevealSide,
+            onResizeLeading: onResizeLeading,
+            onResizeTrailing: onResizeTrailing,
+            onResizeBottom: onResizeBottom,
+            main: main,
+            leading: leading,
+            trailing: trailing,
+            bottom: bottom,
+            floating: floating
+        )
+    }
+
     public init(
         leadingWidth: Double? = nil,
         trailingWidth: Double? = nil,
@@ -999,6 +1052,58 @@ public struct DockableWorkspaceHost<
 
 @available(macOS 14, *)
 extension DockableWorkspaceHost where Floating == EmptyView {
+    /// Backward-compatible initializer preserving the 0.10.1 signature.
+    public init(
+        leadingWidth: Double? = nil,
+        trailingWidth: Double? = nil,
+        bottomHeight: Double? = nil,
+        minCenterWidth: Double = 480,
+        leadingPinned: Bool = true,
+        trailingPinned: Bool = true,
+        bottomPinned: Bool = true,
+        leadingTabTitle: String = "Left dock",
+        trailingTabTitle: String = "Right dock",
+        bottomTabTitle: String = "Bottom dock",
+        preferTrailing: Bool = false,
+        onRevealSide: (@MainActor (DockLocation) -> Void)? = nil,
+        onResizeLeading: ((Double) -> Void)? = nil,
+        onResizeTrailing: ((Double) -> Void)? = nil,
+        onResizeBottom: ((Double) -> Void)? = nil,
+        @ViewBuilder main: () -> Main,
+        @ViewBuilder leading: () -> Leading,
+        @ViewBuilder trailing: () -> Trailing,
+        @ViewBuilder bottom: () -> Bottom
+    ) {
+        self.init(
+            leadingWidth: leadingWidth,
+            trailingWidth: trailingWidth,
+            bottomHeight: bottomHeight,
+            minCenterWidth: minCenterWidth,
+            leadingPinned: leadingPinned,
+            trailingPinned: trailingPinned,
+            bottomPinned: bottomPinned,
+            leadingTabTitle: leadingTabTitle,
+            trailingTabTitle: trailingTabTitle,
+            bottomTabTitle: bottomTabTitle,
+            leadingEdgeTabs: [],
+            trailingEdgeTabs: [],
+            bottomEdgeTabs: [],
+            onSelectLeadingTab: nil,
+            onSelectTrailingTab: nil,
+            onSelectBottomTab: nil,
+            preferTrailing: preferTrailing,
+            onRevealSide: onRevealSide,
+            onResizeLeading: onResizeLeading,
+            onResizeTrailing: onResizeTrailing,
+            onResizeBottom: onResizeBottom,
+            main: main,
+            leading: leading,
+            trailing: trailing,
+            bottom: bottom,
+            floating: { EmptyView() }
+        )
+    }
+
     public init(
         leadingWidth: Double? = nil,
         trailingWidth: Double? = nil,
