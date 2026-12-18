@@ -30,3 +30,7 @@ grep '  workshop-sdk-.*\.zip$' SHA256SUMS | shasum -a 256 -c -
 ## Test an external upgrade and rollback
 
 Run `tools/remote.sh` with the previous exact release, the candidate and the previous release again, in that order. A full commit SHA also works before a tag is available. The tool creates a consumer with a new home directory, disables credential helpers, checks for a single resolved package, then denies network access while building and running the panel, provider and command. For the first release, use the verified extraction commit as the earlier pin.
+
+## Initial distribution history
+
+The `0.9.0` source tag remains available for reproducing the original build. Its parallel coverage report fluctuated below the promoted baseline, blocking archive signing. It is not an approved offline distribution. The `0.9.1` workflow uses atomic LLVM profile updates and explicit boundary tests. It runs each package's tests in parallel and measures the combined suite serially. It preserves the `0.9.0` API and ABI. Use the signed release assets for distribution.

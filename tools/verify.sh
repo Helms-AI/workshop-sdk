@@ -3,11 +3,13 @@
 set -euo pipefail
 python3 -m unittest discover -s tests
 python3 tools/release.py check
-flags=(--disable-sandbox --build-system native -j 5 -Xswiftc -warnings-as-errors -Xswiftc -strict-concurrency=complete)
+# Swift Testing runs suites in parallel. Concurrent increments must not be lost.
+flags=(-Xswiftc -Xllvm -Xswiftc -instrprof-atomic-counter-update-all --disable-sandbox --build-system native -j 5 -Xswiftc -warnings-as-errors -Xswiftc -strict-concurrency=complete)
 run_tests() {
   local package=$1
+  shift
   echo "Testing $package"
-  if ! swift test "${flags[@]}" --package-path "$package" --enable-code-coverage 2>&1 | tee "$TMPDIR/tests.log" >/dev/null; then
+  if ! swift test "${flags[@]}" "$@" --package-path "$package" --enable-code-coverage 2>&1 | tee "$TMPDIR/tests.log" >/dev/null; then
     grep -E 'error:|failed|recorded an issue' "$TMPDIR/tests.log" | head -60 || true
     tail -12 "$TMPDIR/tests.log"
     exit 1
@@ -31,7 +33,9 @@ if [[ "$scope" == all || "$scope" == libraries || "$scope" == views ]]; then
   [[ "$scope" == all ]] || exit 0
 fi
 [[ "$scope" == all || "$scope" == root ]] || exit 2
-run_tests .
+# Keep package tests parallel. Measure the combined binary in a fixed order
+# because concurrent suites can still perturb LLVM's derived region counts.
+run_tests . --no-parallel
 bin=$(swift build "${flags[@]}" --show-bin-path)
 mkdir -p dist
 # Exercise the CLI entry point, including its exit statuses, and include its object

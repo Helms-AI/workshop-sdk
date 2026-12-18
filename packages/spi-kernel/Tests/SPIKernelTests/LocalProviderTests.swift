@@ -157,3 +157,46 @@ struct LocalProviderTests {
         #expect(score(.reminder, completed: true) < 0)
     }
 }
+
+extension LocalProviderTests {
+    @Test func replacingOneChatSlotPreservesTheOther() {
+        let chat = Chat(descriptor: AssistantChatPort.makeDescriptor(id: "chat"))
+        let display = Chat(descriptor: AssistantChatPort.makeDescriptor(id: "render", contract: AssistantChatPort.displayContract))
+        let original = AssistantChatPort(container: SpiContainer(), chatProviders: [chat], displayProviders: [display])
+        let chatOnly = original.registering(displayProviders: [])
+        let displayOnly = original.registering(chatProviders: [])
+        #expect(chatOnly.resolveChatProvider()?.descriptor == chat.descriptor)
+        #expect(chatOnly.resolveDisplayValidator() == nil)
+        #expect(displayOnly.resolveDisplayValidator()?.descriptor == display.descriptor)
+        #expect(displayOnly.resolveChatProvider() == nil)
+        #expect(original.resolveChatProvider()?.descriptor == chat.descriptor)
+        #expect(original.resolveDisplayValidator()?.descriptor == display.descriptor)
+    }
+
+    @Test func unboundMemoryCannotAcknowledgeOrRetainChanges() async {
+        let port = CompanionMemoryPort()
+        #expect(await port.activeProvider() == nil)
+        #expect(await port.recall(Wire.companionMemoryQuery).isEmpty)
+        #expect(await port.dueReminders(at: Wire.companionMemoryQuery.now).isEmpty)
+        #expect(await port.completeReminder(id: "sample") == false)
+        #expect(await port.delete(id: "sample") == false)
+        #expect(await port.allMemories().isEmpty)
+    }
+
+    @Test func memoryProviderReplacementReordersByPriority() async {
+        let port = CompanionMemoryPort(providers: [first, second])
+        #expect(await port.activeProvider()?.providerID == second.providerID)
+        await port.register(Companion(providerID: second.providerID, priority: 0))
+        #expect(await port.activeProvider()?.providerID == first.providerID)
+    }
+
+    @Test func reminderTriggersMatchWithinLongerEventNames() {
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let reminder = CompanionMemoryEntry(kind: .reminder, content: "Review", createdAt: now, triggerEvent: "Finish")
+        func score(_ event: String) -> Double {
+            CompanionMemoryScoring.score(entry: reminder, query: .init(triggerEvent: event, now: now))
+        }
+        #expect(score("task.finished") == score("finish"))
+        #expect(score("task.finished") > score("task.started"))
+    }
+}
