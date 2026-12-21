@@ -102,4 +102,90 @@ struct PaginationBarTests {
         #expect(image.width >= 480)
         #expect(image.height > 20)
     }
+
+    @MainActor
+    @Test("PaginationBar stays single-line across narrow and mid-width rails (220pt–320pt)")
+    func paginationBarNeverWrapsVerticallyInMidWidthRails() throws {
+        let theme = try #require(ThemeTokens.all.first)
+        let items = (1...12).map { Item(id: $0) }
+        let slice = PagedSlice(allItems: items, page: 0, pageSize: 5)
+
+        for railWidth in [140.0, 180.0, 220.0, 265.0, 285.0, 310.0, 360.0, 480.0] {
+            let view = PaginationBar(slice: slice, itemLabel: "commands") { _ in }
+                .padding(.horizontal, theme.space.s2)
+                .frame(width: railWidth)
+                .background(theme.color(\.bg000))
+                .environment(\.workshopTheme, theme)
+
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.cgImage)
+            #expect(
+                image.height <= 46,
+                "PaginationBar at \(railWidth)pt width wrapped vertically to \(image.height)pt instead of adapting on a single row"
+            )
+        }
+
+        // Verify explicit compact availableWidth, single-page indicator across wide & mid widths, and empty-range summary.
+        for singleWidth in [150.0, 200.0, 240.0, 420.0] {
+            let singleView = PaginationBar(
+                currentPage: 0,
+                totalPages: 1,
+                totalItems: 0,
+                displayRange: nil,
+                itemLabel: "commands",
+                showWhenSinglePage: true,
+                availableWidth: singleWidth == 200.0 ? 200.0 : nil
+            ) { _ in }
+            .frame(width: singleWidth)
+            .environment(\.workshopTheme, theme)
+
+            let singleRenderer = ImageRenderer(content: singleView)
+            singleRenderer.scale = 1
+            let singleImage = try #require(singleRenderer.cgImage)
+            #expect(singleImage.height <= 46)
+        }
+
+        // Exercise First, Previous, Next, and Last button actions via AppKit accessibility tree.
+        _ = NSApplication.shared
+        var selectedPages: [Int] = []
+        let interactiveBar = PaginationBar(
+            currentPage: 1,
+            totalPages: 4,
+            totalItems: 20,
+            displayRange: 6...10,
+            itemLabel: "commands"
+        ) { next in
+            selectedPages.append(next)
+        }
+        .frame(width: 480, height: 60)
+        .environment(\.workshopTheme, theme)
+        .environment(\.accessibilityEnabled, true)
+
+        let bounds = NSRect(x: 0, y: 0, width: 480, height: 60)
+        let window = NSWindow(contentRect: bounds, styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        defer { window.close() }
+        let host = NSHostingView(rootView: interactiveBar)
+        host.frame = bounds
+        window.contentView = host
+        host.layoutSubtreeIfNeeded()
+
+        func findButton(_ label: String, in node: NSObject) -> AnyObject? {
+            let obj = node as AnyObject
+            if obj.accessibilityLabel?() == label || obj.accessibilityTitle?() == label {
+                return obj
+            }
+            for case let child as NSObject in obj.accessibilityChildren?() ?? [] {
+                if let found = findButton(label, in: child) { return found }
+            }
+            return nil
+        }
+
+        for label in ["First page", "Previous page", "Next page", "Last page"] {
+            let btn = try #require(findButton(label, in: host), "Expected button \(label)")
+            #expect(btn.accessibilityPerformPress?() == true)
+        }
+        #expect(selectedPages == [0, 0, 2, 3])
+    }
 }
