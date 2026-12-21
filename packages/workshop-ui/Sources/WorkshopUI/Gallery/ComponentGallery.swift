@@ -52,11 +52,16 @@ enum ComponentGallery: String, CaseIterable, Sendable {
                 }
             }
         case .hairlineAndCard:
-            Card {
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack { Text("Chat room"); Spacer(); StatusLight(state: .live, word: "live") }
-                    Hairline()
-                    HStack { Text("7 participants"); Hairline(.vertical); Text("#sample") }
+            VStack(alignment: .leading, spacing: ThemeTokens.helms.space.s2) {
+                Card {
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack { Text("Chat room"); Spacer(); StatusLight(state: .live, word: "live") }
+                        Hairline()
+                        HStack { Text("7 participants"); Hairline(.vertical); Text("#sample") }
+                    }
+                }
+                Card(accent: .accent) {
+                    HStack { Text("Active workspace"); Spacer(); Tag("Ready", tone: .accent) }
                 }
             }
         case .copyButton:
@@ -152,8 +157,9 @@ enum ComponentGallery: String, CaseIterable, Sendable {
             VStack(alignment: .leading) {
                 // The face and field only: an offscreen renderer cannot draw the live menu button.
                 SelectFace(title: "Sample workspace").modifier(SelectChrome(isHovered: false))
-                SelectFace(title: "Choose…").modifier(SelectChrome(isHovered: true))
+                SelectFace(title: "Choose…", isHovered: true).modifier(SelectChrome(isHovered: true))
                 SelectFace(title: "staging").modifier(SelectChrome(isHovered: false)).disabled(true)
+                StepperField("Cooldown", value: .constant(8), in: 1...30, step: 1, unit: "s")
             }
             .frame(width: ThemeTokens.helms.size.bar * 5)
         case .reveal:

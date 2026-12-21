@@ -61,19 +61,35 @@ struct ToneTests {
     @Test @MainActor func buttonAppearanceFollowsRoleAndInteraction() {
         let theme = ThemeTokens.helms
         let c = theme.colors
-        func look(_ variant: ButtonVariant, hover: Bool = false, press: Bool = false, enabled: Bool = true)
-            -> ButtonAppearance {
-            .resolve(variant, theme: theme, isHovered: hover, isPressed: press, isEnabled: enabled)
+        func look(
+            _ variant: ButtonVariant,
+            hover: Bool = false,
+            press: Bool = false,
+            enabled: Bool = true,
+            selected: Bool = false
+        ) -> ButtonAppearance {
+            .resolve(variant, theme: theme, isHovered: hover, isPressed: press, isEnabled: enabled, isSelected: selected)
         }
+        #expect(ButtonAppearance.resolve(.primary, theme: theme, isHovered: false, isPressed: false, isEnabled: true).fill == c.accent)
         #expect(look(.primary).fill == c.accent)
         #expect(look(.primary).text == c.onAccent)
         #expect(look(.primary, hover: true).fill == c.accentHover)
-        #expect(look(.default).fill == nil)
+        #expect(look(.primary, hover: true).border == c.accentText)
+        #expect(look(.default).fill == c.bg200)
         #expect(look(.default).border == c.line300)
-        #expect(look(.default, hover: true).border == c.accentText)
+        #expect(look(.default, hover: true).fill == c.bg300)
+        #expect(look(.default, hover: true).border == c.accent)
+        #expect(look(.default, hover: true).text == c.accentText)
+        #expect(look(.default, selected: true).fill == c.accentSoft)
+        #expect(look(.default, selected: true).border == c.accent)
+        #expect(look(.default, selected: true).text == c.accentText)
         #expect(look(.quiet).border == nil)
         #expect(look(.quiet).text == c.text200)
         #expect(look(.quiet, hover: true).fill == c.bg300)
+        #expect(look(.quiet, hover: true).text == c.accentText)
+        #expect(look(.quiet, hover: true).border == c.line200)
+        #expect(look(.quiet, selected: true).fill == c.accentSoft)
+        #expect(look(.quiet, selected: true).border == c.accent)
         #expect(look(.destructive).text == c.danger)
         #expect(look(.destructive, hover: true).border == c.danger)
         #expect(look(.default, press: true).offset == Metrics.pressDepth)
@@ -81,8 +97,79 @@ struct ToneTests {
         #expect(look(.primary, hover: true, enabled: false).fill == c.accent)
         #expect(look(.primary, enabled: false).opacity == Metrics.disabledOpacity)
         #expect(WorkshopButtonStyle(.quiet).size == .regular)
+        #expect(!WorkshopButtonStyle(.quiet).isSelected)
+        #expect(WorkshopButtonStyle(.default, size: .small, isSelected: true).isSelected)
         #expect(WorkshopButtonStyle.workshop(.primary, size: .small).variant == .primary)
+        #expect(WorkshopButtonStyle.workshop(.default, size: .small, isSelected: true).isSelected)
         #expect(WorkshopButtonStyle.helms(.primary, size: .small).variant == .primary)
+    }
+
+    @Test func inputAndSelectAppearancesHighlightFocusHoverAndValidation() {
+        let theme = ThemeTokens.helms
+        let c = theme.colors
+
+        let restInput = InputFieldAppearance.resolve(theme: theme, isHovered: false, isFocused: false, isInvalid: false, isEnabled: true)
+        #expect(restInput.ground == c.bg100)
+        #expect(restInput.border == c.line300)
+        #expect(restInput.symbol == c.text300)
+        #expect(restInput.showsAccentBar == false)
+
+        let hoverInput = InputFieldAppearance.resolve(theme: theme, isHovered: true, isFocused: false, isInvalid: false, isEnabled: true)
+        #expect(hoverInput.ground == c.bg200)
+        #expect(hoverInput.border == c.accentText)
+        #expect(hoverInput.symbol == c.text200)
+        #expect(hoverInput.showsAccentBar == false)
+
+        let focusedInput = InputFieldAppearance.resolve(theme: theme, isHovered: false, isFocused: true, isInvalid: false, isEnabled: true)
+        #expect(focusedInput.ground == c.bg200)
+        #expect(focusedInput.border == c.accent)
+        #expect(focusedInput.symbol == c.accentText)
+        #expect(focusedInput.showsAccentBar == true)
+
+        let invalidInput = InputFieldAppearance.resolve(theme: theme, isHovered: true, isFocused: true, isInvalid: true, isEnabled: true)
+        #expect(invalidInput.border == c.rose)
+        #expect(invalidInput.showsAccentBar == false)
+
+        let disabledInput = InputFieldAppearance.resolve(theme: theme, isHovered: true, isFocused: true, isInvalid: false, isEnabled: false)
+        #expect(disabledInput.ground == c.bg100)
+        #expect(disabledInput.border == c.line300)
+        #expect(disabledInput.opacity == Metrics.disabledOpacity)
+
+        let restSelect = SelectAppearance.resolve(theme: theme, isHovered: false, isFocused: false, isInvalid: false, isEnabled: true)
+        #expect(restSelect.ground == c.bg100)
+        #expect(restSelect.border == c.line300)
+        #expect(restSelect.chevron == c.text200)
+        #expect(restSelect.indicatorGround == c.bg200)
+
+        let hoverSelect = SelectAppearance.resolve(theme: theme, isHovered: true, isFocused: false, isInvalid: false, isEnabled: true)
+        #expect(hoverSelect.ground == c.bg200)
+        #expect(hoverSelect.border == c.accent)
+        #expect(hoverSelect.chevron == c.accentText)
+        #expect(hoverSelect.indicatorGround == c.accentSoft)
+
+        let focusedSelect = SelectAppearance.resolve(theme: theme, isHovered: false, isFocused: true, isInvalid: false, isEnabled: true)
+        #expect(focusedSelect.border == c.accent)
+        #expect(focusedSelect.chevron == c.accentText)
+
+        let invalidSelect = SelectAppearance.resolve(theme: theme, isHovered: true, isFocused: false, isInvalid: true, isEnabled: true)
+        #expect(invalidSelect.border == c.rose)
+
+        let disabledSelect = SelectAppearance.resolve(theme: theme, isHovered: true, isFocused: true, isInvalid: false, isEnabled: false)
+        #expect(disabledSelect.ground == c.bg100)
+        #expect(disabledSelect.opacity == Metrics.disabledOpacity)
+    }
+
+    @Test func stepperFieldMathClampsSnapsAndFormats() {
+        #expect(StepperField.snapped(2.3, in: -2...6, step: 0.5) == 2.5)
+        #expect(StepperField.snapped(10.0, in: -2...6, step: 0.5) == 6.0)
+        #expect(StepperField.snapped(-9.0, in: -2...6, step: 0.5) == -2.0)
+        #expect(StepperField.snapped(3.0, in: 0...10, step: 0) == 3.0)
+        #expect(StepperField.normalizedProgress(2.0, in: -2...6) == 0.5)
+        #expect(StepperField.normalizedProgress(5.0, in: 5...5) == 0.0)
+        #expect(StepperField.defaultFormat(value: 8.0, step: 1.0, unit: "s") == "8s")
+        #expect(StepperField.defaultFormat(value: 1.25, step: 0.05, unit: "×") == "1.25×")
+        #expect(StepperField.defaultFormat(value: -1.5, step: 0.5, unit: "pt", signed: true) == "-1.5pt")
+        #expect(StepperField.defaultFormat(value: 1.5, step: 0.5, unit: "pt", signed: true) == "+1.5pt")
     }
 
     @Test func selectableRowStatesAndColours() {

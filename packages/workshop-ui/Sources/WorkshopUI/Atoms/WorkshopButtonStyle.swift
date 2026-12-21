@@ -33,6 +33,25 @@ public struct ButtonAppearance: Sendable, Equatable {
     public static func resolve(
         _ variant: ButtonVariant, theme: ThemeTokens, isHovered: Bool, isPressed: Bool, isEnabled: Bool
     ) -> ButtonAppearance {
+        resolve(
+            variant,
+            theme: theme,
+            isHovered: isHovered,
+            isPressed: isPressed,
+            isEnabled: isEnabled,
+            isSelected: false
+        )
+    }
+
+    /// Resolves the look of a button from its role, selection state, and interaction state.
+    public static func resolve(
+        _ variant: ButtonVariant,
+        theme: ThemeTokens,
+        isHovered: Bool,
+        isPressed: Bool,
+        isEnabled: Bool,
+        isSelected: Bool
+    ) -> ButtonAppearance {
         let c = theme.colors
         let live = isEnabled && isHovered
         let opacity = isEnabled ? 1 : Metrics.disabledOpacity
@@ -40,18 +59,50 @@ public struct ButtonAppearance: Sendable, Equatable {
         switch variant {
         case .primary:
             let fill = live ? c.accentHover : c.accent
-            return ButtonAppearance(fill: fill, text: c.onAccent, border: fill, opacity: opacity, offset: offset)
+            let border = live ? c.accentText : fill
+            return ButtonAppearance(fill: fill, text: c.onAccent, border: border, opacity: opacity, offset: offset)
         case .default:
+            if isSelected {
+                return ButtonAppearance(
+                    fill: c.accentSoft,
+                    text: c.accentText,
+                    border: c.accent,
+                    opacity: opacity,
+                    offset: offset
+                )
+            }
             return ButtonAppearance(
-                fill: nil, text: c.text100, border: live ? c.accentText : c.line300, opacity: opacity, offset: offset)
+                fill: live ? c.bg300 : c.bg200,
+                text: live ? c.accentText : c.text100,
+                border: live ? c.accent : c.line300,
+                opacity: opacity,
+                offset: offset
+            )
         case .quiet:
+            if isSelected {
+                return ButtonAppearance(
+                    fill: c.accentSoft,
+                    text: c.accentText,
+                    border: c.accent,
+                    opacity: opacity,
+                    offset: offset
+                )
+            }
             return ButtonAppearance(
-                fill: live ? c.bg300 : nil, text: live ? c.text100 : c.text200, border: nil,
-                opacity: opacity, offset: offset)
+                fill: live ? c.bg300 : nil,
+                text: live ? c.accentText : c.text200,
+                border: live ? c.line200 : nil,
+                opacity: opacity,
+                offset: offset
+            )
         case .destructive:
             return ButtonAppearance(
-                fill: live ? c.dangerSoft : nil, text: c.danger, border: live ? c.danger : c.line300,
-                opacity: opacity, offset: offset)
+                fill: live ? c.dangerSoft : nil,
+                text: c.danger,
+                border: live ? c.danger : c.line300,
+                opacity: opacity,
+                offset: offset
+            )
         }
     }
 }
@@ -61,14 +112,28 @@ public struct ButtonAppearance: Sendable, Equatable {
 public struct WorkshopButtonStyle: ButtonStyle {
     public let variant: ButtonVariant
     public let size: ButtonSize
+    public let isSelected: Bool
 
     public init(_ variant: ButtonVariant, size: ButtonSize = .regular) {
         self.variant = variant
         self.size = size
+        self.isSelected = false
+    }
+
+    public init(_ variant: ButtonVariant, size: ButtonSize, isSelected: Bool) {
+        self.variant = variant
+        self.size = size
+        self.isSelected = isSelected
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        WorkshopButtonBody(label: configuration.label, isPressed: configuration.isPressed, variant: variant, size: size)
+        WorkshopButtonBody(
+            label: configuration.label,
+            isPressed: configuration.isPressed,
+            variant: variant,
+            size: size,
+            isSelected: isSelected
+        )
     }
 }
 
@@ -77,6 +142,15 @@ extension ButtonStyle where Self == WorkshopButtonStyle {
     /// A Workshop button in one of the four roles.
     public static func workshop(_ variant: ButtonVariant, size: ButtonSize = .regular) -> WorkshopButtonStyle {
         WorkshopButtonStyle(variant, size: size)
+    }
+
+    /// A Workshop button with an explicit selected accent highlight.
+    public static func workshop(
+        _ variant: ButtonVariant,
+        size: ButtonSize,
+        isSelected: Bool
+    ) -> WorkshopButtonStyle {
+        WorkshopButtonStyle(variant, size: size, isSelected: isSelected)
     }
 
     /// Source-compatible alias for ``workshop(_:size:)``.
@@ -91,6 +165,7 @@ struct WorkshopButtonBody<Label: View>: View {
     let isPressed: Bool
     let variant: ButtonVariant
     let size: ButtonSize
+    var isSelected = false
     var isHoveredInitially = false
     @Environment(\.workshopTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
@@ -99,8 +174,13 @@ struct WorkshopButtonBody<Label: View>: View {
 
     var body: some View {
         let look = ButtonAppearance.resolve(
-            variant, theme: theme, isHovered: isHovered || isHoveredInitially, isPressed: isPressed,
-            isEnabled: isEnabled)
+            variant,
+            theme: theme,
+            isHovered: isHovered || isHoveredInitially,
+            isPressed: isPressed,
+            isEnabled: isEnabled,
+            isSelected: isSelected
+        )
         label
             .font(size == .small ? theme.font(\.small, weight: .medium) : theme.font(\.ui, weight: .medium))
             .lineLimit(1)
@@ -115,6 +195,11 @@ struct WorkshopButtonBody<Label: View>: View {
                 if let border = look.border {
                     Rectangle().strokeBorder(border.color, lineWidth: Metrics.hairline)
                 }
+            }
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(isSelected ? theme.color(\.accent) : .clear)
+                    .frame(height: theme.space.s0_5)
             }
             .contentShape(Rectangle())
             .opacity(look.opacity)
@@ -131,6 +216,7 @@ struct WorkshopButtonBody<Label: View>: View {
                     properties: [
                         ComponentProperty(name: "variant", value: variant.rawValue, group: "style"),
                         ComponentProperty(name: "size", value: size.rawValue, group: "style"),
+                        ComponentProperty(name: "selected", value: isSelected ? "true" : "false", group: "state"),
                     ]
                 )
             )

@@ -9430,6 +9430,9 @@ WorkshopUI | WorkshopUI.InlineNotice conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.InlineNotice conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.InlineNotice conformsTo SwiftUI.View
 WorkshopUI | WorkshopUI.InlineNotice conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.InputFieldAppearance conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.InputFieldAppearance conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.InputFieldAppearance conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.InspectionOverlayView conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.InspectionOverlayView conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.InspectionOverlayView conformsTo SwiftUI.View
@@ -9531,6 +9534,9 @@ WorkshopUI | WorkshopUI.Select conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.Select conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.Select conformsTo SwiftUI.View
 WorkshopUI | WorkshopUI.Select conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.SelectAppearance conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.SelectAppearance conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.SelectAppearance conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.SelectOption conformsTo Swift.Equatable
 WorkshopUI | WorkshopUI.SelectOption conformsTo Swift.Identifiable
 WorkshopUI | WorkshopUI.SelectOption conformsTo Swift.Sendable
@@ -9604,6 +9610,10 @@ WorkshopUI | WorkshopUI.StepIndicator conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.StepIndicator conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.StepIndicator conformsTo SwiftUI.View
 WorkshopUI | WorkshopUI.StepIndicator conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.StepperField conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.StepperField conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.StepperField conformsTo SwiftUI.View
+WorkshopUI | WorkshopUI.StepperField conformsTo UIBase.InspectableComponent
 WorkshopUI | WorkshopUI.StreamBlock conformsTo Swift.Equatable
 WorkshopUI | WorkshopUI.StreamBlock conformsTo Swift.Identifiable
 WorkshopUI | WorkshopUI.StreamBlock conformsTo Swift.Sendable
@@ -9837,6 +9847,7 @@ WorkshopUI.ButtonAppearance.fill | let fill: ThemeColor?
 WorkshopUI.ButtonAppearance.offset | let offset: Double
 WorkshopUI.ButtonAppearance.opacity | let opacity: Double
 WorkshopUI.ButtonAppearance.resolve(_:theme:isHovered:isPressed:isEnabled:) | static func resolve(_ variant: ButtonVariant, theme: ThemeTokens, isHovered: Bool, isPressed: Bool, isEnabled: Bool) -> ButtonAppearance
+WorkshopUI.ButtonAppearance.resolve(_:theme:isHovered:isPressed:isEnabled:isSelected:) | static func resolve(_ variant: ButtonVariant, theme: ThemeTokens, isHovered: Bool, isPressed: Bool, isEnabled: Bool, isSelected: Bool) -> ButtonAppearance
 WorkshopUI.ButtonAppearance.text | let text: ThemeColor
 WorkshopUI.ButtonSize | enum ButtonSize
 WorkshopUI.ButtonSize.init(rawValue:) | init?(rawValue: String)
@@ -9845,6 +9856,7 @@ WorkshopUI.ButtonSize.small | case small
 WorkshopUI.ButtonStyle.helms(_:size:) | @MainActor static func helms(_ variant: ButtonVariant, size: ButtonSize = .regular) -> WorkshopButtonStyle
 WorkshopUI.ButtonStyle.iconButton(size:isSelected:) | @MainActor static func iconButton(size: ButtonSize = .small, isSelected: Bool = false) -> IconButtonStyle
 WorkshopUI.ButtonStyle.workshop(_:size:) | @MainActor static func workshop(_ variant: ButtonVariant, size: ButtonSize = .regular) -> WorkshopButtonStyle
+WorkshopUI.ButtonStyle.workshop(_:size:isSelected:) | @MainActor static func workshop(_ variant: ButtonVariant, size: ButtonSize, isSelected: Bool) -> WorkshopButtonStyle
 WorkshopUI.ButtonVariant | enum ButtonVariant
 WorkshopUI.ButtonVariant.default | case `default`
 WorkshopUI.ButtonVariant.destructive | case destructive
@@ -9852,8 +9864,10 @@ WorkshopUI.ButtonVariant.init(rawValue:) | init?(rawValue: String)
 WorkshopUI.ButtonVariant.primary | case primary
 WorkshopUI.ButtonVariant.quiet | case quiet
 WorkshopUI.Card | @MainActor struct Card<Content> where Content : View
+WorkshopUI.Card.accent | @MainActor let accent: TagTone?
 WorkshopUI.Card.componentBody | @MainActor var componentBody: some View { get }
 WorkshopUI.Card.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
+WorkshopUI.Card.init(accent:content:) | @MainActor init(accent: TagTone?, @ViewBuilder content: () -> Content)
 WorkshopUI.Card.init(content:) | @MainActor init(@ViewBuilder content: () -> Content)
 WorkshopUI.CheckboxToggleStyle | @MainActor struct CheckboxToggleStyle
 WorkshopUI.CheckboxToggleStyle.init() | @MainActor init()
@@ -10058,6 +10072,13 @@ WorkshopUI.InlineNotice | @MainActor struct InlineNotice
 WorkshopUI.InlineNotice.componentBody | @MainActor var componentBody: some View { get }
 WorkshopUI.InlineNotice.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
 WorkshopUI.InlineNotice.init(tone:message:onDismiss:) | @MainActor init(tone: NoticeTone, message: String, onDismiss: (() -> Void)? = nil)
+WorkshopUI.InputFieldAppearance | struct InputFieldAppearance
+WorkshopUI.InputFieldAppearance.border | let border: ThemeColor
+WorkshopUI.InputFieldAppearance.ground | let ground: ThemeColor
+WorkshopUI.InputFieldAppearance.opacity | let opacity: Double
+WorkshopUI.InputFieldAppearance.resolve(theme:isHovered:isFocused:isInvalid:isEnabled:) | static func resolve(theme: ThemeTokens, isHovered: Bool, isFocused: Bool, isInvalid: Bool, isEnabled: Bool) -> InputFieldAppearance
+WorkshopUI.InputFieldAppearance.showsAccentBar | let showsAccentBar: Bool
+WorkshopUI.InputFieldAppearance.symbol | let symbol: ThemeColor
 WorkshopUI.InspectionOverlayView | @MainActor struct InspectionOverlayView
 WorkshopUI.InspectionOverlayView.body | @MainActor var body: some View { get }
 WorkshopUI.InspectionOverlayView.context | @MainActor let context: InspectionOverlayContext
@@ -10242,6 +10263,13 @@ WorkshopUI.Select.componentBody | @MainActor var componentBody: some View { get 
 WorkshopUI.Select.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
 WorkshopUI.Select.init(_:selection:options:placeholder:isInvalid:) | @MainActor init(_ accessibilityName: String, selection: Binding<Value>, options: [SelectOption<Value>], placeholder: String = "Choose…", isInvalid: Bool = false)
 WorkshopUI.Select.title(for:in:placeholder:) | nonisolated static func title(for value: Value?, in options: [SelectOption<Value>], placeholder: String) -> String
+WorkshopUI.SelectAppearance | struct SelectAppearance
+WorkshopUI.SelectAppearance.border | let border: ThemeColor
+WorkshopUI.SelectAppearance.chevron | let chevron: ThemeColor
+WorkshopUI.SelectAppearance.ground | let ground: ThemeColor
+WorkshopUI.SelectAppearance.indicatorGround | let indicatorGround: ThemeColor
+WorkshopUI.SelectAppearance.opacity | let opacity: Double
+WorkshopUI.SelectAppearance.resolve(theme:isHovered:isFocused:isInvalid:isEnabled:) | static func resolve(theme: ThemeTokens, isHovered: Bool, isFocused: Bool, isInvalid: Bool, isEnabled: Bool) -> SelectAppearance
 WorkshopUI.SelectOption | struct SelectOption<Value> where Value : Hashable, Value : Sendable
 WorkshopUI.SelectOption.id | var id: Value { get }
 WorkshopUI.SelectOption.init(_:title:) | init(_ value: Value, title: String)
@@ -10347,6 +10375,15 @@ WorkshopUI.StepIndicator.componentDescriptor | @MainActor var componentDescripto
 WorkshopUI.StepIndicator.current | @MainActor let current: Int
 WorkshopUI.StepIndicator.init(titles:current:) | @MainActor init(titles: [String], current: Int)
 WorkshopUI.StepIndicator.titles | @MainActor let titles: [String]
+WorkshopUI.StepperField | @MainActor struct StepperField
+WorkshopUI.StepperField.componentBody | @MainActor var componentBody: some View { get }
+WorkshopUI.StepperField.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
+WorkshopUI.StepperField.defaultFormat(value:step:unit:signed:) | nonisolated static func defaultFormat(value: Double, step: Double, unit: String = "", signed: Bool = false) -> String
+WorkshopUI.StepperField.formattedValue | @MainActor var formattedValue: String { get }
+WorkshopUI.StepperField.init(_:value:in:step:unit:signed:) | @MainActor init(_ accessibilityName: String, value: Binding<Double>, in range: ClosedRange<Double>, step: Double = 1, unit: String = "", signed: Bool = false)
+WorkshopUI.StepperField.normalizedProgress(_:in:) | nonisolated static func normalizedProgress(_ raw: Double, in range: ClosedRange<Double>) -> Double
+WorkshopUI.StepperField.snapped(_:in:step:) | nonisolated static func snapped(_ raw: Double, in range: ClosedRange<Double>, step: Double) -> Double
+WorkshopUI.StepperField.stepBy(_:) | @MainActor func stepBy(_ steps: Int)
 WorkshopUI.StreamBlock | struct StreamBlock
 WorkshopUI.StreamBlock.id | let id: Int
 WorkshopUI.StreamBlock.init(id:kind:text:isComplete:) | init(id: Int, kind: StreamBlockKind, text: String, isComplete: Bool)
@@ -10622,6 +10659,8 @@ WorkshopUI.WorkedStepsSummary | enum WorkedStepsSummary
 WorkshopUI.WorkedStepsSummary.title(steps:elapsedSeconds:) | static func title(steps: [WorkedStep], elapsedSeconds: Double) -> String
 WorkshopUI.WorkshopButtonStyle | @MainActor struct WorkshopButtonStyle
 WorkshopUI.WorkshopButtonStyle.init(_:size:) | @MainActor init(_ variant: ButtonVariant, size: ButtonSize = .regular)
+WorkshopUI.WorkshopButtonStyle.init(_:size:isSelected:) | @MainActor init(_ variant: ButtonVariant, size: ButtonSize, isSelected: Bool)
+WorkshopUI.WorkshopButtonStyle.isSelected | @MainActor let isSelected: Bool
 WorkshopUI.WorkshopButtonStyle.makeBody(configuration:) | @MainActor func makeBody(configuration: WorkshopButtonStyle.Configuration) -> some View
 
 WorkshopUI.WorkshopButtonStyle.size | @MainActor let size: ButtonSize

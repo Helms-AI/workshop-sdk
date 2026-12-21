@@ -2,6 +2,52 @@ import SwiftUI
 import UIBase
 import WorkshopTheme
 
+/// Resolved colours and focus accents for text inputs across rest, hover, focus, invalid, and disabled states.
+@available(macOS 14, *)
+public struct InputFieldAppearance: Sendable, Equatable {
+    public let ground: ThemeColor
+    public let border: ThemeColor
+    public let symbol: ThemeColor
+    public let showsAccentBar: Bool
+    public let opacity: Double
+
+    public static func resolve(
+        theme: ThemeTokens,
+        isHovered: Bool,
+        isFocused: Bool,
+        isInvalid: Bool,
+        isEnabled: Bool
+    ) -> InputFieldAppearance {
+        let c = theme.colors
+        let liveHover = isEnabled && isHovered
+        let liveFocus = isEnabled && isFocused
+        let ground: ThemeColor = (liveFocus || liveHover) ? c.bg200 : c.bg100
+        let border: ThemeColor = if isInvalid {
+            c.rose
+        } else if liveFocus {
+            c.accent
+        } else if liveHover {
+            c.accentText
+        } else {
+            c.line300
+        }
+        let symbol: ThemeColor = if liveFocus {
+            c.accentText
+        } else if liveHover {
+            c.text200
+        } else {
+            c.text300
+        }
+        return InputFieldAppearance(
+            ground: ground,
+            border: border,
+            symbol: symbol,
+            showsAccentBar: liveFocus && !isInvalid,
+            opacity: isEnabled ? 1 : Metrics.disabledOpacity
+        )
+    }
+}
+
 /// Token-driven square text field style for single-line inputs.
 @available(macOS 14, *)
 public struct SurfaceTextFieldStyle: TextFieldStyle {
@@ -50,6 +96,13 @@ private struct SurfaceTextFieldModifier: ViewModifier {
     }
 
     func body(content: Content) -> some View {
+        let look = InputFieldAppearance.resolve(
+            theme: theme,
+            isHovered: isHovered,
+            isFocused: isFocused,
+            isInvalid: isInvalid,
+            isEnabled: isEnabled
+        )
         content
             .textFieldStyle(.plain)
             .font(isMonospaced ? theme.monospaced(\.small) : theme.font(\.small))
@@ -57,23 +110,21 @@ private struct SurfaceTextFieldModifier: ViewModifier {
             .focused($isFocused)
             .padding(.horizontal, theme.space.s2)
             .frame(maxWidth: .infinity, minHeight: theme.size.controlSm)
-            .background(theme.color(\.bg100))
-            .surfaceBorder(borderColor)
+            .background(look.ground.color)
+            .surfaceBorder(look.border)
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(look.showsAccentBar ? theme.color(\.accent) : .clear)
+                    .frame(width: theme.space.s0_5)
+            }
             .focusRing(isFocused: isFocused)
-            .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
+            .opacity(look.opacity)
             .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isHovered)
             .onHover { isHovered = $0 }
     }
-
-    private var borderColor: ThemeColor {
-        if isInvalid {
-            return theme.colors.rose
-        }
-        return isEnabled && isHovered ? theme.colors.accentText : theme.colors.line300
-    }
 }
 
-/// Single-line text input with AppKit-safe `text300` placeholder, optional leading icon, and optional clear button.
+/// Single-line text input with optional leading glyph, optional clear button, validation border, and focus accent bar.
 @available(macOS 14, *)
 public struct TextInput: InspectableComponent {
     private let placeholder: String
@@ -118,11 +169,18 @@ public struct TextInput: InspectableComponent {
     }
 
     public var componentBody: some View {
+        let look = InputFieldAppearance.resolve(
+            theme: theme,
+            isHovered: isHovered,
+            isFocused: isFocused,
+            isInvalid: isInvalid,
+            isEnabled: isEnabled
+        )
         HStack(spacing: theme.space.s1_5) {
             if let leadingSymbol {
                 Image(systemName: leadingSymbol)
                     .font(theme.font(\.caption))
-                    .foregroundStyle(theme.color(\.text300))
+                    .foregroundStyle(look.symbol.color)
                     .accessibilityHidden(true)
             }
 
@@ -156,29 +214,28 @@ public struct TextInput: InspectableComponent {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .workshopCursor(.pointingHand)
                 .help("Clear \(accessibilityLabelText)")
                 .accessibilityLabel("Clear \(accessibilityLabelText)")
             }
         }
         .padding(.horizontal, theme.space.s2)
         .frame(maxWidth: .infinity, minHeight: theme.size.controlSm)
-        .background(theme.color(\.bg100))
-        .surfaceBorder(borderColor)
+        .background(look.ground.color)
+        .surfaceBorder(look.border)
+        .overlay(alignment: .leading) {
+            Rectangle()
+                .fill(look.showsAccentBar ? theme.color(\.accent) : .clear)
+                .frame(width: theme.space.s0_5)
+        }
         .focusRing(isFocused: isFocused)
-        .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
+        .opacity(look.opacity)
         .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isHovered)
         .onHover { isHovered = $0 }
     }
 
     private var fieldFont: Font {
         isMonospaced ? theme.monospaced(\.small) : theme.font(\.small)
-    }
-
-    private var borderColor: ThemeColor {
-        if isInvalid {
-            return theme.colors.rose
-        }
-        return isEnabled && isHovered ? theme.colors.accentText : theme.colors.line300
     }
 
     nonisolated static func slug(_ label: String) -> String {
@@ -234,11 +291,18 @@ public struct SecureInput: InspectableComponent {
     }
 
     public var componentBody: some View {
+        let look = InputFieldAppearance.resolve(
+            theme: theme,
+            isHovered: isHovered,
+            isFocused: isFocused,
+            isInvalid: isInvalid,
+            isEnabled: isEnabled
+        )
         HStack(spacing: theme.space.s1_5) {
             if let leadingSymbol {
                 Image(systemName: leadingSymbol)
                     .font(theme.font(\.caption))
-                    .foregroundStyle(theme.color(\.text300))
+                    .foregroundStyle(look.symbol.color)
                     .accessibilityHidden(true)
             }
 
@@ -281,29 +345,28 @@ public struct SecureInput: InspectableComponent {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .workshopCursor(.pointingHand)
                 .help(isRevealed ? "Hide \(accessibilityLabelText)" : "Reveal \(accessibilityLabelText)")
                 .accessibilityLabel(isRevealed ? "Hide \(accessibilityLabelText)" : "Reveal \(accessibilityLabelText)")
             }
         }
         .padding(.horizontal, theme.space.s2)
         .frame(maxWidth: .infinity, minHeight: theme.size.controlSm)
-        .background(theme.color(\.bg100))
-        .surfaceBorder(borderColor)
+        .background(look.ground.color)
+        .surfaceBorder(look.border)
+        .overlay(alignment: .leading) {
+            Rectangle()
+                .fill(look.showsAccentBar ? theme.color(\.accent) : .clear)
+                .frame(width: theme.space.s0_5)
+        }
         .focusRing(isFocused: isFocused)
-        .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
+        .opacity(look.opacity)
         .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isHovered)
         .onHover { isHovered = $0 }
     }
 
     private var fieldFont: Font {
         isMonospaced ? theme.monospaced(\.small) : theme.font(\.small)
-    }
-
-    private var borderColor: ThemeColor {
-        if isInvalid {
-            return theme.colors.rose
-        }
-        return isEnabled && isHovered ? theme.colors.accentText : theme.colors.line300
     }
 }
 
@@ -350,6 +413,13 @@ public struct TextArea: InspectableComponent {
 
     public var componentBody: some View {
         let resolvedMinHeight = minHeight ?? (theme.size.control * 3)
+        let look = InputFieldAppearance.resolve(
+            theme: theme,
+            isHovered: isHovered,
+            isFocused: isFocused,
+            isInvalid: isInvalid,
+            isEnabled: isEnabled
+        )
         ZStack(alignment: .topLeading) {
             TextEditor(text: $text)
                 .scrollContentBackground(.hidden)
@@ -372,23 +442,21 @@ public struct TextArea: InspectableComponent {
             }
         }
         .frame(maxWidth: .infinity, minHeight: resolvedMinHeight, alignment: .topLeading)
-        .background(theme.color(\.bg100))
-        .surfaceBorder(borderColor)
+        .background(look.ground.color)
+        .surfaceBorder(look.border)
+        .overlay(alignment: .leading) {
+            Rectangle()
+                .fill(look.showsAccentBar ? theme.color(\.accent) : .clear)
+                .frame(width: theme.space.s0_5)
+        }
         .focusRing(isFocused: isFocused)
-        .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
+        .opacity(look.opacity)
         .animation(Motion.animation(\.fast, in: theme, reduceMotion: reduceMotion), value: isHovered)
         .onHover { isHovered = $0 }
     }
 
     private var fieldFont: Font {
         isMonospaced ? theme.monospaced(\.small) : theme.font(\.small)
-    }
-
-    private var borderColor: ThemeColor {
-        if isInvalid {
-            return theme.colors.rose
-        }
-        return isEnabled && isHovered ? theme.colors.accentText : theme.colors.line300
     }
 }
 
