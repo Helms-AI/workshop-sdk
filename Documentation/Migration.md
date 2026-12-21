@@ -8,6 +8,12 @@
 | Earlier bundled SDK snapshots | Migrate source using the table below. Binary compatibility is not assumed. |
 | Harness SPI 0.2 and panel channels 0.1–0.3 | Keep published IDs and operations as written. |
 
+## Transcript following in SDK 0.10.4
+
+`FollowingScrollView` stays pinned to the newest content until the reader scrolls. Only reader input releases the pin. Layout growth and programmatic position changes no longer release it. `ScrollFollowState` adds the reader-intent members `readerScrolled(movedUp:distanceFromBottom:)`, `positionChanged(distanceFromBottom:)`, `layoutChanged(grew:distanceFromBottom:)`, `release()`, `distanceFromBottom` and `slack`. Existing calls need no changes.
+
+The added members change the SDK-wide interface digest. Pin the verified 0.10.4 commit and use the interface digest from its signed `preview.json`. ABI epoch 2, the v2 manifest format and signed bindings are unchanged.
+
 ## Dock layouts in SDK 0.10.3
 
 Both `DockableWorkspaceHost` initializers from 0.10.1 remain available, including the overload with a `floating:` builder. Existing calls and references to their full Swift names need no changes. To use multiple tabs on an edge, pass the corresponding `leadingEdgeTabs`, `trailingEdgeTabs` or `bottomEdgeTabs` argument. The tab selection callbacks remain optional.
