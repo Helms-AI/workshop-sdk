@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import UIBase
 import WorkshopTheme
@@ -63,6 +64,7 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
     @Binding private var selection: Value
     @Environment(\.workshopTheme) private var theme
     @State private var isHovered = false
+    @State private var menuTrigger = 0
     @FocusState private var isFocused: Bool
 
     /// - Parameters:
@@ -96,24 +98,31 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
 
     public var componentBody: some View {
         let title = Self.title(for: selection, in: options, placeholder: placeholder)
-        Menu {
-            Picker(accessibilityName, selection: $selection) {
-                ForEach(options) { option in
-                    Text(verbatim: option.title).tag(option.value)
-                }
-            }
-            .pickerStyle(.inline)
-            .labelsHidden()
+        Button {
+            menuTrigger &+= 1
         } label: {
             SelectFace(title: title, isHovered: isHovered, isFocused: isFocused)
         }
-        .menuStyle(.borderlessButton)
-        .menuIndicator(.hidden)
+        .buttonStyle(.plain)
         .focused($isFocused)
+        .background(
+            SelectMenuAnchor(
+                trigger: menuTrigger,
+                options: options,
+                selection: selection,
+                onSelect: { chosen in
+                    selection = chosen
+                }
+            )
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        )
         .modifier(SelectChrome(isHovered: isHovered, isFocused: isFocused, isInvalid: isInvalid))
         .focusRing(isFocused: isFocused)
         .onHover { isHovered = $0 }
         .workshopCursor(.pointingHand)
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
         .accessibilityLabel(accessibilityName)
         .accessibilityValue(title)
     }
@@ -195,5 +204,85 @@ struct SelectChrome: ViewModifier {
             }
             .contentShape(Rectangle())
             .opacity(look.opacity)
+    }
+}
+
+/// Anchors an AppKit pop-up menu beneath ``Select`` without allowing `NSPopUpButton` to replace ``SelectFace``.
+@available(macOS 14, *)
+@MainActor
+struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
+    let trigger: Int
+    let options: [SelectOption<Value>]
+    let selection: Value
+    let onSelect: @MainActor (Value) -> Void
+    var presentMenu: @MainActor (NSMenu, NSMenuItem?, NSView) -> Void = { menu, selectedItem, anchorView in
+        menu.popUp(positioning: selectedItem, at: NSPoint(x: 0, y: -2), in: anchorView)
+    }
+
+    final class Coordinator: NSObject {
+        var lastTrigger: Int
+        var options: [SelectOption<Value>]
+        var onSelect: @MainActor (Value) -> Void
+
+        init(trigger: Int, options: [SelectOption<Value>], onSelect: @escaping @MainActor (Value) -> Void) {
+            self.lastTrigger = trigger
+            self.options = options
+            self.onSelect = onSelect
+        }
+
+        @MainActor
+        func buildMenu(selection: Value, minimumWidth: CGFloat) -> (menu: NSMenu, selectedItem: NSMenuItem?) {
+            let menu = NSMenu()
+            menu.autoenablesItems = false
+            menu.minimumWidth = max(140, minimumWidth)
+            var selectedItem: NSMenuItem?
+            for (index, option) in options.enumerated() {
+                let item = NSMenuItem(
+                    title: option.title,
+                    action: #selector(pickOption(_:)),
+                    keyEquivalent: ""
+                )
+                item.target = self
+                item.tag = index
+                item.isEnabled = true
+                if option.value == selection {
+                    item.state = .on
+                    selectedItem = item
+                }
+                menu.addItem(item)
+            }
+            return (menu, selectedItem)
+        }
+
+        @MainActor
+        @objc func pickOption(_ sender: NSMenuItem) {
+            let index = sender.tag
+            guard options.indices.contains(index) else { return }
+            onSelect(options[index].value)
+        }
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(trigger: trigger, options: options, onSelect: onSelect)
+    }
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView(frame: .zero)
+        context.coordinator.lastTrigger = trigger
+        return view
+    }
+
+    func dispatchTriggerIfNeeded(on nsView: NSView, coordinator: Coordinator) {
+        coordinator.options = options
+        coordinator.onSelect = onSelect
+        guard coordinator.lastTrigger != trigger else { return }
+        coordinator.lastTrigger = trigger
+        guard nsView.window != nil, !options.isEmpty else { return }
+        let built = coordinator.buildMenu(selection: selection, minimumWidth: nsView.bounds.width)
+        presentMenu(built.menu, built.selectedItem, nsView)
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        dispatchTriggerIfNeeded(on: nsView, coordinator: context.coordinator)
     }
 }
