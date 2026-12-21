@@ -109,10 +109,7 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
             SelectMenuAnchor(
                 trigger: menuTrigger,
                 options: options,
-                selection: selection,
-                onSelect: { chosen in
-                    selection = chosen
-                }
+                selection: $selection
             )
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -121,8 +118,6 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
         .focusRing(isFocused: isFocused)
         .onHover { isHovered = $0 }
         .workshopCursor(.pointingHand)
-        .accessibilityElement(children: .ignore)
-        .accessibilityAddTraits(.isButton)
         .accessibilityLabel(accessibilityName)
         .accessibilityValue(title)
     }
@@ -213,25 +208,22 @@ struct SelectChrome: ViewModifier {
 struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
     let trigger: Int
     let options: [SelectOption<Value>]
-    let selection: Value
-    let onSelect: @MainActor (Value) -> Void
-    var presentMenu: @MainActor (NSMenu, NSMenuItem?, NSView) -> Void = { menu, selectedItem, anchorView in
-        menu.popUp(positioning: selectedItem, at: NSPoint(x: 0, y: -2), in: anchorView)
-    }
+    var selection: Binding<Value>
+    var customPresenter: (@MainActor (NSMenu, NSMenuItem?, NSView) -> Void)?
 
     final class Coordinator: NSObject {
         var lastTrigger: Int
         var options: [SelectOption<Value>]
-        var onSelect: @MainActor (Value) -> Void
+        var selection: Binding<Value>
 
-        init(trigger: Int, options: [SelectOption<Value>], onSelect: @escaping @MainActor (Value) -> Void) {
+        init(trigger: Int, options: [SelectOption<Value>], selection: Binding<Value>) {
             self.lastTrigger = trigger
             self.options = options
-            self.onSelect = onSelect
+            self.selection = selection
         }
 
         @MainActor
-        func buildMenu(selection: Value, minimumWidth: CGFloat) -> (menu: NSMenu, selectedItem: NSMenuItem?) {
+        func buildMenu(currentValue: Value, minimumWidth: CGFloat) -> (menu: NSMenu, selectedItem: NSMenuItem?) {
             let menu = NSMenu()
             menu.autoenablesItems = false
             menu.minimumWidth = max(140, minimumWidth)
@@ -245,7 +237,7 @@ struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
                 item.target = self
                 item.tag = index
                 item.isEnabled = true
-                if option.value == selection {
+                if option.value == currentValue {
                     item.state = .on
                     selectedItem = item
                 }
@@ -258,12 +250,12 @@ struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
         @objc func pickOption(_ sender: NSMenuItem) {
             let index = sender.tag
             guard options.indices.contains(index) else { return }
-            onSelect(options[index].value)
+            selection.wrappedValue = options[index].value
         }
     }
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(trigger: trigger, options: options, onSelect: onSelect)
+        Coordinator(trigger: trigger, options: options, selection: selection)
     }
 
     func makeNSView(context: Context) -> NSView {
@@ -274,12 +266,16 @@ struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
 
     func dispatchTriggerIfNeeded(on nsView: NSView, coordinator: Coordinator) {
         coordinator.options = options
-        coordinator.onSelect = onSelect
+        coordinator.selection = selection
         guard coordinator.lastTrigger != trigger else { return }
         coordinator.lastTrigger = trigger
         guard nsView.window != nil, !options.isEmpty else { return }
-        let built = coordinator.buildMenu(selection: selection, minimumWidth: nsView.bounds.width)
-        presentMenu(built.menu, built.selectedItem, nsView)
+        let built = coordinator.buildMenu(currentValue: selection.wrappedValue, minimumWidth: nsView.bounds.width)
+        if let customPresenter {
+            customPresenter(built.menu, built.selectedItem, nsView)
+        } else {
+            built.menu.popUp(positioning: built.selectedItem, at: NSPoint(x: 0, y: -2), in: nsView)
+        }
     }
 
     func updateNSView(_ nsView: NSView, context: Context) {
