@@ -1,9 +1,19 @@
+import AppKit
+import Observation
 import SwiftUI
 import UIBase
 import WorkshopTheme
 
-/// Whether a transcript follows new text: it stays pinned at the bottom until the reader scrolls upward,
-/// keeps the bottom visible when the composer shrinks the viewport, and surfaces contextual jump controls.
+/// Whether a transcript follows new text.
+///
+/// Report what happened with `readerScrolled`, `layoutChanged`, `positionChanged`, `jump` and `release`.
+/// Then only the reader changes the pin: scrolling up releases it, returning to the bottom or asking for
+/// the newest text restores it. A layout change never releases it, so text that arrives in bursts, rows
+/// that change height after they load and a composer that grows cannot leave a pinned reader behind.
+///
+/// The two `update` methods infer the reader's intent from geometry alone. They cannot tell a scroll that
+/// landed short from a reader who scrolled up, so `FollowingScrollView` no longer calls them. They remain
+/// for callers that have no input events to go by.
 public struct ScrollFollowState: Sendable, Equatable {
     /// What the view should do after a geometry change.
     public enum Action: Sendable, Equatable {
@@ -32,6 +42,12 @@ public struct ScrollFollowState: Sendable, Equatable {
     private var scrollOffset: Double = 0
     private var lastDistanceFromBottom: Double = 0
     private var hasScrollMetrics = false
+
+    /// Movement smaller than this, in points, is not a decision to leave the bottom.
+    public static let slack = 4.0
+
+    /// How far the newest text sits below the visible area, in points, as last reported.
+    public var distanceFromBottom: Double { lastDistanceFromBottom }
 
     public init(threshold: Double) {
         self.threshold = max(threshold, 0)
@@ -121,31 +137,364 @@ public struct ScrollFollowState: Sendable, Equatable {
 
     /// The reader asked for the newest text (or submitted a new prompt).
     public mutating func jump() {
-        isPinned = true
-        hasUnseen = false
-        lastDistanceFromBottom = 0
+        pin()
         if hasScrollMetrics {
             scrollOffset = max(0, contentHeight - viewportHeight)
         }
     }
-}
 
-/// The geometry a following scroll view measures: the content's height and its top/bottom edges in the viewport.
-struct FollowGeometry: Equatable {
-    var height: Double = 0
-    var top: Double = 0
-    var bottom: Double = 0
-}
+    /// The reader moved the transcript. Moving up releases the pin. Moving down to the bottom restores it.
+    public mutating func readerScrolled(movedUp: Bool, distanceFromBottom: Double) {
+        lastDistanceFromBottom = max(0, distanceFromBottom)
+        if movedUp {
+            if lastDistanceFromBottom > Self.slack { isPinned = false }
+        } else if lastDistanceFromBottom <= max(threshold, Self.slack) {
+            pin()
+        }
+    }
 
-struct FollowGeometryKey: PreferenceKey {
-    static let defaultValue = FollowGeometry()
-    static func reduce(value: inout FollowGeometry, nextValue: () -> FollowGeometry) {
-        value = nextValue()
+    /// The content or the viewport changed size. A pinned reader always follows.
+    public mutating func layoutChanged(grew: Bool, distanceFromBottom: Double) -> Action {
+        if isPinned {
+            lastDistanceFromBottom = 0
+            return .follow
+        }
+        lastDistanceFromBottom = max(0, distanceFromBottom)
+        if lastDistanceFromBottom <= Self.slack {
+            // The content now fits, or shrank up to the reader: nothing is left below.
+            pin()
+            return .follow
+        }
+        if grew { hasUnseen = true }
+        return .none
+    }
+
+    /// The view moved without the reader, for example when the system restored a position.
+    public mutating func positionChanged(distanceFromBottom: Double) {
+        if !isPinned { lastDistanceFromBottom = max(0, distanceFromBottom) }
+    }
+
+    /// The reader asked for an earlier turn.
+    public mutating func release() {
+        isPinned = false
+    }
+
+    /// The same reader position under another threshold.
+    func withThreshold(_ threshold: Double) -> ScrollFollowState {
+        var copy = ScrollFollowState(threshold: threshold)
+        copy.isPinned = isPinned
+        copy.hasUnseen = hasUnseen
+        copy.contentHeight = contentHeight
+        copy.viewportHeight = viewportHeight
+        copy.scrollOffset = scrollOffset
+        copy.lastDistanceFromBottom = lastDistanceFromBottom
+        copy.hasScrollMetrics = hasScrollMetrics
+        return copy
+    }
+
+    private mutating func pin() {
+        isPinned = true
+        hasUnseen = false
+        lastDistanceFromBottom = 0
     }
 }
 
-/// A vertical scroll view for a transcript. It stays at the bottom while the reader is there, unpins immediately on
-/// upward scroll, keeps the bottom visible when the composer grows, and offers a floating jump button when scrolled up.
+/// Where a scroll view shows its document, measured from the top.
+struct FollowScrollMetrics: Equatable {
+    var contentHeight = 0.0
+    var viewportHeight = 0.0
+    var offset = 0.0
+
+    var distanceFromBottom: Double { contentHeight - viewportHeight - offset }
+    var bottomOffset: Double { max(0, contentHeight - viewportHeight) }
+}
+
+/// Binds a `ScrollFollowState` to the scroll view that shows the transcript.
+///
+/// It reads position and size from AppKit and counts a move as the reader's only while the reader is
+/// scrolling: a live scroll, a wheel tick or a scroll key. A row that loads late, a burst of text or a
+/// position the system restores cannot release the pin.
+@MainActor @Observable
+final class FollowScrollController: NSObject {
+    /// The jump control the transcript shows now.
+    private(set) var control = ScrollFollowState.FloatingControl.none
+    @ObservationIgnored private(set) var state: ScrollFollowState
+    @ObservationIgnored private(set) var isFollowing = true
+    @ObservationIgnored private weak var scrollView: NSScrollView?
+    @ObservationIgnored private var last = FollowScrollMetrics()
+    @ObservationIgnored private var adjusting = false
+    @ObservationIgnored private var gliding = false
+    @ObservationIgnored private var liveScrolling = false
+    @ObservationIgnored private var lastInput: ContinuousClock.Instant?
+    @ObservationIgnored private var monitor: Any?
+    @ObservationIgnored private let now: () -> ContinuousClock.Instant
+
+    /// How long after a wheel tick or scroll key a move still counts as the reader's.
+    nonisolated static let inputWindow: Duration = .milliseconds(500)
+    /// Page Up, Page Down, Home, End, Up and Down.
+    nonisolated static let scrollKeys: Set<UInt16> = [115, 116, 119, 121, 125, 126]
+    /// A size change smaller than this, in points, is rounding.
+    nonisolated static let sizeTolerance = 0.5
+    /// A move smaller than this, in points, is rounding.
+    nonisolated static let moveTolerance = 0.01
+
+    /// Whether an event is the reader scrolling this transcript.
+    nonisolated static func isReaderInput(scrollWheel: Bool, keyCode: UInt16, inWindow: Bool, inside: Bool) -> Bool {
+        guard inWindow else { return false }
+        return scrollWheel ? inside : scrollKeys.contains(keyCode)
+    }
+
+    /// - Parameters:
+    ///   - threshold: How close to the bottom, in points, counts as back at the bottom.
+    ///   - now: The clock that times the reader's input. Tests replace it.
+    init(threshold: Double = 0, now: @escaping () -> ContinuousClock.Instant = { .now }) {
+        state = ScrollFollowState(threshold: threshold)
+        self.now = now
+    }
+
+    private var readerActive: Bool {
+        if liveScrolling { return true }
+        guard let lastInput else { return false }
+        return now() - lastInput < Self.inputWindow
+    }
+
+    /// The reader started a gesture or dragged the scroller.
+    func readerBegan() {
+        liveScrolling = true
+        gliding = false
+    }
+
+    /// The gesture ended. Its last movement still counts.
+    func readerEnded() {
+        liveScrolling = false
+        readerInput()
+        reconcile()
+    }
+
+    /// A wheel tick or scroll key arrived.
+    func readerInput() {
+        lastInput = now()
+        gliding = false
+    }
+
+    @objc private func liveScrollBegan(_ note: Notification) { readerBegan() }
+    @objc private func liveScrollEnded(_ note: Notification) { readerEnded() }
+    @objc private func geometryChanged(_ note: Notification) { reconcile() }
+
+    /// Counts a wheel or key event as the reader's when it targets this transcript.
+    func note(scrollWheel: Bool, keyCode: UInt16, windowNumber: Int, location: NSPoint) {
+        guard let scrollView else { return }
+        let inWindow = scrollView.window?.windowNumber == windowNumber
+        let inside = scrollView.bounds.contains(scrollView.convert(location, from: nil))
+        if Self.isReaderInput(scrollWheel: scrollWheel, keyCode: keyCode, inWindow: inWindow, inside: inside) {
+            readerInput()
+        }
+    }
+
+    /// Watches an event on its way to the window. It never consumes the event.
+    func observe(_ event: NSEvent) -> NSEvent? {
+        let wheel = event.type == .scrollWheel
+        note(scrollWheel: wheel, keyCode: wheel ? 0 : event.keyCode, windowNumber: event.windowNumber,
+             location: event.locationInWindow)
+        return event
+    }
+
+    func setThreshold(_ threshold: Double) {
+        guard threshold != state.threshold else { return }
+        state = state.withThreshold(threshold)
+        publish()
+    }
+
+    /// Starts observing `view`. A second call with the same view changes nothing.
+    func attach(to view: NSScrollView?) {
+        guard view !== scrollView else { return }
+        let center = NotificationCenter.default
+        if let old = scrollView {
+            center.removeObserver(self, name: NSView.boundsDidChangeNotification, object: old.contentView)
+            center.removeObserver(self, name: NSView.frameDidChangeNotification, object: old.documentView)
+            center.removeObserver(self, name: NSView.frameDidChangeNotification, object: old.contentView)
+            center.removeObserver(self, name: NSScrollView.willStartLiveScrollNotification, object: old)
+            center.removeObserver(self, name: NSScrollView.didEndLiveScrollNotification, object: old)
+        }
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+        scrollView = view
+        last = FollowScrollMetrics()
+        liveScrolling = false
+        gliding = false
+        guard let view else { return }
+        center.addObserver(self, selector: #selector(liveScrollBegan), name: NSScrollView.willStartLiveScrollNotification,
+                           object: view)
+        center.addObserver(self, selector: #selector(liveScrollEnded), name: NSScrollView.didEndLiveScrollNotification,
+                           object: view)
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.scrollWheel, .keyDown]) { [weak self] event in
+            self?.observe(event) ?? event
+        }
+        view.contentView.postsBoundsChangedNotifications = true
+        view.contentView.postsFrameChangedNotifications = true
+        view.documentView?.postsFrameChangedNotifications = true
+        // Resizing the viewport, as a growing composer does, changes its frame without a bounds notice.
+        center.addObserver(self, selector: #selector(geometryChanged), name: NSView.frameDidChangeNotification,
+                           object: view.contentView)
+        center.addObserver(self, selector: #selector(geometryChanged), name: NSView.boundsDidChangeNotification,
+                           object: view.contentView)
+        center.addObserver(self, selector: #selector(geometryChanged), name: NSView.frameDidChangeNotification,
+                           object: view.documentView)
+        reconcile()
+    }
+
+    /// False while the view shows something other than the transcript, which reads from the top.
+    func setFollowing(_ following: Bool) {
+        guard following != isFollowing else { return }
+        isFollowing = following
+        if following {
+            jump(glide: nil)
+        } else {
+            publish()
+            scroll(to: 0, glide: nil)
+        }
+    }
+
+    /// Shows the newest text and follows it again. `glide` is the seconds to animate, or nil to move at once.
+    func jump(glide: Double?) {
+        guard isFollowing else { return }
+        state.jump()
+        publish()
+        scroll(to: metrics()?.bottomOffset ?? 0, glide: glide)
+    }
+
+    /// Call before taking the reader to a chosen turn: they now read history.
+    func release() {
+        guard isFollowing else { return }
+        gliding = false
+        state.release()
+        if let now = metrics() { state.positionChanged(distanceFromBottom: now.distanceFromBottom) }
+        publish()
+    }
+
+    /// Compares the scroll view with its last known geometry and applies what changed.
+    func reconcile() {
+        guard !adjusting, let now = metrics() else { return }
+        let resized = abs(now.contentHeight - last.contentHeight) > Self.sizeTolerance
+            || abs(now.viewportHeight - last.viewportHeight) > Self.sizeTolerance
+        let moved = abs(now.offset - last.offset) > Self.moveTolerance
+        let previous = last
+        last = now
+        guard isFollowing else { return }
+        let reading = readerActive
+        if resized {
+            if reading, now.offset < previous.offset - ScrollFollowState.slack {
+                // The reader scrolled up in the same moment the text grew. The reader wins.
+                state.readerScrolled(movedUp: true, distanceFromBottom: now.distanceFromBottom)
+            }
+            let grew = now.contentHeight > previous.contentHeight + Self.sizeTolerance
+            if state.layoutChanged(grew: grew, distanceFromBottom: now.distanceFromBottom) == .follow {
+                scroll(to: now.bottomOffset, glide: nil)
+            }
+        } else if moved, reading {
+            state.readerScrolled(movedUp: now.offset < previous.offset, distanceFromBottom: now.distanceFromBottom)
+        } else if moved, !gliding {
+            // Nobody scrolled. Keep a pinned reader at the bottom and only measure a released one.
+            state.positionChanged(distanceFromBottom: now.distanceFromBottom)
+            if state.isPinned, now.distanceFromBottom > Self.sizeTolerance { scroll(to: now.bottomOffset, glide: nil) }
+        }
+        publish()
+    }
+
+    private func publish() {
+        let next = isFollowing ? state.floatingControl : .none
+        if next != control { control = next }
+    }
+
+    private func metrics() -> FollowScrollMetrics? {
+        guard let scrollView, let document = scrollView.documentView else { return nil }
+        let visible = scrollView.contentView.bounds
+        let height = document.frame.height
+        guard visible.height > 0 else { return nil }
+        let offset = document.isFlipped ? visible.minY : height - visible.maxY
+        return FollowScrollMetrics(contentHeight: height, viewportHeight: visible.height, offset: offset)
+    }
+
+    private func scroll(to offset: Double, glide: Double?) {
+        guard let scrollView, let document = scrollView.documentView else { return }
+        let clip = scrollView.contentView
+        let height = document.frame.height
+        let y = document.isFlipped ? offset : max(0, height - clip.bounds.height - offset)
+        let target = NSPoint(x: clip.bounds.minX, y: y)
+        guard abs(clip.bounds.minY - y) > Self.moveTolerance else { return }
+        guard let glide else {
+            adjusting = true
+            clip.scroll(to: target)
+            scrollView.reflectScrolledClipView(clip)
+            adjusting = false
+            if let now = metrics() { last = now }
+            return
+        }
+        // The reader stays pinned while it glides: moving down never releases the pin.
+        gliding = true
+        NSAnimationContext.runAnimationGroup({ context in
+            context.duration = glide
+            context.allowsImplicitAnimation = true
+            clip.animator().setBoundsOrigin(target)
+            scrollView.reflectScrolledClipView(clip)
+        }, completionHandler: { [weak self] in
+            MainActor.assumeIsolated { self?.glideEnded() }
+        })
+    }
+
+    /// Rows that loaded during the glide moved the bottom. Land on the real one.
+    private func glideEnded() {
+        guard gliding else { return }
+        gliding = false
+        if isFollowing, state.isPinned, let now = metrics() { scroll(to: now.bottomOffset, glide: nil) }
+        reconcile()
+    }
+}
+
+/// Finds the scroll view that holds the transcript and hands it to the controller. It draws nothing.
+struct FollowScrollProbe: InspectableComponent {
+    let controller: FollowScrollController
+
+    var componentDescriptor: ComponentDescriptor {
+        ComponentDescriptor(
+            id: "following-scroll-probe",
+            name: "Following Scroll Probe",
+            atomicLevel: .atom,
+            kind: .service
+        )
+    }
+
+    var componentBody: some View {
+        Bridge(controller: controller).accessibilityHidden(true)
+    }
+
+    final class ProbeView: NSView {
+        var controller: FollowScrollController?
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            controller?.attach(to: window == nil ? nil : enclosingScrollView)
+        }
+    }
+
+    private struct Bridge: NSViewRepresentable {
+        let controller: FollowScrollController
+
+        func makeNSView(context: Context) -> ProbeView {
+            let view = ProbeView()
+            view.controller = controller
+            return view
+        }
+
+        func updateNSView(_ view: ProbeView, context: Context) {
+            view.controller = controller
+            if view.window != nil { controller.attach(to: view.enclosingScrollView) }
+        }
+    }
+}
+
+/// A vertical scroll view for a transcript. It follows new text while the reader is at the bottom, leaves the
+/// reader alone once they scroll up, and offers one floating button to return to the newest text.
 @available(macOS 14, *)
 public struct FollowingScrollView<Content: View>: InspectableComponent {
     private let accessibilityName: String
@@ -157,9 +506,7 @@ public struct FollowingScrollView<Content: View>: InspectableComponent {
     private let content: Content
     @Environment(\.adeTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var follow: ScrollFollowState?
-    @State private var viewport: Double = 0
-    @State private var latestGeometry = FollowGeometry()
+    @State private var controller = FollowScrollController()
 
     /// The id of the invisible view at the start of the content.
     public static var startID: String { "following-scroll-start" }
@@ -192,11 +539,6 @@ public struct FollowingScrollView<Content: View>: InspectableComponent {
         self.content = content()
     }
 
-    private var activeControl: ScrollFollowState.FloatingControl {
-        guard isFollowingEnabled else { return .none }
-        return follow?.floatingControl ?? .none
-    }
-
     public var componentDescriptor: ComponentDescriptor {
         ComponentDescriptor(
             id: "following-scroll-view",
@@ -210,9 +552,11 @@ public struct FollowingScrollView<Content: View>: InspectableComponent {
         )
     }
 
+    /// The seconds a jump to the newest text glides, or nil when the reader asked for less motion.
+    private var glide: Double? { reduceMotion ? nil : theme.duration.base }
+
     public var componentBody: some View {
-        let space = "following-scroll-\(accessibilityName)"
-        let control = activeControl
+        let control = controller.control
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
@@ -220,47 +564,17 @@ public struct FollowingScrollView<Content: View>: InspectableComponent {
                     content
                     Color.clear.frame(height: Metrics.hairline).id(Self.endID)
                 }
-                .background {
-                    GeometryReader { box in
-                        let frame = box.frame(in: .named(space))
-                        Color.clear.preference(
-                            key: FollowGeometryKey.self,
-                            value: FollowGeometry(height: frame.height, top: frame.minY, bottom: frame.maxY)
-                        )
-                    }
-                }
+                .background { FollowScrollProbe(controller: controller) }
             }
-            .coordinateSpace(name: space)
-            .background {
-                GeometryReader { box in
-                    Color.clear.onChange(of: box.size.height, initial: true) { _, height in
-                        viewport = height
-                        reconcile(geometry: latestGeometry, viewportHeight: height, proxy: proxy)
-                    }
-                }
-            }
-            .onPreferenceChange(FollowGeometryKey.self) { geometry in
-                latestGeometry = geometry
-                reconcile(geometry: geometry, viewportHeight: viewport, proxy: proxy)
-            }
-            .onChange(of: isFollowingEnabled) { _, enabled in
-                if enabled {
-                    if follow?.isPinned != false {
-                        scrollWithoutAnimation(proxy, to: Self.endID, anchor: .bottom)
-                    }
-                } else {
-                    scrollWithoutAnimation(proxy, to: Self.startID, anchor: .top)
-                }
-            }
-            .onChange(of: followTrigger) { _, _ in
-                guard isFollowingEnabled else { return }
-                jump(proxy)
-            }
+            .onChange(of: theme.space.s6, initial: true) { _, threshold in controller.setThreshold(threshold) }
+            .onChange(of: isFollowingEnabled, initial: true) { _, enabled in controller.setFollowing(enabled) }
+            .onChange(of: followTrigger) { _, _ in controller.jump(glide: glide) }
             .onChange(of: scrollTarget, initial: true) { _, target in
                 guard let target else { return }
                 if target == Self.endID {
-                    jump(proxy)
+                    controller.jump(glide: glide)
                 } else {
+                    controller.release()
                     proxy.scrollTo(target, anchor: .center)
                 }
                 scrollTarget = nil
@@ -271,7 +585,7 @@ public struct FollowingScrollView<Content: View>: InspectableComponent {
                         title: control == .newReply ? newReplyTitle : jumpToBottomTitle,
                         prominent: control == .newReply
                     ) {
-                        jump(proxy)
+                        controller.jump(glide: glide)
                     }
                     .padding(.bottom, theme.space.s3)
                     .transition(.opacity)
@@ -281,34 +595,6 @@ public struct FollowingScrollView<Content: View>: InspectableComponent {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityName)
-    }
-
-    private func reconcile(geometry: FollowGeometry, viewportHeight: Double, proxy: ScrollViewProxy) {
-        guard isFollowingEnabled, viewportHeight > 0, geometry.height > 0 else { return }
-        var state = follow ?? ScrollFollowState(threshold: theme.space.s6)
-        let scrollOffset = max(0, -geometry.top)
-        let action = state.update(contentHeight: geometry.height, viewportHeight: viewportHeight, scrollOffset: scrollOffset)
-        follow = state
-        if action == .follow {
-            scrollWithoutAnimation(proxy, to: Self.endID, anchor: .bottom)
-        }
-    }
-
-    private func scrollWithoutAnimation(_ proxy: ScrollViewProxy, to id: String, anchor: UnitPoint) {
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) {
-            proxy.scrollTo(id, anchor: anchor)
-        }
-    }
-
-    private func jump(_ proxy: ScrollViewProxy) {
-        var state = follow ?? ScrollFollowState(threshold: theme.space.s6)
-        state.jump()
-        follow = state
-        withAnimation(Motion.animation(\.base, in: theme, reduceMotion: reduceMotion)) {
-            proxy.scrollTo(Self.endID, anchor: .bottom)
-        }
     }
 }
 
