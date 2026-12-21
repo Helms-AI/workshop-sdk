@@ -126,7 +126,19 @@ struct PaginationBarTests {
             )
         }
 
-        // Verify explicit compact availableWidth, single-page indicator across wide & mid widths, and empty-range summary.
+        // Verify explicit compact availableWidth (both multi-page and single-page), wide & mid widths, and empty-range summary.
+        let compactMultiPage = PaginationBar(
+            slice: slice,
+            itemLabel: "commands",
+            availableWidth: 200.0
+        ) { _ in }
+        .frame(width: 200.0)
+        .environment(\.workshopTheme, theme)
+        let compactMultiRenderer = ImageRenderer(content: compactMultiPage)
+        compactMultiRenderer.scale = 1
+        let compactMultiImage = try #require(compactMultiRenderer.cgImage)
+        #expect(compactMultiImage.height <= 46)
+
         for singleWidth in [150.0, 200.0, 240.0, 420.0] {
             let singleView = PaginationBar(
                 currentPage: 0,
