@@ -90,6 +90,82 @@ struct AtomsTests {
         #expect(menuRow.componentDescriptor.atomicLevel == .atom)
         #expect(menuRow.componentDescriptor.kind == .control)
         #expect(menuRow.componentDescriptor.name == "Open Palette")
+
+        let stepper = StepperField("Cooldown", value: .constant(8), in: 1...30, step: 1, unit: "s")
+        #expect(stepper.componentDescriptor.atomicLevel == .atom)
+        #expect(stepper.componentDescriptor.kind == .control)
+        #expect(stepper.componentDescriptor.name == "Cooldown")
+    }
+
+    @Test(arguments: ThemeTokens.all)
+    func stepperFieldAndAccentedCardRenderAcrossThemes(_ theme: ThemeTokens) throws {
+        var current = 2.0
+        let binding = Binding<Double>(get: { current }, set: { current = $0 })
+        let stepper = StepperField("Size Delta", value: binding, in: -2...6, step: 0.5, unit: "pt", signed: true)
+        stepper.stepBy(1)
+        #expect(current == 2.5)
+        stepper.stepBy(-2)
+        #expect(current == 1.5)
+
+        let accentedCard = Card(accent: .accent) {
+            Text("Accented surface").padding(theme.space.s2)
+        }
+        #expect(accentedCard.componentDescriptor.properties.contains(ComponentProperty(name: "accent", value: "accent", group: "style")))
+        let plainCard = Card {
+            Text("Plain surface").padding(theme.space.s2)
+        }
+        #expect(plainCard.componentDescriptor.properties.isEmpty)
+
+        // Mount StepperField inside an NSWindow to exercise button press and accessibility adjustable closures.
+        _ = NSApplication.shared
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 220, height: 60),
+            styleMask: [.borderless],
+            backing: .buffered,
+            defer: false
+        )
+        window.isReleasedWhenClosed = false
+        let host = NSHostingView(
+            rootView: stepper
+                .environment(\.workshopTheme, theme)
+                .environment(\.accessibilityEnabled, true)
+        )
+        window.contentView = host
+        host.layoutSubtreeIfNeeded()
+        host.displayIfNeeded()
+        func pressAccessible(in node: NSObject) {
+            let ax: AnyObject = node
+            if ax.accessibilityRole?() == .button,
+               let label = ax.accessibilityLabel?(),
+               label.contains("Size Delta") {
+                _ = ax.accessibilityPerformPress?()
+            }
+            if ax.accessibilityLabel?() == "Size Delta" {
+                _ = ax.accessibilityPerformIncrement?()
+                _ = ax.accessibilityPerformDecrement?()
+            }
+            for case let child as NSObject in ax.accessibilityChildren?() ?? [] {
+                pressAccessible(in: child)
+            }
+        }
+        pressAccessible(in: host)
+        window.contentView = nil
+        window.close()
+
+        let sample = VStack(alignment: .leading, spacing: theme.space.s2) {
+            stepper
+            StepperField("Opacity", value: .constant(0.85), in: 0...1, step: 0.05)
+                .disabled(true)
+            accentedCard
+            Card(accent: .signal) {
+                Text("Active signal surface").padding(theme.space.s2)
+            }
+            Button("Selected Default") {}
+                .buttonStyle(.workshop(.default, size: .small, isSelected: true))
+        }
+        let bitmap = try Self.render(sample, theme: theme)
+        #expect(bitmap.pixelsWide == 360)
+        #expect(bitmap.pixelsHigh > 100)
     }
 
     @Test func protectedCapabilityRowStatusTextCoversAllStates() {

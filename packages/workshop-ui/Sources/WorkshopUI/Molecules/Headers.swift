@@ -134,29 +134,47 @@ extension SheetHeader where Actions == EmptyView {
     }
 }
 
-/// A square surface with a 1px `line-200` border and no shadow.
+/// A square surface with a 1px `line-200` border, optional leading accent bar, and no shadow.
 @available(macOS 14, *)
 public struct Card<Content: View>: InspectableComponent {
+    public let accent: TagTone?
     private let content: Content
     @Environment(\.workshopTheme) private var theme
 
     public init(@ViewBuilder content: () -> Content) {
+        self.accent = nil
+        self.content = content()
+    }
+
+    public init(accent: TagTone?, @ViewBuilder content: () -> Content) {
+        self.accent = accent
         self.content = content()
     }
 
     public var componentDescriptor: ComponentDescriptor {
-        ComponentDescriptor(
+        var props: [ComponentProperty] = []
+        if let accent {
+            props.append(ComponentProperty(name: "accent", value: accent.rawValue, group: "style"))
+        }
+        return ComponentDescriptor(
             id: "molecule.card",
             name: "Card",
             atomicLevel: .molecule,
-            kind: .surface
+            kind: .surface,
+            properties: props
         )
     }
 
     public var componentBody: some View {
+        let accentStyle = accent.map { theme.style(for: $0.tone) }
         content
             .background(theme.color(\.bg200))
-            .surfaceBorder(theme.colors.line200)
+            .surfaceBorder(accentStyle?.rule ?? theme.colors.line200)
+            .overlay(alignment: .leading) {
+                Rectangle()
+                    .fill(accentStyle?.rule.color ?? .clear)
+                    .frame(width: theme.space.s0_5)
+            }
     }
 }
 

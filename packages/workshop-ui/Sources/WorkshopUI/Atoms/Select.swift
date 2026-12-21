@@ -2,6 +2,43 @@ import SwiftUI
 import UIBase
 import WorkshopTheme
 
+/// Resolved colours for a ``Select`` control across rest, hover, focus, validation, and disabled states.
+@available(macOS 14, *)
+public struct SelectAppearance: Sendable, Equatable {
+    public let ground: ThemeColor
+    public let border: ThemeColor
+    public let chevron: ThemeColor
+    public let indicatorGround: ThemeColor
+    public let opacity: Double
+
+    public static func resolve(
+        theme: ThemeTokens,
+        isHovered: Bool,
+        isFocused: Bool,
+        isInvalid: Bool,
+        isEnabled: Bool
+    ) -> SelectAppearance {
+        let c = theme.colors
+        let liveHover = isEnabled && isHovered
+        let liveFocus = isEnabled && isFocused
+        let active = liveHover || liveFocus
+        let border: ThemeColor = if isInvalid {
+            c.rose
+        } else if active {
+            c.accent
+        } else {
+            c.line300
+        }
+        return SelectAppearance(
+            ground: active ? c.bg200 : c.bg100,
+            border: border,
+            chevron: active ? c.accentText : c.text200,
+            indicatorGround: active ? c.accentSoft : c.bg200,
+            opacity: isEnabled ? 1 : Metrics.disabledOpacity
+        )
+    }
+}
+
 /// One choice in a `Select`: the value it sets and the words it shows.
 @available(macOS 14, *)
 public struct SelectOption<Value: Hashable & Sendable>: Identifiable, Sendable, Equatable {
@@ -68,12 +105,12 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
             .pickerStyle(.inline)
             .labelsHidden()
         } label: {
-            SelectFace(title: title)
+            SelectFace(title: title, isHovered: isHovered, isFocused: isFocused)
         }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .focused($isFocused)
-        .modifier(SelectChrome(isHovered: isHovered, isInvalid: isInvalid))
+        .modifier(SelectChrome(isHovered: isHovered, isFocused: isFocused, isInvalid: isInvalid))
         .focusRing(isFocused: isFocused)
         .onHover { isHovered = $0 }
         .workshopCursor(.pointingHand)
@@ -89,23 +126,40 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
     }
 }
 
-/// What a select shows: the chosen title and a disclosure chevron. Pure SwiftUI, so snapshots can draw it.
+/// What a select shows: the chosen title and an accented trailing disclosure zone. Pure SwiftUI, so snapshots can draw it.
 @available(macOS 14, *)
 struct SelectFace: View {
     static let chevronSymbol = "chevron.down"
 
     let title: String
+    var isHovered: Bool = false
+    var isFocused: Bool = false
     @Environment(\.workshopTheme) private var theme
+    @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
-        HStack(spacing: theme.space.s2) {
+        let look = SelectAppearance.resolve(
+            theme: theme,
+            isHovered: isHovered,
+            isFocused: isFocused,
+            isInvalid: false,
+            isEnabled: isEnabled
+        )
+        HStack(spacing: 0) {
             Text(verbatim: title)
                 .lineLimit(1)
                 .truncationMode(.middle)
+                .padding(.horizontal, theme.space.s2)
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+            Hairline(.vertical)
+
             Image(systemName: Self.chevronSymbol)
                 .font(theme.font(\.axis, weight: .semibold))
-                .foregroundStyle(theme.color(\.text300))
+                .foregroundStyle(look.chevron.color)
+                .frame(width: theme.size.controlXs)
+                .frame(minHeight: theme.size.controlSm)
+                .background(look.indicatorGround.color)
                 .accessibilityHidden(true)
         }
         .font(theme.font(\.small))
@@ -113,33 +167,33 @@ struct SelectFace: View {
     }
 }
 
-/// The field around a select: control height, inset ground and a hairline that turns accent on hover or rose when invalid.
+/// The field around a select: control height, inset ground and a hairline that turns accent on hover/focus or rose when invalid.
 @available(macOS 14, *)
 struct SelectChrome: ViewModifier {
     let isHovered: Bool
+    var isFocused: Bool = false
     var isInvalid: Bool = false
     @Environment(\.workshopTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
+        let look = SelectAppearance.resolve(
+            theme: theme,
+            isHovered: isHovered,
+            isFocused: isFocused,
+            isInvalid: isInvalid,
+            isEnabled: isEnabled
+        )
         content
-            .padding(.horizontal, theme.space.s2)
             .frame(maxWidth: .infinity, minHeight: theme.size.controlSm)
-            .background(theme.color(\.bg100))
+            .background(look.ground.color)
             .overlay {
                 Rectangle().strokeBorder(
-                    borderColor,
+                    look.border.color,
                     lineWidth: Metrics.hairline
                 )
             }
             .contentShape(Rectangle())
-            .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
-    }
-
-    private var borderColor: Color {
-        if isInvalid {
-            return theme.color(\.rose)
-        }
-        return isEnabled && isHovered ? theme.color(\.accentText) : theme.color(\.line300)
+            .opacity(look.opacity)
     }
 }
