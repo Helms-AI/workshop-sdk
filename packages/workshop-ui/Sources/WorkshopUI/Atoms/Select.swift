@@ -161,11 +161,11 @@ struct SelectFace: View {
             Image(systemName: Self.chevronSymbol)
                 .font(theme.font(\.axis, weight: .semibold))
                 .foregroundStyle(look.chevron.color)
-                .frame(width: theme.size.controlXs)
-                .frame(minHeight: theme.size.controlSm)
+                .frame(width: theme.size.controlXs, height: theme.size.controlSm)
                 .background(look.indicatorGround.color)
                 .accessibilityHidden(true)
         }
+        .frame(height: theme.size.controlSm)
         .font(theme.font(\.small))
         .foregroundStyle(theme.color(\.text100))
     }
@@ -189,7 +189,9 @@ struct SelectChrome: ViewModifier {
             isEnabled: isEnabled
         )
         content
-            .frame(maxWidth: .infinity, minHeight: theme.size.controlSm)
+            .frame(maxWidth: .infinity)
+            .frame(height: theme.size.controlSm)
+            .fixedSize(horizontal: false, vertical: true)
             .background(look.ground.color)
             .overlay {
                 Rectangle().strokeBorder(
@@ -262,6 +264,10 @@ struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
         let view = NSView(frame: .zero)
         context.coordinator.lastTrigger = trigger
         return view
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSView, context: Context) -> CGSize? {
+        CGSize(width: proposal.replacingUnspecifiedDimensions(by: .zero).width, height: 0)
     }
 
     func dispatchTriggerIfNeeded(on nsView: NSView, coordinator: Coordinator) {

@@ -386,11 +386,20 @@ struct AtomsTests {
 
         // Exercise the Select button's live AXPress action while attached to NSWindow using empty options (skips modal NSMenu popUp).
         let emptySelectHost = NSHostingView(
-            rootView: Select("Empty select", selection: .constant(""), options: [SelectOption<String>]())
-                .environment(\.workshopTheme, theme)
-                .environment(\.accessibilityEnabled, true)
+            rootView: VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 8) {
+                    Select("Empty select", selection: .constant("All"), options: [SelectOption<String>]())
+                        .frame(width: 148)
+                    Spacer()
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(width: 400, height: 320)
+            .environment(\.workshopTheme, theme)
+            .environment(\.accessibilityEnabled, true)
         )
-        emptySelectHost.frame = NSRect(x: 0, y: 0, width: width, height: height)
+        emptySelectHost.frame = NSRect(x: 0, y: 0, width: 400, height: 320)
+        window.setContentSize(NSSize(width: 400, height: 320))
         window.contentView = emptySelectHost
         emptySelectHost.layoutSubtreeIfNeeded()
         selectA11yButton = nil
@@ -403,7 +412,13 @@ struct AtomsTests {
             }
         }
         findEmptySelect(emptySelectHost)
-        #expect(selectA11yButton?.accessibilityPerformPress?() == true)
+        let resolvedSelect = try #require(selectA11yButton)
+        let selectFrame = try #require(resolvedSelect.accessibilityFrame?())
+        #expect(
+            selectFrame.height <= theme.size.controlSm + 2,
+            "Select inside an unconstrained 320pt VStack must stay clamped to controlSm (\(theme.size.controlSm)pt), got \(selectFrame.height)pt"
+        )
+        #expect(resolvedSelect.accessibilityPerformPress?() == true)
         emptySelectHost.layoutSubtreeIfNeeded()
     }
 }
