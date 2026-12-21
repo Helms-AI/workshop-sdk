@@ -2,23 +2,13 @@ import SwiftUI
 import UIBase
 import WorkshopTheme
 
-@available(macOS 14, *)
-private struct PaginationWidthPreferenceKey: PreferenceKey {
-    static let defaultValue: Double = 0
-
-    static func reduce(value: inout Double, nextValue: () -> Double) {
-        let next = nextValue()
-        if next > 0 {
-            value = next
-        }
-    }
-}
-
 /// Token-driven footer pagination control (`1-6 of 14 items   << < Page 1 / 3 > >>`).
 ///
 /// Automatically hides when `totalPages <= 1` (unless `showWhenSinglePage` is `true`),
-/// omits First/Last (`<<` / `>>`) controls when `totalPages <= 2`, and switches to a
-/// compact `1 / N` + `< >` layout inside narrow rails (`< 260pt`).
+/// omits First/Last (`<<` / `>>`) controls when `totalPages <= 2`, and adapts seamlessly
+/// via `ViewThatFits(in: .horizontal)` from full range + edge jumps down to mid-rail
+/// (`1-6 of 14   < 1 / 3 >`) and compact narrow-rail (`1 / N` + `< >`) without ever
+/// wrapping page numbers vertically.
 @available(macOS 14, *)
 public struct PaginationBar: InspectableComponent {
     public let currentPage: Int
@@ -30,7 +20,6 @@ public struct PaginationBar: InspectableComponent {
     public let availableWidth: Double?
     private let onSelectPage: (Int) -> Void
 
-    @State private var measuredWidth: Double?
     @Environment(\.workshopTheme) private var theme
 
     public init(
@@ -104,25 +93,12 @@ public struct PaginationBar: InspectableComponent {
     @ViewBuilder
     public var componentBody: some View {
         if isVisible {
-            let effectiveWidth = availableWidth ?? measuredWidth
-            let compact = isCompact(for: effectiveWidth)
-
             VStack(alignment: .leading, spacing: theme.space.s1_5) {
                 Hairline()
-                if compact {
+                if isCompact(for: availableWidth) {
                     compactRow
                 } else {
                     standardRow
-                }
-            }
-            .background {
-                GeometryReader { proxy in
-                    Color.clear.preference(key: PaginationWidthPreferenceKey.self, value: Double(proxy.size.width))
-                }
-            }
-            .onPreferenceChange(PaginationWidthPreferenceKey.self) { width in
-                if width > 0 {
-                    measuredWidth = width
                 }
             }
             .accessibilityElement(children: .contain)
@@ -131,11 +107,7 @@ public struct PaginationBar: InspectableComponent {
 
     private var compactRow: some View {
         HStack(spacing: theme.space.s1) {
-            Text("\(currentPage + 1) / \(totalPages)")
-                .font(theme.monospaced(\.caption))
-                .foregroundStyle(theme.color(\.text200))
-                .lineLimit(1)
-                .accessibilityLabel("Page \(currentPage + 1) of \(totalPages)")
+            shortPageIndicator
 
             Spacer(minLength: theme.space.s1)
 
@@ -144,59 +116,114 @@ public struct PaginationBar: InspectableComponent {
                     previousButton
                     nextButton
                 }
+                .fixedSize(horizontal: true, vertical: false)
             }
         }
     }
 
     private var standardRow: some View {
-        HStack(spacing: theme.space.s2) {
-            Text(rangeSummaryText)
-                .font(theme.monospaced(\.caption))
-                .foregroundStyle(theme.color(\.text300))
-                .lineLimit(1)
+        HStack(spacing: theme.space.s1_5) {
+            ViewThatFits(in: .horizontal) {
+                rangeLabel(rangeSummaryText)
+                rangeLabel(shortRangeSummaryText)
+                rangeLabel(minimalRangeSummaryText)
+            }
 
             Spacer(minLength: theme.space.s1)
 
             if totalPages > 1 {
-                HStack(spacing: theme.space.s1) {
-                    if showsEdgeJumpControls {
-                        Button {
-                            onSelectPage(0)
-                        } label: {
-                            Image(systemName: "chevron.left.2")
-                        }
-                        .buttonStyle(.workshop(.quiet, size: .small))
-                        .disabled(currentPage <= 0)
-                        .accessibilityLabel("First page")
-                    }
-
-                    previousButton
-
-                    Text("Page \(currentPage + 1) / \(totalPages)")
-                        .font(theme.monospaced(\.caption))
-                        .foregroundStyle(theme.color(\.text200))
-                        .padding(.horizontal, theme.space.s1_5)
-                        .accessibilityLabel("Page \(currentPage + 1) of \(totalPages)")
-
-                    nextButton
-
-                    if showsEdgeJumpControls {
-                        Button {
-                            onSelectPage(totalPages - 1)
-                        } label: {
-                            Image(systemName: "chevron.right.2")
-                        }
-                        .buttonStyle(.workshop(.quiet, size: .small))
-                        .disabled(currentPage + 1 >= totalPages)
-                        .accessibilityLabel("Last page")
-                    }
+                ViewThatFits(in: .horizontal) {
+                    navigationCluster(includeEdgeJumps: showsEdgeJumpControls, fullPageWord: true)
+                    navigationCluster(includeEdgeJumps: showsEdgeJumpControls, fullPageWord: false)
+                    navigationCluster(includeEdgeJumps: false, fullPageWord: false)
                 }
+                .layoutPriority(1)
             } else {
-                Text("Page 1 / 1")
-                    .font(theme.monospaced(\.caption))
-                    .foregroundStyle(theme.color(\.text300))
+                singlePageIndicator
+                    .layoutPriority(1)
             }
         }
+    }
+
+    private func rangeLabel(_ text: String) -> some View {
+        Text(text)
+            .font(theme.monospaced(\.caption))
+            .foregroundStyle(theme.color(\.text300))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private func navigationCluster(includeEdgeJumps: Bool, fullPageWord: Bool) -> some View {
+        HStack(spacing: theme.space.s1) {
+            if includeEdgeJumps {
+                firstPageButton
+            }
+
+            previousButton
+
+            if fullPageWord {
+                fullPageIndicator
+            } else {
+                shortPageIndicator
+            }
+
+            nextButton
+
+            if includeEdgeJumps {
+                lastPageButton
+            }
+        }
+        .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private var fullPageIndicator: some View {
+        Text("Page \(currentPage + 1) / \(totalPages)")
+            .font(theme.monospaced(\.caption))
+            .foregroundStyle(theme.color(\.text200))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, theme.space.s1_5)
+            .accessibilityLabel("Page \(currentPage + 1) of \(totalPages)")
+    }
+
+    private var shortPageIndicator: some View {
+        Text("\(currentPage + 1) / \(totalPages)")
+            .font(theme.monospaced(\.caption))
+            .foregroundStyle(theme.color(\.text200))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, theme.space.s1)
+            .accessibilityLabel("Page \(currentPage + 1) of \(totalPages)")
+    }
+
+    private var singlePageIndicator: some View {
+        Text("Page 1 / 1")
+            .font(theme.monospaced(\.caption))
+            .foregroundStyle(theme.color(\.text300))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private var firstPageButton: some View {
+        Button {
+            onSelectPage(0)
+        } label: {
+            Image(systemName: "chevron.left.2")
+        }
+        .buttonStyle(.workshop(.quiet, size: .small))
+        .disabled(currentPage <= 0)
+        .accessibilityLabel("First page")
+    }
+
+    private var lastPageButton: some View {
+        Button {
+            onSelectPage(totalPages - 1)
+        } label: {
+            Image(systemName: "chevron.right.2")
+        }
+        .buttonStyle(.workshop(.quiet, size: .small))
+        .disabled(currentPage + 1 >= totalPages)
+        .accessibilityLabel("Last page")
     }
 
     private var previousButton: some View {
@@ -226,6 +253,20 @@ public struct PaginationBar: InspectableComponent {
             return "0 \(itemLabel)"
         }
         return "\(displayRange.lowerBound)-\(displayRange.upperBound) of \(totalItems) \(itemLabel)"
+    }
+
+    private var shortRangeSummaryText: String {
+        guard let displayRange else {
+            return "0"
+        }
+        return "\(displayRange.lowerBound)-\(displayRange.upperBound) of \(totalItems)"
+    }
+
+    private var minimalRangeSummaryText: String {
+        guard let displayRange else {
+            return "0"
+        }
+        return "\(displayRange.lowerBound)-\(displayRange.upperBound)"
     }
 }
 
