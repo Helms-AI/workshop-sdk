@@ -273,4 +273,111 @@ struct AtomsTests {
         #expect(bitmap.pixelsWide == 360)
         #expect(bitmap.pixelsHigh > 100)
     }
+
+    @Test(arguments: ThemeTokens.all)
+    func selectPreservesTrailingIndicatorZoneInLiveAppKitHostingView(_ theme: ThemeTokens) throws {
+        _ = NSApplication.shared
+        let width = 180
+        let height = Int(theme.size.controlSm)
+        let host = NSHostingView(
+            rootView: Select(
+                "Filter harnesses",
+                selection: .constant("All States"),
+                options: [
+                    SelectOption("All States", title: "All States"),
+                    SelectOption("Ready", title: "Ready"),
+                ]
+            )
+            .frame(width: CGFloat(width), height: CGFloat(height))
+            .environment(\.workshopTheme, theme)
+            .environment(\.accessibilityEnabled, true)
+        )
+        host.frame = NSRect(x: 0, y: 0, width: width, height: height)
+        let window = NSWindow(
+            contentRect: host.frame,
+            styleMask: [.borderless],
+            backing: .buffered,
+            defer: false
+        )
+        window.isReleasedWhenClosed = false
+        defer {
+            window.contentView = nil
+            window.close()
+        }
+        window.contentView = host
+        host.layoutSubtreeIfNeeded()
+
+        // Verify AnyObject accessibilityLabel() and accessibilityTitle() bridge cleanly as String without NSAttributedString crashes.
+        var foundLabels: [String] = []
+        func walkA11y(_ node: AnyObject) {
+            if let label = node.accessibilityLabel?(), !label.isEmpty {
+                foundLabels.append(label)
+            }
+            if let title = node.accessibilityTitle?(), !title.isEmpty {
+                foundLabels.append(title)
+            }
+            if let children = node.accessibilityChildren?() {
+                for child in children {
+                    walkA11y(child as AnyObject)
+                }
+            }
+        }
+        walkA11y(host)
+        #expect(foundLabels.contains("Filter harnesses"))
+
+        let rep = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+        host.cacheDisplay(in: host.bounds, to: rep)
+
+        let scaleX = Double(rep.pixelsWide) / Double(width)
+        let scaleY = Double(rep.pixelsHigh) / Double(height)
+        let midY = Int((Double(height) * 0.5) * scaleY)
+        // Sample quiet interior field ground vs trailing disclosure indicator ground (avoiding center chevron strokes).
+        let fieldX = Int((Double(width) - Double(theme.size.controlXs) - 18.0) * scaleX)
+        let indicatorCornerX = Int((Double(width) - 3.0) * scaleX)
+        let indicatorCornerY = Int(3.0 * scaleY)
+
+        let fieldColor = try #require(rep.colorAt(x: fieldX, y: midY)?.usingColorSpace(.sRGB))
+        let indicatorColor = try #require(rep.colorAt(x: indicatorCornerX, y: indicatorCornerY)?.usingColorSpace(.sRGB))
+
+        let delta = abs(fieldColor.redComponent - indicatorColor.redComponent)
+            + abs(fieldColor.greenComponent - indicatorColor.greenComponent)
+            + abs(fieldColor.blueComponent - indicatorColor.blueComponent)
+        #expect(
+            delta > 0.015,
+            "Live NSHostingView Select must preserve SelectFace's distinct trailing indicator zone rather than collapsing into an AppKit borderless NSPopUpButton"
+        )
+
+        // Exercise SelectMenuAnchor menu construction, checkmark state, and option dispatch without blocking on modal NSMenu popUp.
+        var pickedValue = "All States"
+        var capturedMenu: NSMenu?
+        var capturedSelected: NSMenuItem?
+        let options = [
+            SelectOption("All States", title: "All States"),
+            SelectOption("Ready", title: "Ready"),
+        ]
+        let coordinator = SelectMenuAnchor<String>.Coordinator(
+            trigger: 0,
+            options: options,
+            onSelect: { pickedValue = $0 }
+        )
+        let anchorView = NSView(frame: NSRect(x: 0, y: 0, width: 180, height: 28))
+        window.contentView?.addSubview(anchorView)
+        let triggeredAnchor = SelectMenuAnchor(
+            trigger: 1,
+            options: options,
+            selection: pickedValue,
+            onSelect: { pickedValue = $0 },
+            presentMenu: { menu, selected, _ in
+                capturedMenu = menu
+                capturedSelected = selected
+            }
+        )
+        triggeredAnchor.dispatchTriggerIfNeeded(on: anchorView, coordinator: coordinator)
+        let menu = try #require(capturedMenu)
+        #expect(menu.items.count == 2)
+        #expect(capturedSelected?.title == "All States")
+        #expect(capturedSelected?.state == .on)
+        coordinator.pickOption(menu.items[1])
+        #expect(pickedValue == "Ready")
+    }
 }
