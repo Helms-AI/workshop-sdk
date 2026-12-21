@@ -10192,11 +10192,17 @@ WorkshopUI.ScrollFollowState.FloatingControl | enum FloatingControl
 WorkshopUI.ScrollFollowState.FloatingControl.jumpToBottom | case jumpToBottom
 WorkshopUI.ScrollFollowState.FloatingControl.newReply | case newReply
 WorkshopUI.ScrollFollowState.FloatingControl.none | case none
+WorkshopUI.ScrollFollowState.distanceFromBottom | var distanceFromBottom: Double { get }
 WorkshopUI.ScrollFollowState.floatingControl | var floatingControl: ScrollFollowState.FloatingControl { get }
 WorkshopUI.ScrollFollowState.hasUnseen | var hasUnseen: Bool { get }
 WorkshopUI.ScrollFollowState.init(threshold:) | init(threshold: Double)
 WorkshopUI.ScrollFollowState.isPinned | var isPinned: Bool { get }
 WorkshopUI.ScrollFollowState.jump() | mutating func jump()
+WorkshopUI.ScrollFollowState.layoutChanged(grew:distanceFromBottom:) | mutating func layoutChanged(grew: Bool, distanceFromBottom: Double) -> ScrollFollowState.Action
+WorkshopUI.ScrollFollowState.positionChanged(distanceFromBottom:) | mutating func positionChanged(distanceFromBottom: Double)
+WorkshopUI.ScrollFollowState.readerScrolled(movedUp:distanceFromBottom:) | mutating func readerScrolled(movedUp: Bool, distanceFromBottom: Double)
+WorkshopUI.ScrollFollowState.release() | mutating func release()
+WorkshopUI.ScrollFollowState.slack | static let slack: Double
 WorkshopUI.ScrollFollowState.threshold | let threshold: Double
 WorkshopUI.ScrollFollowState.update(contentHeight:distanceFromBottom:) | mutating func update(contentHeight: Double, distanceFromBottom: Double) -> ScrollFollowState.Action
 WorkshopUI.ScrollFollowState.update(contentHeight:viewportHeight:scrollOffset:) | mutating func update(contentHeight: Double, viewportHeight: Double, scrollOffset: Double) -> ScrollFollowState.Action

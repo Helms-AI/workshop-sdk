@@ -228,9 +228,6 @@ struct StreamBlocksTests {
         #expect(FollowingScrollView<EmptyView>.endID == "following-scroll-end")
         let button = try Self.render(NewReplyButton(title: "New reply", prominent: true) {}, theme: .helmsDark)
         #expect(button.pixelsHigh > 0)
-        var geometry = FollowGeometry()
-        FollowGeometryKey.reduce(value: &geometry) { FollowGeometry(height: 3, top: -1, bottom: 2) }
-        #expect(geometry == FollowGeometry(height: 3, top: -1, bottom: 2))
     }
 
     @MainActor private static func render(_ view: some View, theme: ThemeTokens) throws -> NSBitmapImageRep {
