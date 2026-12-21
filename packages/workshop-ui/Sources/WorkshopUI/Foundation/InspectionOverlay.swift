@@ -105,11 +105,25 @@ public struct SeamBoundaryModifier: ViewModifier {
         self.interaction = interaction
     }
 
+    @MainActor
+    static func makeHoverAction(_ isHovered: Binding<Bool>) -> (Bool) -> Void {
+        { hovering in
+            isHovered.wrappedValue = hovering
+        }
+    }
+
+    @MainActor
+    static func makeSelectAction(_ interaction: SeamInteraction) -> () -> Void {
+        {
+            interaction.onSelect()
+        }
+    }
+
     public func body(content: Content) -> some View {
-        if interaction.isInspecting {
-            let stroke = interaction.isSelected ? theme.colors.signal : (isHovered ? theme.colors.accent : theme.colors.line300)
-            content
-                .overlay(alignment: .topLeading) {
+        content
+            .overlay(alignment: .topLeading) {
+                if interaction.isInspecting {
+                    let stroke = interaction.isSelected ? theme.colors.signal : (isHovered ? theme.colors.accent : theme.colors.line300)
                     ZStack(alignment: .topLeading) {
                         Rectangle()
                             .strokeBorder(
@@ -119,7 +133,9 @@ public struct SeamBoundaryModifier: ViewModifier {
                                     dash: interaction.seam.kind == .slot ? Metrics.dash : []
                                 )
                             )
-                            .allowsHitTesting(false)
+                            .contentShape(Rectangle())
+                            .onHover(perform: Self.makeHoverAction($isHovered))
+                            .onTapGesture(perform: Self.makeSelectAction(interaction))
                         if interaction.isSelected || isHovered {
                             HStack(spacing: theme.space.s1) {
                                 Text(interaction.seam.label)
@@ -143,15 +159,7 @@ public struct SeamBoundaryModifier: ViewModifier {
                         }
                     }
                 }
-                .onHover { isHovered = $0 }
-                .simultaneousGesture(
-                    TapGesture().onEnded {
-                        interaction.onSelect()
-                    }
-                )
-        } else {
-            content
-        }
+            }
     }
 }
 

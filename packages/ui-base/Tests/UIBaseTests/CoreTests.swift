@@ -1,3 +1,6 @@
+#if canImport(AppKit)
+import AppKit
+#endif
 import Foundation
 import SwiftUI
 import Testing
@@ -171,4 +174,160 @@ struct CoreTests {
         #expect(sample.componentDescriptor.id == "sample.atom")
         _ = sample.body
     }
+
+    #if canImport(AppKit)
+    @Test("InspectableComponent preserves @State view identity across nil, Debug Mode, and Developer Mode toggles")
+    @MainActor
+    func inspectableComponentPreservesStateIdentityAcrossInspectionHookToggles() throws {
+        _ = NSApplication.shared
+
+        final class IdentityTracker {
+            var observedStateIDs: [UUID] = []
+            var overlayModes: [InspectionMode] = []
+            var snapshots: [ComponentGeometrySnapshot] = []
+            var hoveredIDs: [String?] = []
+            var selectedIDs: [String] = []
+        }
+
+        struct StatefulChild: View {
+            let phase: Int
+            let onObserve: @MainActor (UUID) -> Void
+            @State private var persistentStateID = UUID()
+
+            var body: some View {
+                let currentID = persistentStateID
+                Color.clear
+                    .frame(width: 120, height: 60)
+                    .onAppear {
+                        onObserve(currentID)
+                    }
+                    .onChange(of: phase) { _, _ in
+                        onObserve(currentID)
+                    }
+            }
+        }
+
+        struct StatefulProbe: InspectableComponent {
+            let phase: Int
+            let onObserve: @MainActor (UUID) -> Void
+
+            var componentDescriptor: ComponentDescriptor {
+                ComponentDescriptor(
+                    id: "probe.stateful",
+                    name: "Stateful Probe",
+                    atomicLevel: .organism,
+                    kind: .panel
+                )
+            }
+
+            var componentBody: some View {
+                StatefulChild(phase: phase, onObserve: onObserve)
+            }
+        }
+
+        let tracker = IdentityTracker()
+        let bounds = NSRect(x: 0, y: 0, width: 200, height: 120)
+        let window = NSWindow(contentRect: bounds, styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        defer {
+            window.contentView = nil
+            window.close()
+        }
+
+        func mount(phase: Int, hook: InspectionHook?) -> AnyView {
+            AnyView(
+                StatefulProbe(phase: phase) { stateID in
+                    tracker.observedStateIDs.append(stateID)
+                }
+                .environment(\.inspectionHook, hook)
+            )
+        }
+
+        let host = NSHostingView(rootView: mount(phase: 0, hook: nil))
+        host.frame = bounds
+        window.contentView = host
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        let initialStateID = try #require(tracker.observedStateIDs.first)
+
+        let debugHook = InspectionHook(
+            mode: .debug,
+            renderOverlay: { ctx in
+                tracker.overlayModes.append(ctx.mode)
+                return AnyView(Color.clear)
+            }
+        )
+        host.rootView = mount(phase: 1, hook: debugHook)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        let pickerHook = InspectionHook(
+            mode: .developer,
+            onSelect: { descriptor in
+                tracker.selectedIDs.append(descriptor.id)
+            },
+            onHover: { id in
+                tracker.hoveredIDs.append(id)
+            },
+            renderOverlay: { ctx in
+                tracker.overlayModes.append(ctx.mode)
+                return AnyView(Color.clear)
+            },
+            elementPickerActive: true,
+            onReportSnapshot: { snapshot in
+                tracker.snapshots.append(snapshot)
+            }
+        )
+        host.rootView = mount(phase: 2, hook: pickerHook)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        // Trigger .onChange(of: proxy.frame(in: .global)), .onHover, and .onTapGesture on the picker overlay.
+        let expanded = NSRect(x: 0, y: 0, width: 260, height: 150)
+        window.setContentSize(expanded.size)
+        host.frame = expanded
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        let clickPoint = NSPoint(x: 40, y: 30)
+        for type: NSEvent.EventType in [.mouseEntered, .mouseMoved, .leftMouseDown, .leftMouseUp, .mouseExited] {
+            if type == .mouseEntered || type == .mouseExited {
+                if let ev = NSEvent.enterExitEvent(
+                    with: type, location: clickPoint, modifierFlags: [], timestamp: 0,
+                    windowNumber: window.windowNumber, context: nil, eventNumber: 1, trackingNumber: 1, userData: nil
+                ) {
+                    window.sendEvent(ev)
+                }
+            } else if let ev = NSEvent.mouseEvent(
+                with: type, location: clickPoint, modifierFlags: [], timestamp: 0,
+                windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1.0
+            ) {
+                window.sendEvent(ev)
+            }
+        }
+        RunLoop.main.run(until: Date().addingTimeInterval(0.03))
+
+        let probeDescriptor = StatefulProbe(phase: 2, onObserve: { _ in }).componentDescriptor
+        let hoverHandler = InspectableComponentModifier.makeHoverAction(descriptor: probeDescriptor, hook: pickerHook)
+        hoverHandler(true)
+        hoverHandler(false)
+        InspectableComponentModifier.makeSelectAction(descriptor: probeDescriptor, hook: pickerHook)()
+        #expect(tracker.hoveredIDs == ["probe.stateful", nil])
+        #expect(tracker.selectedIDs == ["probe.stateful"])
+
+        host.rootView = mount(phase: 3, hook: nil)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        #expect(tracker.observedStateIDs.count >= 4)
+        #expect(
+            Set(tracker.observedStateIDs) == [initialStateID],
+            "Toggling inspectionHook between nil, .debug, and .developer must never destroy child @State view identity"
+        )
+        #expect(tracker.overlayModes.contains(.debug))
+        #expect(tracker.overlayModes.contains(.developer))
+        #expect(!tracker.snapshots.isEmpty)
+    }
+    #endif
 }

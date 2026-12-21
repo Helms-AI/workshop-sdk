@@ -13,77 +13,89 @@ public extension InspectableComponent {
     }
 }
 
-private struct InspectableComponentModifier: ViewModifier {
+internal struct InspectableComponentModifier: ViewModifier {
     let descriptor: ComponentDescriptor
     @Environment(\.inspectionHook) private var inspectionHook
     @Environment(\.slotContext) private var slotContext
 
-    func body(content: Content) -> some View {
-        let propagated = content.environment(\.slotContext, slotContext.child(descriptor.id))
-        if let hook = inspectionHook, hook.shouldInspect(descriptor) {
-            let overlayContext = InspectionOverlayContext(
-                descriptor: descriptor,
-                depth: slotContext.depth,
-                parentID: slotContext.parentID,
-                isSelected: hook.selectedID == descriptor.id,
-                isHovered: hook.hoveredID == descriptor.id,
-                showLabels: hook.showLabels,
-                mode: hook.mode
-            )
-            let withSnapshot = inspectedContent(propagated, hook: hook)
-            withSnapshot.overlay {
-                if hook.elementPickerActive {
-                    hook.renderOverlay(overlayContext)
-                        .contentShape(Rectangle())
-                        .onHover { isHovering in
-                            hook.onHover(isHovering ? descriptor.id : nil)
-                        }
-                        .onTapGesture {
-                            hook.onSelect(descriptor)
-                        }
-                } else {
-                    hook.renderOverlay(overlayContext)
-                        .allowsHitTesting(false)
-                }
-            }
-        } else {
-            propagated
+    @MainActor
+    static func makeHoverAction(
+        descriptor: ComponentDescriptor,
+        hook: InspectionHook
+    ) -> (Bool) -> Void {
+        { isHovering in
+            hook.onHover(isHovering ? descriptor.id : nil)
         }
     }
 
-    @ViewBuilder
-    private func inspectedContent<V: View>(_ view: V, hook: InspectionHook) -> some View {
-        if let onReportSnapshot = hook.onReportSnapshot {
-            let parentID = slotContext.parentID
-            let depth = slotContext.depth
-            view.background {
-                GeometryReader { proxy in
-                    Color.clear
-                        .onAppear {
-                            onReportSnapshot(
-                                ComponentGeometrySnapshot(
-                                    descriptor: descriptor,
-                                    parentID: parentID,
-                                    depth: depth,
-                                    frame: proxy.frame(in: .global)
+    @MainActor
+    static func makeSelectAction(
+        descriptor: ComponentDescriptor,
+        hook: InspectionHook
+    ) -> () -> Void {
+        {
+            hook.onSelect(descriptor)
+        }
+    }
+
+    func body(content: Content) -> some View {
+        let activeHook: InspectionHook? = {
+            guard let hook = inspectionHook, hook.shouldInspect(descriptor) else { return nil }
+            return hook
+        }()
+        let parentID = slotContext.parentID
+        let depth = slotContext.depth
+        content
+            .environment(\.slotContext, slotContext.child(descriptor.id))
+            .background {
+                if let onReportSnapshot = activeHook?.onReportSnapshot {
+                    GeometryReader { proxy in
+                        Color.clear
+                            .onAppear {
+                                onReportSnapshot(
+                                    ComponentGeometrySnapshot(
+                                        descriptor: descriptor,
+                                        parentID: parentID,
+                                        depth: depth,
+                                        frame: proxy.frame(in: .global)
+                                    )
                                 )
-                            )
-                        }
-                        .onChange(of: proxy.frame(in: .global)) { _, newFrame in
-                            onReportSnapshot(
-                                ComponentGeometrySnapshot(
-                                    descriptor: descriptor,
-                                    parentID: parentID,
-                                    depth: depth,
-                                    frame: newFrame
+                            }
+                            .onChange(of: proxy.frame(in: .global)) { _, newFrame in
+                                onReportSnapshot(
+                                    ComponentGeometrySnapshot(
+                                        descriptor: descriptor,
+                                        parentID: parentID,
+                                        depth: depth,
+                                        frame: newFrame
+                                    )
                                 )
-                            )
-                        }
+                            }
+                    }
                 }
             }
-        } else {
-            view
-        }
+            .overlay {
+                if let hook = activeHook {
+                    let overlayContext = InspectionOverlayContext(
+                        descriptor: descriptor,
+                        depth: depth,
+                        parentID: parentID,
+                        isSelected: hook.selectedID == descriptor.id,
+                        isHovered: hook.hoveredID == descriptor.id,
+                        showLabels: hook.showLabels,
+                        mode: hook.mode
+                    )
+                    if hook.elementPickerActive {
+                        hook.renderOverlay(overlayContext)
+                            .contentShape(Rectangle())
+                            .onHover(perform: Self.makeHoverAction(descriptor: descriptor, hook: hook))
+                            .onTapGesture(perform: Self.makeSelectAction(descriptor: descriptor, hook: hook))
+                    } else {
+                        hook.renderOverlay(overlayContext)
+                            .allowsHitTesting(false)
+                    }
+                }
+            }
     }
 }
 

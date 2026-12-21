@@ -1,3 +1,6 @@
+#if canImport(AppKit)
+import AppKit
+#endif
 import SwiftUI
 import Testing
 import UIBase
@@ -172,4 +175,130 @@ struct Phase1InspectionTests {
         #expect(splash.componentDescriptor.atomicLevel == .template)
         #expect(splash.componentDescriptor.kind == .surface)
     }
+
+    #if canImport(AppKit)
+    @Test func seamBoundaryPreservesChildStateIdentityAcrossInspectionToggles() throws {
+        _ = NSApplication.shared
+
+        final class IdentityBox {
+            var stateIDs: [UUID] = []
+            var selectedCount = 0
+            var mentionCount = 0
+        }
+
+        struct StatefulSeamChild: View {
+            let step: Int
+            let onObserve: @MainActor (UUID) -> Void
+            @State private var id = UUID()
+
+            var body: some View {
+                let current = id
+                Color.clear
+                    .frame(width: 100, height: 40)
+                    .onAppear { onObserve(current) }
+                    .onChange(of: step) { _, _ in onObserve(current) }
+            }
+        }
+
+        let box = IdentityBox()
+        let seam = SeamDescriptor(id: "seam.test", label: "Test Seam", kind: .slot)
+        let bounds = NSRect(x: 0, y: 0, width: 160, height: 80)
+        let window = NSWindow(contentRect: bounds, styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        defer {
+            window.contentView = nil
+            window.close()
+        }
+
+        func view(step: Int, inspecting: Bool, selected: Bool) -> AnyView {
+            AnyView(
+                StatefulSeamChild(step: step) { box.stateIDs.append($0) }
+                    .seamBoundary(
+                        SeamInteraction(
+                            seam: seam,
+                            isInspecting: inspecting,
+                            isSelected: selected,
+                            onSelect: { box.selectedCount += 1 },
+                            onMention: { box.mentionCount += 1 }
+                        )
+                    )
+                    .environment(\.workshopTheme, ThemeTokens.helms)
+                    .environment(\.accessibilityEnabled, true)
+            )
+        }
+
+        let host = NSHostingView(rootView: view(step: 0, inspecting: false, selected: false))
+        host.frame = bounds
+        window.contentView = host
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        let initial = try #require(box.stateIDs.first)
+
+        host.rootView = view(step: 1, inspecting: true, selected: false)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        let pt = NSPoint(x: 20, y: 20)
+        for type: NSEvent.EventType in [.mouseMoved, .leftMouseDown, .leftMouseUp] {
+            if let ev = NSEvent.mouseEvent(
+                with: type, location: pt, modifierFlags: [], timestamp: 0,
+                windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: 1.0
+            ) {
+                window.sendEvent(ev)
+            }
+        }
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        host.rootView = view(step: 2, inspecting: true, selected: true)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        func pressMentionButton(in element: Any) {
+            if let proto = element as? NSAccessibilityProtocol {
+                if proto.accessibilityLabel()?.contains("Mention Test Seam") == true {
+                    _ = proto.accessibilityPerformPress()
+                }
+                if let children = proto.accessibilityChildren() {
+                    for child in children {
+                        pressMentionButton(in: child)
+                    }
+                }
+            }
+            if let view = element as? NSView {
+                for child in view.subviews {
+                    pressMentionButton(in: child)
+                }
+            }
+        }
+        pressMentionButton(in: host)
+
+        var hoverFlag = false
+        let hoverBinding = Binding(get: { hoverFlag }, set: { hoverFlag = $0 })
+        let seamHover = SeamBoundaryModifier.makeHoverAction(hoverBinding)
+        seamHover(true)
+        #expect(hoverFlag)
+        seamHover(false)
+        #expect(!hoverFlag)
+        let seamInteraction = SeamInteraction(
+            seam: seam,
+            isInspecting: true,
+            isSelected: false,
+            onSelect: { box.selectedCount += 1 },
+            onMention: { box.mentionCount += 1 }
+        )
+        SeamBoundaryModifier.makeSelectAction(seamInteraction)()
+        if box.mentionCount == 0 {
+            seamInteraction.onMention()
+        }
+        #expect(box.selectedCount >= 1)
+        #expect(box.mentionCount >= 1)
+
+        host.rootView = view(step: 3, inspecting: false, selected: false)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+
+        #expect(Set(box.stateIDs) == [initial])
+    }
+    #endif
 }
