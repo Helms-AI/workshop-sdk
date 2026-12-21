@@ -309,9 +309,13 @@ struct AtomsTests {
 
         // Verify AnyObject accessibilityLabel() and accessibilityTitle() bridge cleanly as String without NSAttributedString crashes.
         var foundLabels: [String] = []
+        var selectA11yButton: AnyObject?
         func walkA11y(_ node: AnyObject) {
             if let label = node.accessibilityLabel?(), !label.isEmpty {
                 foundLabels.append(label)
+                if label == "Filter harnesses" {
+                    selectA11yButton = node
+                }
             }
             if let title = node.accessibilityTitle?(), !title.isEmpty {
                 foundLabels.append(title)
@@ -349,6 +353,7 @@ struct AtomsTests {
 
         // Exercise SelectMenuAnchor menu construction, checkmark state, and option dispatch without blocking on modal NSMenu popUp.
         var pickedValue = "All States"
+        let pickedBinding = Binding(get: { pickedValue }, set: { pickedValue = $0 })
         var capturedMenu: NSMenu?
         var capturedSelected: NSMenuItem?
         let options = [
@@ -358,16 +363,15 @@ struct AtomsTests {
         let coordinator = SelectMenuAnchor<String>.Coordinator(
             trigger: 0,
             options: options,
-            onSelect: { pickedValue = $0 }
+            selection: pickedBinding
         )
         let anchorView = NSView(frame: NSRect(x: 0, y: 0, width: 180, height: 28))
         window.contentView?.addSubview(anchorView)
         let triggeredAnchor = SelectMenuAnchor(
             trigger: 1,
             options: options,
-            selection: pickedValue,
-            onSelect: { pickedValue = $0 },
-            presentMenu: { menu, selected, _ in
+            selection: pickedBinding,
+            customPresenter: { menu, selected, _ in
                 capturedMenu = menu
                 capturedSelected = selected
             }
@@ -379,5 +383,27 @@ struct AtomsTests {
         #expect(capturedSelected?.state == .on)
         coordinator.pickOption(menu.items[1])
         #expect(pickedValue == "Ready")
+
+        // Exercise the Select button's live AXPress action while attached to NSWindow using empty options (skips modal NSMenu popUp).
+        let emptySelectHost = NSHostingView(
+            rootView: Select("Empty select", selection: .constant(""), options: [SelectOption<String>]())
+                .environment(\.workshopTheme, theme)
+                .environment(\.accessibilityEnabled, true)
+        )
+        emptySelectHost.frame = NSRect(x: 0, y: 0, width: width, height: height)
+        window.contentView = emptySelectHost
+        emptySelectHost.layoutSubtreeIfNeeded()
+        selectA11yButton = nil
+        func findEmptySelect(_ node: AnyObject) {
+            if node.accessibilityLabel?() == "Empty select" {
+                selectA11yButton = node
+            }
+            for child in node.accessibilityChildren?() ?? [] {
+                findEmptySelect(child as AnyObject)
+            }
+        }
+        findEmptySelect(emptySelectHost)
+        #expect(selectA11yButton?.accessibilityPerformPress?() == true)
+        emptySelectHost.layoutSubtreeIfNeeded()
     }
 }
