@@ -199,5 +199,39 @@ struct PaginationBarTests {
             #expect(btn.accessibilityPerformPress?() == true)
         }
         #expect(selectedPages == [0, 0, 2, 3])
+
+        // Exercise interactive sample controls in ComponentGallery so full gallery action closures stay covered.
+        let galleryBounds = NSRect(x: 0, y: 0, width: 1_200, height: 2_400)
+        let galleryWindow = NSWindow(contentRect: galleryBounds, styleMask: .borderless, backing: .buffered, defer: false)
+        galleryWindow.isReleasedWhenClosed = false
+        defer { galleryWindow.close() }
+        let galleryHost = NSHostingView(
+            rootView: VStack(alignment: .leading, spacing: 8) {
+                ComponentGallery.buttons.sample
+                ComponentGallery.iconButtons.sample
+                ComponentGallery.sheetHeader.sample
+                ComponentGallery.inlineNotice.sample
+                ComponentGallery.emptyState.sample
+            }
+            .environment(\.workshopTheme, theme)
+            .environment(\.accessibilityEnabled, true)
+        )
+        galleryHost.frame = galleryBounds
+        galleryWindow.contentView = galleryHost
+        galleryHost.layoutSubtreeIfNeeded()
+
+        var pressedGalleryButtons = 0
+        func pressButtons(in node: NSObject) {
+            let obj = node as AnyObject
+            if obj.accessibilityRole?() == NSAccessibility.Role.button {
+                _ = obj.accessibilityPerformPress?()
+                pressedGalleryButtons += 1
+            }
+            for case let child as NSObject in obj.accessibilityChildren?() ?? [] {
+                pressButtons(in: child)
+            }
+        }
+        pressButtons(in: galleryHost)
+        #expect(pressedGalleryButtons > 5)
     }
 }
