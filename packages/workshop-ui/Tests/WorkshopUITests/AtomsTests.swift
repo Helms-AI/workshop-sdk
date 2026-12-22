@@ -377,6 +377,8 @@ struct AtomsTests {
             }
         )
         triggeredAnchor.dispatchTriggerIfNeeded(on: anchorView, coordinator: coordinator)
+        #expect(capturedMenu == nil, "The menu must not open inside the view update that asks for it")
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
         let menu = try #require(capturedMenu)
         #expect(menu.items.count == 2)
         #expect(capturedSelected?.title == "All States")
