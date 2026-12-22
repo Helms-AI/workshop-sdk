@@ -1,10 +1,10 @@
 {
-  "version": "0.10.15",
+  "version": "0.10.17",
   "abiEpoch": 2,
-  "interfaceDigest": "3635fcb0426ba4c93937d5f6ac4fdcc02128ccc66535a3bab951b3e74a491e0d",
+  "interfaceDigest": "86107b9fce2fe6d2152b15ebdd5cf54120a50490a40eb48b6656f2077c752f20",
   "swift": "6.0",
   "macOS": 14,
-  "archive": "workshop-sdk-0.10.15.zip",
+  "archive": "workshop-sdk-0.10.17.zip",
   "package": "workshop-sdk",
   "products": [
     "UIBase",

@@ -21,6 +21,8 @@ The [release definition](../release.json) is the machine-readable dependency inv
 
 [PanelExample](../Examples/Sources/PanelExample/main.swift) builds a section, encodes and decodes it, then checks a slot. Assign unique IDs within one document and increment the revision when its content changes. Check `PluginPanel.valid` and `accepts(_:)` before processing an event. Keep state in your own provider. Consumers receive a document, never a native callback.
 
+Use `Panel.text` for text that is too long for a label. It holds up to 4,000 characters and may contain line breaks. The host shows it as plain text, never as Markdown or HTML. A panel that uses it carries `ade/panel@0.4`, so a host on an older SDK refuses that panel.
+
 ## Add native views to Workshop
 
 `PluginSurfaces` lets a plugin supply a main view, a dock panel and a Settings page that share one lifetime. A bundle names a class that conforms to `PluginSurfacesEntry` as its principal class. The host passes a `PluginSurfaceHost`, which can bring the main view forward, move it into a window and ask to open a link. It grants no permission.

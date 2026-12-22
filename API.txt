@@ -7860,6 +7860,7 @@ WorkshopContracts.PluginPanel.Content.row | case row
 WorkshopContracts.PluginPanel.Content.search(prompt:query:options:action:) | case search(prompt: String, query: String, options: [PluginPanel.Option], action: String)
 WorkshopContracts.PluginPanel.Content.section(_:) | case section(String)
 WorkshopContracts.PluginPanel.Content.slot | case slot
+WorkshopContracts.PluginPanel.Content.text(_:) | case text(String)
 WorkshopContracts.PluginPanel.Content.toggle(_:_:) | case toggle(String, Bool)
 WorkshopContracts.PluginPanel.Event | struct Event
 WorkshopContracts.PluginPanel.Event.control | let control: String
@@ -7912,6 +7913,7 @@ WorkshopContracts.PluginPanel.Tone.warning | case warning
 WorkshopContracts.PluginPanel.accepts(_:) | func accepts(_ event: PluginPanel.Event) -> Bool
 WorkshopContracts.PluginPanel.acceptsContact(subject:body:) | static func acceptsContact(subject: String, body: String) -> Bool
 WorkshopContracts.PluginPanel.acceptsQuery(_:) | static func acceptsQuery(_ query: String) -> Bool
+WorkshopContracts.PluginPanel.acceptsText(_:) | static func acceptsText(_ text: String) -> Bool
 WorkshopContracts.PluginPanel.bodyLimit | static let bodyLimit: Int
 WorkshopContracts.PluginPanel.contract | let contract: String
 WorkshopContracts.PluginPanel.contractID | static let contractID: String
@@ -7925,6 +7927,8 @@ WorkshopContracts.PluginPanel.revision | let revision: Int
 WorkshopContracts.PluginPanel.root | let root: PluginPanel.Node
 WorkshopContracts.PluginPanel.subjectLimit | static let subjectLimit: Int
 WorkshopContracts.PluginPanel.supported | static let supported: Set<String>
+WorkshopContracts.PluginPanel.textID | static let textID: String
+WorkshopContracts.PluginPanel.textLimit | static let textLimit: Int
 WorkshopContracts.PluginPanel.valid | var valid: Bool { get }
 WorkshopContracts.PluginPort | @MainActor protocol PluginPort<Input, Output>
 WorkshopContracts.PluginPort.Input | associatedtype Input : Decodable, Encodable, Sendable
@@ -8645,6 +8649,7 @@ WorkshopKit.Panel.row(_:_:) | static func row(_ id: String, _ children: [Panel.N
 WorkshopKit.Panel.search(_:prompt:query:options:action:) | static func search(_ id: String, prompt: String, query: String, options: [Panel.Option], action: String) -> Panel.Node
 WorkshopKit.Panel.section(_:_:_:) | static func section(_ id: String, _ title: String, _ children: [Panel.Node]) -> Panel.Node
 WorkshopKit.Panel.slot(_:) | static func slot(_ id: String) -> Panel.Node
+WorkshopKit.Panel.text(_:_:) | static func text(_ id: String, _ text: String) -> Panel.Node
 WorkshopKit.Panel.toggle(_:_:isOn:) | static func toggle(_ id: String, _ title: String, isOn: Bool) -> Panel.Node
 WorkshopKit.PanelDraft | struct PanelDraft
 WorkshopKit.PanelDraft.init(catalog:) | init(catalog data: Data) throws
@@ -9347,6 +9352,9 @@ WorkshopManifest.PluginCapabilities.spiVersion | let spiVersion: String
 WorkshopManifest.PluginCapabilities.version | let version: String
 WorkshopManifest.PluginDeclaration | struct PluginDeclaration
 WorkshopManifest.PluginDeclaration.architectures | let architectures: [String]
+WorkshopManifest.PluginDeclaration.assistantGuide | let assistantGuide: String?
+WorkshopManifest.PluginDeclaration.assistantGuideLimit | static let assistantGuideLimit: Int
+WorkshopManifest.PluginDeclaration.assistantGuidePath | static let assistantGuidePath: String
 WorkshopManifest.PluginDeclaration.channel | let channel: String
 WorkshopManifest.PluginDeclaration.contributions | let contributions: Contributions
 WorkshopManifest.PluginDeclaration.dataUse | let dataUse: [DataUse]
@@ -9355,6 +9363,7 @@ WorkshopManifest.PluginDeclaration.id | let id: String
 WorkshopManifest.PluginDeclaration.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle)
 WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:thirdPartyNotices:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle, thirdPartyNotices: String?)
+WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:thirdPartyNotices:assistantGuide:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle, thirdPartyNotices: String?, assistantGuide: String?)
 WorkshopManifest.PluginDeclaration.license | let license: String
 WorkshopManifest.PluginDeclaration.lifecycle | let lifecycle: Lifecycle
 WorkshopManifest.PluginDeclaration.migrate(from:supplement:) | static func migrate(from data: Data, supplement: PluginDeclaration) throws -> PluginDeclaration
@@ -9364,6 +9373,7 @@ WorkshopManifest.PluginDeclaration.permissions | let permissions: [PermissionReq
 WorkshopManifest.PluginDeclaration.platforms | let platforms: [String]
 WorkshopManifest.PluginDeclaration.publisherID | let publisherID: String
 WorkshopManifest.PluginDeclaration.read(_:) | static func read(_ data: Data) throws -> PluginDeclaration
+WorkshopManifest.PluginDeclaration.readAssistantGuide(_:) | static func readAssistantGuide(_ data: Data) throws(DeclarationError) -> String
 WorkshopManifest.PluginDeclaration.repositoryURL | let repositoryURL: String
 WorkshopManifest.PluginDeclaration.resources | let resources: ResourceBudget
 WorkshopManifest.PluginDeclaration.schema | let schema: String
