@@ -956,6 +956,20 @@ SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.Hashable
 SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.RawRepresentable
 SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.Sendable
 SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NotificationCallerScope conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationCallerScope conformsTo Swift.Encodable
 SPIKernel | SPIKernel.NotificationCallerScope conformsTo Swift.Equatable
@@ -974,6 +988,7 @@ SPIKernel | SPIKernel.NotificationDestinationProvider conformsTo Swift.SendableM
 SPIKernel | SPIKernel.NotificationDestinationProvider.descriptor : SPIKernel.NotificationDestinationDescriptor requirementOf SPIKernel.NotificationDestinationProvider
 SPIKernel | SPIKernel.NotificationDestinationProvider.isAvailable() async -> Swift.Bool requirementOf SPIKernel.NotificationDestinationProvider
 SPIKernel | SPIKernel.NotificationDestinationProvider.present(SPIKernel.NotificationRequest) async -> Swift.Bool requirementOf SPIKernel.NotificationDestinationProvider
+SPIKernel | SPIKernel.NotificationDestinationProvider.withdraw(correlationID: Swift.String, from: SPIKernel.NotificationCallerScope) async -> Swift.Bool requirementOf SPIKernel.NotificationDestinationProvider
 SPIKernel | SPIKernel.NotificationPriority conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationPriority conformsTo Swift.Encodable
 SPIKernel | SPIKernel.NotificationPriority conformsTo Swift.Equatable
@@ -988,6 +1003,7 @@ SPIKernel | SPIKernel.NotificationProvider.deliver(SPIKernel.NotificationRequest
 SPIKernel | SPIKernel.NotificationProvider.dismiss(id: Swift.String, by: SPIKernel.NotificationCallerScope) async -> Swift.Bool requirementOf SPIKernel.NotificationProvider
 SPIKernel | SPIKernel.NotificationProvider.priority : Swift.Int requirementOf SPIKernel.NotificationProvider
 SPIKernel | SPIKernel.NotificationProvider.providerID : Swift.String requirementOf SPIKernel.NotificationProvider
+SPIKernel | SPIKernel.NotificationProvider.withdraw(correlationID: Swift.String, by: SPIKernel.NotificationCallerScope) async -> Swift.Bool requirementOf SPIKernel.NotificationProvider
 SPIKernel | SPIKernel.NotificationReceipt conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationReceipt conformsTo Swift.Encodable
 SPIKernel | SPIKernel.NotificationReceipt conformsTo Swift.Equatable
@@ -1001,6 +1017,12 @@ SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.Hashable
 SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.Identifiable
 SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.Sendable
 SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NotificationTone conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.NotificationTone conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationTone conformsTo Swift.Encodable
@@ -3652,6 +3674,20 @@ SPIKernel.NotificationAction.init(from:) | init(from decoder: any Decoder) throw
 SPIKernel.NotificationAction.init(id:label:style:) | init(id: String, label: String, style: NotificationAction.Style = .quiet)
 SPIKernel.NotificationAction.label | let label: String
 SPIKernel.NotificationAction.style | let style: NotificationAction.Style
+SPIKernel.NotificationAttention | struct NotificationAttention
+SPIKernel.NotificationAttention.correlationID | let correlationID: String
+SPIKernel.NotificationAttention.correlationIDByteLimit | static let correlationIDByteLimit: Int
+SPIKernel.NotificationAttention.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NotificationAttention.init(kind:correlationID:target:) | init(kind: NotificationAttentionKind, correlationID: String, target: NotificationTarget)
+SPIKernel.NotificationAttention.kind | let kind: NotificationAttentionKind
+SPIKernel.NotificationAttention.target | let target: NotificationTarget
+SPIKernel.NotificationAttentionKind | enum NotificationAttentionKind
+SPIKernel.NotificationAttentionKind.approval | case approval
+SPIKernel.NotificationAttentionKind.failed | case failed
+SPIKernel.NotificationAttentionKind.finished | case finished
+SPIKernel.NotificationAttentionKind.init(rawValue:) | init?(rawValue: String)
+SPIKernel.NotificationAttentionKind.isWaitingOnPerson | var isWaitingOnPerson: Bool { get }
+SPIKernel.NotificationAttentionKind.question | case question
 SPIKernel.NotificationCallerScope | enum NotificationCallerScope
 SPIKernel.NotificationCallerScope.external(pluginID:) | case external(pluginID: String)
 SPIKernel.NotificationCallerScope.init(from:) | init(from decoder: any Decoder) throws
@@ -3670,6 +3706,7 @@ SPIKernel.NotificationDestinationProvider | protocol NotificationDestinationProv
 SPIKernel.NotificationDestinationProvider.descriptor | var descriptor: NotificationDestinationDescriptor { get }
 SPIKernel.NotificationDestinationProvider.isAvailable() | func isAvailable() async -> Bool
 SPIKernel.NotificationDestinationProvider.present(_:) | func present(_ request: NotificationRequest) async -> Bool
+SPIKernel.NotificationDestinationProvider.withdraw(correlationID:from:) | func withdraw(correlationID: String, from scope: NotificationCallerScope) async -> Bool
 SPIKernel.NotificationPriority | enum NotificationPriority
 SPIKernel.NotificationPriority.critical | case critical
 SPIKernel.NotificationPriority.high | case high
@@ -3682,6 +3719,7 @@ SPIKernel.NotificationProvider.deliver(_:) | func deliver(_ request: Notificatio
 SPIKernel.NotificationProvider.dismiss(id:by:) | func dismiss(id: String, by scope: NotificationCallerScope) async -> Bool
 SPIKernel.NotificationProvider.priority | var priority: Int { get }
 SPIKernel.NotificationProvider.providerID | var providerID: String { get }
+SPIKernel.NotificationProvider.withdraw(correlationID:by:) | func withdraw(correlationID: String, by scope: NotificationCallerScope) async -> Bool
 SPIKernel.NotificationReceipt | struct NotificationReceipt
 SPIKernel.NotificationReceipt.accepted | let accepted: Bool
 SPIKernel.NotificationReceipt.clampedReasons | let clampedReasons: [String]
@@ -3690,6 +3728,7 @@ SPIKernel.NotificationReceipt.init(from:) | init(from decoder: any Decoder) thro
 SPIKernel.NotificationReceipt.init(id:accepted:clampedReasons:) | init(id: String, accepted: Bool, clampedReasons: [String] = [])
 SPIKernel.NotificationRequest | struct NotificationRequest
 SPIKernel.NotificationRequest.actions | let actions: [NotificationAction]
+SPIKernel.NotificationRequest.attention | var attention: NotificationAttention? { get }
 SPIKernel.NotificationRequest.createdAt | let createdAt: Date
 SPIKernel.NotificationRequest.dedupeKey | let dedupeKey: String?
 SPIKernel.NotificationRequest.durationSeconds | let durationSeconds: Double
@@ -3700,11 +3739,19 @@ SPIKernel.NotificationRequest.message | let message: String
 SPIKernel.NotificationRequest.persistent | let persistent: Bool
 SPIKernel.NotificationRequest.priority | let priority: NotificationPriority
 SPIKernel.NotificationRequest.progress | let progress: Double?
+SPIKernel.NotificationRequest.requestingAttention(_:) | func requestingAttention(_ attention: NotificationAttention) -> NotificationRequest
 SPIKernel.NotificationRequest.sanitizedForSeam() | func sanitizedForSeam() -> NotificationProjection
 SPIKernel.NotificationRequest.scope | let scope: NotificationCallerScope
 SPIKernel.NotificationRequest.symbol | let symbol: String?
 SPIKernel.NotificationRequest.title | let title: String
 SPIKernel.NotificationRequest.tone | let tone: NotificationTone
+SPIKernel.NotificationTarget | struct NotificationTarget
+SPIKernel.NotificationTarget.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NotificationTarget.init(surfaceID:projectID:worktreePath:threadID:) | init(surfaceID: String, projectID: String? = nil, worktreePath: String? = nil, threadID: String? = nil)
+SPIKernel.NotificationTarget.projectID | let projectID: String?
+SPIKernel.NotificationTarget.surfaceID | let surfaceID: String
+SPIKernel.NotificationTarget.threadID | let threadID: String?
+SPIKernel.NotificationTarget.worktreePath | let worktreePath: String?
 SPIKernel.NotificationTone | enum NotificationTone
 SPIKernel.NotificationTone.error | case error
 SPIKernel.NotificationTone.info | case info
@@ -3723,6 +3770,7 @@ SPIKernel.NotificationsPort.init(providers:) | init(providers: [any Notification
 SPIKernel.NotificationsPort.internalSeam | static let internalSeam: String
 SPIKernel.NotificationsPort.post(_:) | @discardableResult func post(_ request: NotificationRequest) async -> NotificationReceipt
 SPIKernel.NotificationsPort.register(_:) | func register(_ provider: any NotificationProvider)
+SPIKernel.NotificationsPort.withdraw(correlationID:by:) | func withdraw(correlationID: String, by scope: NotificationCallerScope) async -> Bool
 SPIKernel.PluginDeliveryMode | enum PluginDeliveryMode
 SPIKernel.PluginDeliveryMode.hermeticSourceBuild | case hermeticSourceBuild
 SPIKernel.PluginDeliveryMode.init(rawValue:) | init?(rawValue: String)
