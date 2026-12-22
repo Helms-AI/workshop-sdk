@@ -167,6 +167,8 @@ struct WorkshopButtonBody<Label: View>: View {
     let size: ButtonSize
     var isSelected = false
     var isHoveredInitially = false
+    /// Lets a title that is wider than its container take more lines.
+    var wrapsLabel = false
     @Environment(\.workshopTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -183,11 +185,13 @@ struct WorkshopButtonBody<Label: View>: View {
         )
         label
             .font(size == .small ? theme.font(\.small, weight: .medium) : theme.font(\.ui, weight: .medium))
-            .lineLimit(1)
+            .lineLimit(wrapsLabel ? nil : 1)
+            .multilineTextAlignment(.leading)
             // A button never gives up width to its neighbours: a cut label such as "Can…" is never acceptable.
             // A row that runs out of room must wrap or stack instead.
-            .fixedSize(horizontal: true, vertical: false)
+            .fixedSize(horizontal: !wrapsLabel, vertical: wrapsLabel)
             .foregroundStyle(look.text.color)
+            .padding(.vertical, wrapsLabel ? theme.space.s1 : 0)
             .padding(.horizontal, size == .small ? theme.space.s3 : theme.space.s4)
             .frame(minHeight: size == .small ? theme.size.controlSm : theme.size.control)
             .background(look.fill?.color ?? .clear)

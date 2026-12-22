@@ -21,6 +21,10 @@ The [release definition](../release.json) is the machine-readable dependency inv
 
 [PanelExample](../Examples/Sources/PanelExample/main.swift) builds a section, encodes and decodes it, then checks a slot. Assign unique IDs within one document and increment the revision when its content changes. Check `PluginPanel.valid` and `accepts(_:)` before processing an event. Keep state in your own provider. Consumers receive a document, never a native callback.
 
+## Show a conversation
+
+`WorkshopUI` draws conversation data that you have already worded. `ToolRunView` folds a run of `ToolStep` values into one line and opens to its steps. `ToolStepRow` draws one step. `TranscriptMarker` marks a change such as a new mode. `RequestCard` shows a waiting question and reports the id of the chosen action. The card grants nothing and does not prove who asks. Check each answer in your own product before you act on it.
+
 ## Publish a contract
 
 [ProviderExample](../Examples/Sources/ProviderExample/main.swift) pairs an `ExtensionPoint<String, Int>` with a main-actor handler. The publication checks the operation, contract and request ID before calling the handler. It echoes the ID in the reply. The sample rejects a delete request. See the [request fixture](../Fixtures/request.json) and [wire schema](../Schemas/request.schema.json).

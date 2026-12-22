@@ -9472,6 +9472,24 @@ WorkshopUI | WorkshopUI.ProtectedCapabilityRow conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.ProtectedCapabilityRow conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.ProtectedCapabilityRow conformsTo SwiftUI.View
 WorkshopUI | WorkshopUI.ProtectedCapabilityRow conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.RequestAction conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.RequestAction conformsTo Swift.Identifiable
+WorkshopUI | WorkshopUI.RequestAction conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.RequestAction conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.RequestActionRole conformsTo Swift.CaseIterable
+WorkshopUI | WorkshopUI.RequestActionRole conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.RequestActionRole conformsTo Swift.Hashable
+WorkshopUI | WorkshopUI.RequestActionRole conformsTo Swift.RawRepresentable
+WorkshopUI | WorkshopUI.RequestActionRole conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.RequestActionRole conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.RequestCard conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.RequestCard conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.RequestCard conformsTo SwiftUI.View
+WorkshopUI | WorkshopUI.RequestCard conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.RequestPrompt conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.RequestPrompt conformsTo Swift.Identifiable
+WorkshopUI | WorkshopUI.RequestPrompt conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.RequestPrompt conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.ResizableSplit conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.ResizableSplit conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.ResizableSplit conformsTo SwiftUI.View
@@ -9725,10 +9743,41 @@ WorkshopUI | WorkshopUI.Tone conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.ToneStyle conformsTo Swift.Equatable
 WorkshopUI | WorkshopUI.ToneStyle conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.ToneStyle conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.ToolRun conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.ToolRun conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.ToolRun conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.ToolRunNote conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.ToolRunNote conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.ToolRunNote conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.ToolRunView conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.ToolRunView conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.ToolRunView conformsTo SwiftUI.View
+WorkshopUI | WorkshopUI.ToolRunView conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.ToolStep conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.ToolStep conformsTo Swift.Identifiable
+WorkshopUI | WorkshopUI.ToolStep conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.ToolStep conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.ToolStepOutput conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.ToolStepOutput conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.ToolStepOutput conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.ToolStepRow conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.ToolStepRow conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.ToolStepRow conformsTo SwiftUI.View
+WorkshopUI | WorkshopUI.ToolStepRow conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.ToolStepStatus conformsTo Swift.CaseIterable
+WorkshopUI | WorkshopUI.ToolStepStatus conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.ToolStepStatus conformsTo Swift.Hashable
+WorkshopUI | WorkshopUI.ToolStepStatus conformsTo Swift.RawRepresentable
+WorkshopUI | WorkshopUI.ToolStepStatus conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.ToolStepStatus conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.ToolbarPopover conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.ToolbarPopover conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.ToolbarPopover conformsTo SwiftUI.View
 WorkshopUI | WorkshopUI.ToolbarPopover conformsTo UIBase.InspectableComponent
+WorkshopUI | WorkshopUI.TranscriptMarker conformsTo Swift.Sendable
+WorkshopUI | WorkshopUI.TranscriptMarker conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.TranscriptMarker conformsTo SwiftUI.View
+WorkshopUI | WorkshopUI.TranscriptMarker conformsTo UIBase.InspectableComponent
 WorkshopUI | WorkshopUI.VerticalTab conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.VerticalTab conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.VerticalTab conformsTo SwiftUI.View
@@ -10157,6 +10206,31 @@ WorkshopUI.ProtectedCapabilityRow.state | @MainActor let state: ProtectedCapabil
 WorkshopUI.ProtectedCapabilityRow.statusText | @MainActor var statusText: String { get }
 WorkshopUI.ProtectedCapabilityRow.subtitle | @MainActor let subtitle: String?
 WorkshopUI.ProtectedCapabilityRow.title | @MainActor let title: String
+WorkshopUI.RequestAction | struct RequestAction
+WorkshopUI.RequestAction.id | let id: String
+WorkshopUI.RequestAction.init(id:title:role:unavailableReason:) | init(id: String, title: String, role: RequestActionRole = .standard, unavailableReason: String? = nil)
+WorkshopUI.RequestAction.role | let role: RequestActionRole
+WorkshopUI.RequestAction.title | let title: String
+WorkshopUI.RequestAction.unavailableReason | let unavailableReason: String?
+WorkshopUI.RequestActionRole | enum RequestActionRole
+WorkshopUI.RequestActionRole.init(rawValue:) | init?(rawValue: String)
+WorkshopUI.RequestActionRole.primary | case primary
+WorkshopUI.RequestActionRole.quiet | case quiet
+WorkshopUI.RequestActionRole.standard | case standard
+WorkshopUI.RequestCard | @MainActor struct RequestCard<Content> where Content : View
+WorkshopUI.RequestCard.componentBody | @MainActor var componentBody: some View { get }
+WorkshopUI.RequestCard.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
+WorkshopUI.RequestCard.init(prompt:onAction:) | @MainActor init(prompt: RequestPrompt, onAction: @escaping (RequestAction.ID) -> Void)
+WorkshopUI.RequestCard.init(prompt:onAction:content:) | @MainActor init(prompt: RequestPrompt, onAction: @escaping (RequestAction.ID) -> Void, @ViewBuilder content: () -> Content)
+WorkshopUI.RequestPrompt | struct RequestPrompt
+WorkshopUI.RequestPrompt.actions | let actions: [RequestAction]
+WorkshopUI.RequestPrompt.asker | let asker: String?
+WorkshopUI.RequestPrompt.id | let id: String
+WorkshopUI.RequestPrompt.init(id:statusText:title:asker:message:preview:actions:) | init(id: String, statusText: String = "Needs your answer", title: String, asker: String? = nil, message: String? = nil, preview: ToolStepOutput? = nil, actions: [RequestAction])
+WorkshopUI.RequestPrompt.message | let message: String?
+WorkshopUI.RequestPrompt.preview | let preview: ToolStepOutput?
+WorkshopUI.RequestPrompt.statusText | let statusText: String
+WorkshopUI.RequestPrompt.title | let title: String
 WorkshopUI.ResizableSplit | @MainActor struct ResizableSplit<Primary, Secondary> where Primary : View, Secondary : View
 WorkshopUI.ResizableSplit.collapseThreshold | @MainActor let collapseThreshold: Double
 WorkshopUI.ResizableSplit.componentBody | @MainActor var componentBody: some View { get }
@@ -10576,6 +10650,48 @@ WorkshopUI.ToneStyle.ground | let ground: ThemeColor
 WorkshopUI.ToneStyle.init(foreground:ground:rule:isDashed:) | init(foreground: ThemeColor, ground: ThemeColor, rule: ThemeColor, isDashed: Bool)
 WorkshopUI.ToneStyle.isDashed | let isDashed: Bool
 WorkshopUI.ToneStyle.rule | let rule: ThemeColor
+WorkshopUI.ToolRun | struct ToolRun
+WorkshopUI.ToolRun.init(title:runningText:note:steps:) | init(title: String, runningText: String? = nil, note: ToolRunNote? = nil, steps: [ToolStep])
+WorkshopUI.ToolRun.note | let note: ToolRunNote?
+WorkshopUI.ToolRun.runningText | let runningText: String?
+WorkshopUI.ToolRun.steps | let steps: [ToolStep]
+WorkshopUI.ToolRun.title | let title: String
+WorkshopUI.ToolRunNote | struct ToolRunNote
+WorkshopUI.ToolRunNote.init(text:isFailure:) | init(text: String, isFailure: Bool)
+WorkshopUI.ToolRunNote.isFailure | let isFailure: Bool
+WorkshopUI.ToolRunNote.text | let text: String
+WorkshopUI.ToolRunView | @MainActor struct ToolRunView
+WorkshopUI.ToolRunView.componentBody | @MainActor var componentBody: some View { get }
+WorkshopUI.ToolRunView.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
+WorkshopUI.ToolRunView.init(run:isExpanded:) | @MainActor init(run: ToolRun, isExpanded: Binding<Bool>)
+WorkshopUI.ToolStep | struct ToolStep
+WorkshopUI.ToolStep.fullSubject | let fullSubject: String?
+WorkshopUI.ToolStep.id | let id: String
+WorkshopUI.ToolStep.init(id:label:subject:fullSubject:status:statusText:reason:progress:output:isNested:) | init(id: String, label: String, subject: String? = nil, fullSubject: String? = nil, status: ToolStepStatus, statusText: String? = nil, reason: String? = nil, progress: String? = nil, output: ToolStepOutput? = nil, isNested: Bool = false)
+WorkshopUI.ToolStep.isNested | let isNested: Bool
+WorkshopUI.ToolStep.label | let label: String
+WorkshopUI.ToolStep.output | let output: ToolStepOutput?
+WorkshopUI.ToolStep.progress | let progress: String?
+WorkshopUI.ToolStep.reason | let reason: String?
+WorkshopUI.ToolStep.status | let status: ToolStepStatus
+WorkshopUI.ToolStep.statusText | let statusText: String?
+WorkshopUI.ToolStep.subject | let subject: String?
+WorkshopUI.ToolStepOutput | struct ToolStepOutput
+WorkshopUI.ToolStepOutput.init(text:omittedCharacters:) | init(text: String, omittedCharacters: Int = 0)
+WorkshopUI.ToolStepOutput.omittedCharacters | let omittedCharacters: Int
+WorkshopUI.ToolStepOutput.text | let text: String
+WorkshopUI.ToolStepRow | @MainActor struct ToolStepRow
+WorkshopUI.ToolStepRow.componentBody | @MainActor var componentBody: some View { get }
+WorkshopUI.ToolStepRow.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
+WorkshopUI.ToolStepRow.init(step:) | @MainActor init(step: ToolStep)
+WorkshopUI.ToolStepStatus | enum ToolStepStatus
+WorkshopUI.ToolStepStatus.declined | case declined
+WorkshopUI.ToolStepStatus.done | case done
+WorkshopUI.ToolStepStatus.failed | case failed
+WorkshopUI.ToolStepStatus.init(rawValue:) | init?(rawValue: String)
+WorkshopUI.ToolStepStatus.running | case running
+WorkshopUI.ToolStepStatus.unfinished | case unfinished
+WorkshopUI.ToolStepStatus.word | var word: String? { get }
 WorkshopUI.ToolbarPopover | @MainActor struct ToolbarPopover<Label, Content> where Label : View, Content : View
 WorkshopUI.ToolbarPopover.accessibilityName | @MainActor let accessibilityName: String
 WorkshopUI.ToolbarPopover.chevronSymbol | @MainActor static var chevronSymbol: String { get }
@@ -10584,6 +10700,10 @@ WorkshopUI.ToolbarPopover.componentDescriptor | @MainActor var componentDescript
 WorkshopUI.ToolbarPopover.init(accessibilityName:width:radius:label:content:) | @MainActor init(accessibilityName: String, width: CGFloat = 260, radius: KeyPath<ThemeTokens.Radius, Double> = \.square, @ViewBuilder label: () -> Label, @ViewBuilder content: @escaping (@escaping () -> Void) -> Content)
 WorkshopUI.ToolbarPopover.radius | @MainActor let radius: KeyPath<ThemeTokens.Radius, Double>
 WorkshopUI.ToolbarPopover.width | @MainActor let width: CGFloat
+WorkshopUI.TranscriptMarker | @MainActor struct TranscriptMarker
+WorkshopUI.TranscriptMarker.componentBody | @MainActor var componentBody: some View { get }
+WorkshopUI.TranscriptMarker.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
+WorkshopUI.TranscriptMarker.init(_:accessibilityLabel:) | @MainActor init(_ text: String, accessibilityLabel: String? = nil)
 WorkshopUI.VerticalTab | @MainActor struct VerticalTab
 WorkshopUI.VerticalTab.action | @MainActor let action: @MainActor @Sendable () -> Void
 WorkshopUI.VerticalTab.componentBody | @MainActor var componentBody: some View { get }
