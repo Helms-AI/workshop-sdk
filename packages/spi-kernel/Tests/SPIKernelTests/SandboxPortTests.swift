@@ -525,6 +525,15 @@ struct SandboxSceneTests {
         #expect(scene == SandboxScene(machines: machines.reversed()))
     }
 
+    /// A view labels a group with the project's name and a machine with its branch, so both must be in the scene.
+    @Test func aSceneNamesItsProjectsAndBranches() {
+        let named = SandboxScene(machines: [machine()], projectNames: ["field-notes": "Field Notes"])
+        #expect(named.groups[0].name == "Field Notes")
+        #expect(named.groups[0].machines[0].branch == "main")
+        #expect(SandboxScene(machines: [pair()]).groups[0].name == "field-notes")
+        #expect(SandboxScene(machines: [pair()]).groups[0].machines[0].branch == nil)
+    }
+
     @Test func linksJoinOnlyWorkloadsThatExist() {
         let links = SandboxScene(machines: [pair()]).groups[0].machines[0].links
         #expect(links == [SandboxScene.Link(from: "web", to: "db")])
@@ -543,7 +552,7 @@ struct SandboxSceneTests {
 
     /// A list identifies rows by `id`, so machines from two providers must not collide there either.
     @Test func groupsAndMachinesHaveStableIdentities() {
-        let scene = SandboxScene(groups: [SandboxScene.Group(projectID: "field-notes", machines: [
+        let scene = SandboxScene(groups: [SandboxScene.Group(projectID: "field-notes", name: "Field Notes", machines: [
             SandboxScene.Machine(machine()), SandboxScene.Machine(machine(providerID: "other")),
         ])])
         #expect(scene.groups.map(\.id) == ["field-notes"])

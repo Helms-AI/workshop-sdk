@@ -4181,8 +4181,9 @@ SPIKernel.SandboxScene | struct SandboxScene
 SPIKernel.SandboxScene.Group | struct Group
 SPIKernel.SandboxScene.Group.id | var id: String { get }
 SPIKernel.SandboxScene.Group.init(from:) | init(from decoder: any Decoder) throws
-SPIKernel.SandboxScene.Group.init(projectID:machines:) | init(projectID: String, machines: [SandboxScene.Machine])
+SPIKernel.SandboxScene.Group.init(projectID:name:machines:) | init(projectID: String, name: String, machines: [SandboxScene.Machine])
 SPIKernel.SandboxScene.Group.machines | let machines: [SandboxScene.Machine]
+SPIKernel.SandboxScene.Group.name | let name: String
 SPIKernel.SandboxScene.Group.projectID | let projectID: String
 SPIKernel.SandboxScene.Key | struct Key
 SPIKernel.SandboxScene.Key.init(from:) | init(from decoder: any Decoder) throws
@@ -4195,11 +4196,12 @@ SPIKernel.SandboxScene.Link.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SandboxScene.Link.init(from:to:) | init(from: String, to: String)
 SPIKernel.SandboxScene.Link.to | let to: String
 SPIKernel.SandboxScene.Machine | struct Machine
+SPIKernel.SandboxScene.Machine.branch | let branch: String?
 SPIKernel.SandboxScene.Machine.confinement | let confinement: SandboxConfinement
 SPIKernel.SandboxScene.Machine.id | var id: SandboxScene.Key { get }
 SPIKernel.SandboxScene.Machine.init(_:) | init(_ machine: SandboxMachine)
 SPIKernel.SandboxScene.Machine.init(from:) | init(from decoder: any Decoder) throws
-SPIKernel.SandboxScene.Machine.init(key:name:state:confinement:parts:links:) | init(key: SandboxScene.Key, name: String, state: SandboxState, confinement: SandboxConfinement, parts: [SandboxScene.Part], links: [SandboxScene.Link])
+SPIKernel.SandboxScene.Machine.init(key:name:branch:state:confinement:parts:links:) | init(key: SandboxScene.Key, name: String, branch: String? = nil, state: SandboxState, confinement: SandboxConfinement, parts: [SandboxScene.Part], links: [SandboxScene.Link])
 SPIKernel.SandboxScene.Machine.key | let key: SandboxScene.Key
 SPIKernel.SandboxScene.Machine.links | let links: [SandboxScene.Link]
 SPIKernel.SandboxScene.Machine.name | let name: String
@@ -4216,7 +4218,7 @@ SPIKernel.SandboxScene.contract | static let contract: String
 SPIKernel.SandboxScene.groups | let groups: [SandboxScene.Group]
 SPIKernel.SandboxScene.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SandboxScene.init(groups:) | init(groups: [SandboxScene.Group])
-SPIKernel.SandboxScene.init(machines:) | init(machines: [SandboxMachine])
+SPIKernel.SandboxScene.init(machines:projectNames:) | init(machines: [SandboxMachine], projectNames: [String : String] = [:])
 SPIKernel.SandboxScope | struct SandboxScope
 SPIKernel.SandboxScope.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SandboxScope.init(projectID:worktreePath:owner:sessionID:revision:) | init(projectID: String, worktreePath: String?, owner: String, sessionID: String, revision: String)
