@@ -50,7 +50,7 @@ struct SelectClickTests {
                         with: type,
                         location: NSPoint(x: 20 + x, y: 40),
                         modifierFlags: [],
-                        timestamp: ProcessInfo.processInfo.systemUptime,
+                        timestamp: 0,
                         windowNumber: window.windowNumber,
                         context: nil,
                         eventNumber: click,
