@@ -2,6 +2,8 @@
 
 The SwiftPM identity is `workshop-sdk`. Each library has the same module and product name. Select products individually. The root manifest builds directly from the package directories, so an external dependency never needs a second source checkout.
 
+Most packages choose from the libraries below. An app that loads plugin code into its own process uses `WorkshopSDK` instead, and so does each of those plugins. It is one dynamic library with every module except `WorkshopMCP`. The app ships a single copy, so a type is the same type on both sides. Use it for every package in that app: mixing it with the separate libraries adds a second copy. The `sharedModules` list in `release.json` names its modules.
+
 | Library | Use | Direct SDK dependencies |
 | --- | --- | --- |
 | UIBase | Component descriptors, paging, layout state, injected clipboard | None |
