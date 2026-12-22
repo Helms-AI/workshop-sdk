@@ -29,6 +29,9 @@ struct AuthoringTests {
             Panel.person("author", sample),
         ]))
         #expect(third.contract == PluginPanel.latestID)
+        let fourth = try Panel.build(revision: 4, root: Panel.text("summary", "First line\nSecond line"))
+        #expect(fourth.contract == PluginPanel.textID)
+        #expect(throws: BindingIssue.incompatible) { try Panel.build(revision: 5, root: Panel.text("summary", " ")) }
         #expect(throws: BindingIssue.incompatible) { try Panel.build(revision: -1, root: root) }
     }
 
