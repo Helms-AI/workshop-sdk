@@ -89,6 +89,12 @@ public struct PanelLeaf: InspectableComponent {
             PanelSearch(prompt: prompt, query: query, options: options, action: action, send: send)
         case .person(let option):
             PanelPerson(option: option, send: send)
+        case .text(let text):
+            Text(verbatim: text)
+                .font(theme.font(\.small))
+                .foregroundStyle(theme.color(\.text100))
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
         case .column, .row, .section, .slot:
             EmptyView()
         }
@@ -114,6 +120,7 @@ public struct PanelLeaf: InspectableComponent {
         case .confirm: "confirm"
         case .search: "search"
         case .person: "person"
+        case .text: "text"
         case .column: "column"
         case .row: "row"
         case .section: "section"

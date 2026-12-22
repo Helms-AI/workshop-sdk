@@ -359,3 +359,49 @@ extension DeclarationTests {
         }
     }
 }
+
+extension DeclarationTests {
+    private func declaring(guide path: String) throws -> PluginDeclaration {
+        try decode(fixture().replacingOccurrences(
+            of: #""license": "MIT","#, with: #""license": "MIT", "assistantGuide": "\#(path)","#))
+    }
+
+    @Test func listsTheAssistantGuide() throws {
+        let plugin = try declaring(guide: "ASSISTANT_GUIDE.md")
+        try plugin.validate()
+        #expect(plugin.assistantGuide == "ASSISTANT_GUIDE.md")
+        let encoded = try ManifestJSON.encode(plugin)
+        #expect(try ManifestJSON.decode(PluginDeclaration.self, from: encoded) == plugin)
+    }
+
+    @Test func releasesWithoutAGuideKeepTheirBytes() throws {
+        let plugin = try decode(fixture())
+        #expect(plugin.assistantGuide == nil)
+        #expect(!String(decoding: try ManifestJSON.encode(plugin), as: UTF8.self).contains("assistantGuide"))
+    }
+
+    @Test(arguments: ["", "GUIDE.md", "assistant_guide.md", "docs/ASSISTANT_GUIDE.md", "../ASSISTANT_GUIDE.md"])
+    func rejectsAGuideOutsideTheArchiveRoot(_ path: String) throws {
+        let plugin = try declaring(guide: path)
+        #expect(throws: DeclarationError.invalidPath) { try plugin.validate() }
+    }
+
+    @Test func theGuideNeverSharesAPathWithAnotherMember() throws {
+        let source = try fixture().replacingOccurrences(
+            of: #""license": "MIT","#, with: #""license": "MIT", "assistantGuide": "ASSISTANT_GUIDE.md","#)
+        for path in ["assistant_guide.md", "ASSISTANT_GUIDE.md/schema.json"] {
+            let plugin = try decode(source.replacingOccurrences(of: "Schemas/preferences.json", with: path))
+            #expect(throws: DeclarationError.invalidPath) { try plugin.validate() }
+        }
+    }
+
+    @Test func readsOnlyABoundedPlainTextGuide() throws {
+        #expect(try PluginDeclaration.readAssistantGuide(Data("# Setup\n\n\tAsk first.\n".utf8)) == "# Setup\n\n\tAsk first.\n")
+        #expect(try PluginDeclaration.readAssistantGuide(Data(repeating: 0x61, count: 16 * 1024)).utf8.count == 16 * 1024)
+        let refused = [Data(), Data(" \n".utf8), Data([0xFF, 0xFE]), Data("a\u{0}b".utf8), Data("a\rb".utf8),
+                       Data("a\u{202E}b".utf8), Data(repeating: 0x61, count: 16 * 1024 + 1)]
+        for data in refused {
+            #expect(throws: DeclarationError.invalidResource) { try PluginDeclaration.readAssistantGuide(data) }
+        }
+    }
+}

@@ -91,7 +91,7 @@ public struct StageBinding: Codable, Equatable, Sendable {
         switch content {
         case .button, .toggle, .choice, .confirm, .search: true
         case .person(let person): person.card?.contacts.isEmpty == false
-        case .column, .row, .section, .slot, .label, .light, .badge: false
+        case .column, .row, .section, .slot, .label, .light, .badge, .text: false
         }
     }
 
