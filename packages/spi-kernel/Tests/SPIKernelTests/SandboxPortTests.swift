@@ -23,6 +23,13 @@ private func machine(
 
 private let context = SandboxRequestContext(requestID: "request-1", scope: scope)
 
+/// Fails with an error that is not part of the contract.
+private struct BrokenTransport: SpiTransport {
+    func invoke(descriptor: SpiProviderDescriptor, op: String, params: [String: SpiJsonValue]) throws -> SpiWireResponse {
+        throw CocoaError(.fileNoSuchFile)
+    }
+}
+
 private func descriptor(
     _ contract: String, id: String = "test.sandbox", features: [String], priority: Int = 100
 ) -> SpiProviderDescriptor {
@@ -204,7 +211,10 @@ struct SandboxRuntimePortTests {
     }
 
     @Test func anUnexpectedFailureStillExplainsItself() {
-        let port = runtimePort(handlers: ["list": { _, _ in throw CocoaError(.fileNoSuchFile) }])
+        let port = SandboxRuntimePort(
+            container: SpiContainer(transport: BrokenTransport()),
+            injectedProviders: [descriptor(SandboxRuntimePort.contract, features: ["list"])]
+        )
         #expect(port.installedProviders.map(\.id) == ["test.sandbox"])
         #expect(port.list(context).first?.issue?.code == "PROVIDER_ERROR")
     }
