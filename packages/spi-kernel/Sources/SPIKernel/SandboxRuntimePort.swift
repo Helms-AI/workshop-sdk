@@ -40,31 +40,59 @@ public struct SandboxCreateRequest: Codable, Equatable, Hashable, Sendable {
 
     public let context: SandboxRequestContext
     public let source: SandboxSource
+    /// What must stand between the sandbox and this Mac. The provider refuses when it cannot do exactly this.
+    public let confinement: SandboxConfinement
     /// The review a person approved. The provider refuses with `REVIEW_CHANGED` when it no longer matches.
     public let reviewID: String?
     public let lifetimeSeconds: Int
     public let origin: SandboxOrigin
 
     public init(
-        context: SandboxRequestContext, source: SandboxSource, reviewID: String? = nil, lifetimeSeconds: Int, origin: SandboxOrigin
+        context: SandboxRequestContext, source: SandboxSource, confinement: SandboxConfinement, reviewID: String? = nil,
+        lifetimeSeconds: Int, origin: SandboxOrigin
     ) {
         self.context = context
         self.source = source
+        self.confinement = confinement
         self.reviewID = reviewID
         self.lifetimeSeconds = lifetimeSeconds
         self.origin = origin
     }
 }
 
+/// A confinement a provider knows, and why it cannot be used on this Mac now.
+public struct SandboxConfinementOption: Codable, Equatable, Hashable, Sendable {
+    public let confinement: SandboxConfinement
+    public let issue: SandboxIssue?
+
+    public init(_ confinement: SandboxConfinement, issue: SandboxIssue? = nil) {
+        self.confinement = confinement
+        self.issue = issue
+    }
+}
+
 /// Whether a provider can start sandboxes now, and what to fix when it cannot.
 public struct SandboxReadiness: Codable, Equatable, Sendable {
     public let version: String?
+    public let confinements: [SandboxConfinementOption]
+    /// Problems that stop every start.
     public let issues: [SandboxIssue]
     public var isReady: Bool { issues.isEmpty }
 
-    public init(version: String?, issues: [SandboxIssue] = []) {
+    public init(version: String?, confinements: [SandboxConfinementOption], issues: [SandboxIssue] = []) {
         self.version = version
+        self.confinements = confinements
         self.issues = issues
+    }
+
+    /// Why this confinement cannot be used, or nil when it can. One the provider does not list is not offered.
+    public func issue(for confinement: SandboxConfinement) -> SandboxIssue? {
+        guard let option = confinements.first(where: { $0.confinement == confinement }) else {
+            return SandboxIssue(
+                code: SandboxErrorCode.confinementUnavailable, message: "The sandbox provider does not offer this isolation."
+            )
+        }
+        return option.issue
     }
 }
 
@@ -89,11 +117,14 @@ public struct SandboxPermission: Codable, Equatable, Hashable, Identifiable, Sen
 public struct SandboxReview: Codable, Equatable, Sendable {
     public let reviewID: String
     public let isApproved: Bool
+    /// The confinement this review covers. Another one needs its own review.
+    public let confinement: SandboxConfinement
     public let permissions: [SandboxPermission]
 
-    public init(reviewID: String, isApproved: Bool, permissions: [SandboxPermission]) {
+    public init(reviewID: String, isApproved: Bool, confinement: SandboxConfinement, permissions: [SandboxPermission]) {
         self.reviewID = reviewID
         self.isApproved = isApproved
+        self.confinement = confinement
         self.permissions = permissions
     }
 }
@@ -152,7 +183,11 @@ public struct SandboxRuntimePort: Sendable {
     }
 
     private struct ContextWire: Encodable { let context: SandboxRequestContext }
-    private struct ReviewWire: Encodable { let context: SandboxRequestContext; let source: SandboxSource }
+    private struct ReviewWire: Encodable {
+        let context: SandboxRequestContext
+        let source: SandboxSource
+        let confinement: SandboxConfinement
+    }
     private struct SweepWire: Encodable { let context: SandboxRequestContext; let mode: SandboxSweepMode }
     private struct MachinesWire: Decodable { let machines: [SandboxMachine] }
     private struct ChangeWire: Encodable {
@@ -188,17 +223,26 @@ public struct SandboxRuntimePort: Sendable {
         try client.invoke(.readiness, on: client.requireSelected(), context, ContextWire(context: context))
     }
 
-    public func review(_ source: SandboxSource, _ context: SandboxRequestContext) throws -> SandboxReview {
-        try client.invoke(.review, on: client.requireSelected(), context, ReviewWire(context: context, source: source))
+    public func review(
+        _ source: SandboxSource, _ confinement: SandboxConfinement, _ context: SandboxRequestContext
+    ) throws -> SandboxReview {
+        try Self.requireKnown(confinement)
+        let review: SandboxReview = try client.invoke(
+            .review, on: client.requireSelected(), context, ReviewWire(context: context, source: source, confinement: confinement)
+        )
+        guard review.confinement == confinement else { throw client.invalidResponse("review") }
+        return review
     }
 
     public func create(_ request: SandboxCreateRequest) throws -> SandboxMachine {
         guard (1...SandboxCreateRequest.maximumLifetimeSeconds).contains(request.lifetimeSeconds) else {
             throw SpiProviderError(code: "INVALID_PARAMS", message: "Choose a lifetime between one second and one week.")
         }
+        try Self.requireKnown(request.confinement)
         let provider = try client.requireSelected()
         let machine: SandboxMachine = try client.invoke(.create, on: provider, request.context, request)
-        guard machine.scope == request.context.scope, Self.isValid([machine], from: provider) else {
+        guard machine.scope == request.context.scope, machine.confinement == request.confinement,
+              Self.isValid([machine], from: provider) else {
             throw client.invalidResponse("create")
         }
         return machine
@@ -255,6 +299,12 @@ public struct SandboxRuntimePort: Sendable {
         guard result.id == machine.id, result.generation == machine.generation, result.scope == machine.scope,
               Self.isValid([result], from: provider) else { throw client.invalidResponse(operation.rawValue) }
         return result
+    }
+
+    private static func requireKnown(_ confinement: SandboxConfinement) throws {
+        guard confinement != .unknown else {
+            throw SpiProviderError(code: "INVALID_PARAMS", message: "Choose how to isolate the sandbox.")
+        }
     }
 
     private static func isValid(_ machines: [SandboxMachine], from provider: SpiProviderDescriptor) -> Bool {

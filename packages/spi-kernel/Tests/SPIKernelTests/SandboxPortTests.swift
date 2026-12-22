@@ -8,11 +8,11 @@ private let scope = SandboxScope(
 
 private func machine(
     _ id: String = "run-1", generation: Int = 1, state: SandboxState = .ready, scope: SandboxScope = scope,
-    providerID: String = "test.sandbox", expiresAt: Int64? = 3_601_000, url: String = "http://127.0.0.1:4100/"
+    confinement: SandboxConfinement = .virtualMachine, providerID: String = "test.sandbox", expiresAt: Int64? = 3_601_000, url: String = "http://127.0.0.1:4100/"
 ) -> SandboxMachine {
     SandboxMachine(
         id: id, generation: generation, providerID: providerID, name: "Field Notes", scope: scope, branch: "main",
-        confinement: .virtualMachine, outboundNetwork: .allowed, state: state,
+        confinement: confinement, outboundNetwork: .allowed, state: state,
         workloads: [SandboxWorkload(
             id: "web", name: "Web", state: state, endpoints: [SandboxEndpoint(id: "app", title: "App", address: url)],
             interfaces: [.terminal, .logs]
@@ -55,13 +55,14 @@ private func code(_ body: () throws -> Void) -> String? {
 @Suite("Sandbox runtime port (@helms-ai/sandbox-runtime@1)")
 struct SandboxRuntimePortTests {
     private let request = SandboxCreateRequest(
-        context: context, source: .project(profile: nil), reviewID: "review-1", lifetimeSeconds: 3_600, origin: .person
+        context: context, source: .project(profile: nil), confinement: .virtualMachine, reviewID: "review-1", lifetimeSeconds: 3_600,
+        origin: .person
     )
 
     @Test func everyOperationFailsWhenNothingIsBound() {
         let port = SandboxRuntimePort(container: SpiContainer(), injectedProviders: [])
         #expect(code { _ = try port.readiness(context) } == "UNBOUND")
-        #expect(code { _ = try port.review(.project(profile: nil), context) } == "UNBOUND")
+        #expect(code { _ = try port.review(.project(profile: nil), .virtualMachine, context) } == "UNBOUND")
         #expect(code { _ = try port.create(request) } == "UNBOUND")
         #expect(code { _ = try port.extend(machine(), until: 9_000_000, context) } == "UNBOUND")
         #expect(code { _ = try port.end(machine(), context) } == "UNBOUND")
@@ -90,7 +91,7 @@ struct SandboxRuntimePortTests {
     func invalidLifetimesNeverReachTheProvider(seconds: Int) {
         let port = runtimePort(handlers: ["create": { _, _ in Issue.record("Provider was called"); return .null }])
         let invalid = SandboxCreateRequest(
-            context: context, source: .project(profile: nil), lifetimeSeconds: seconds, origin: .person
+            context: context, source: .project(profile: nil), confinement: .virtualMachine, lifetimeSeconds: seconds, origin: .person
         )
         #expect(code { _ = try port.create(invalid) } == "INVALID_PARAMS")
     }
@@ -98,7 +99,9 @@ struct SandboxRuntimePortTests {
     @Test func everyRequestNeedsAnIdentity() {
         let port = runtimePort(handlers: [:])
         let blank = SandboxRequestContext(requestID: " ", scope: scope)
-        let unnamed = SandboxCreateRequest(context: blank, source: .template(id: "blank"), lifetimeSeconds: 60, origin: .assistant)
+        let unnamed = SandboxCreateRequest(
+            context: blank, source: .template(id: "blank"), confinement: .virtualMachine, lifetimeSeconds: 60, origin: .assistant
+        )
         #expect(code { _ = try port.create(unnamed) } == "INVALID_PARAMS")
         #expect(code { _ = try port.end(machine(), blank) } == "INVALID_PARAMS")
     }
@@ -127,6 +130,52 @@ struct SandboxRuntimePortTests {
     @Test(arguments: ["http://127.0.0.1:4100/", "https://localhost:4443/a?b=c", "http://[::1]:9000/", "http://app.localhost:80/"])
     func loopbackLinksOpen(address: String) {
         #expect(SandboxEndpoint(id: "app", title: "App", address: address).localURL?.absoluteString == address)
+    }
+
+    // MARK: Isolation
+
+    /// A weaker boundary than the one asked for is a failed start, never a quiet substitute.
+    @Test(arguments: [SandboxConfinement.virtualMachine, .container, .none, .unknown])
+    func aStartNeverSettlesForAnotherConfinement(given: SandboxConfinement) {
+        let port = runtimePort(handlers: ["create": { _, params in
+            #expect(params["confinement"] == .string("virtualMachinePerWorkload"))
+            return try .fromEncodable(machine(confinement: given))
+        }])
+        let strict = SandboxCreateRequest(
+            context: context, source: .template(id: "blank"), confinement: .virtualMachinePerWorkload, lifetimeSeconds: 60, origin: .person
+        )
+        #expect(code { _ = try port.create(strict) } == "INVALID_RESPONSE")
+    }
+
+    /// Otherwise a person approves one boundary and the project runs behind another.
+    @Test func aReviewForAnotherConfinementIsRefused() {
+        let port = runtimePort(handlers: ["review": { _, _ in
+            try .fromEncodable(SandboxReview(reviewID: "review-1", isApproved: true, confinement: .container, permissions: []))
+        }])
+        #expect(code { _ = try port.review(.project(profile: nil), .virtualMachine, context) } == "INVALID_RESPONSE")
+    }
+
+    @Test func anUnknownConfinementIsNeverRequested() {
+        let refuse: StaticDemoSpiTransport.Handler = { _, _ in Issue.record("Provider was called"); return .null }
+        let port = runtimePort(handlers: ["create": refuse, "review": refuse])
+        let vague = SandboxCreateRequest(
+            context: context, source: .template(id: "blank"), confinement: .unknown, lifetimeSeconds: 60, origin: .person
+        )
+        #expect(code { _ = try port.create(vague) } == "INVALID_PARAMS")
+        #expect(code { _ = try port.review(.template(id: "blank"), .unknown, context) } == "INVALID_PARAMS")
+    }
+
+    @Test func readinessSaysWhyAConfinementIsUnavailable() throws {
+        let old = SandboxIssue(code: SandboxErrorCode.confinementUnavailable, message: "Needs macOS 26 or later.")
+        let answer = SandboxReadiness(
+            version: "1.0.0", confinements: [SandboxConfinementOption(.virtualMachine), SandboxConfinementOption(.virtualMachinePerWorkload, issue: old)]
+        )
+        let readiness = try runtimePort(handlers: ["readiness": { _, _ in try .fromEncodable(answer) }]).readiness(context)
+        #expect(readiness.isReady)
+        #expect(readiness.issue(for: .virtualMachine) == nil)
+        #expect(readiness.issue(for: .virtualMachinePerWorkload) == old)
+        // A provider that does not mention one does not offer it.
+        #expect(readiness.issue(for: .container)?.code == SandboxErrorCode.confinementUnavailable)
     }
 
     @Test func duplicateMachinesAreReportedAsAProviderProblem() {
@@ -178,13 +227,14 @@ struct SandboxRuntimePortTests {
         let port = runtimePort(handlers: ["readiness": { _, params in
             #expect(try params["context"]?.decode(SandboxRequestContext.self) == context)
             return try .fromEncodable(SandboxReadiness(
-                version: "1.0.0", issues: [SandboxIssue(code: "ENGINE_STOPPED", message: "Start Docker Desktop.")]
+                version: "1.0.0", confinements: [SandboxConfinementOption(.virtualMachine)],
+                issues: [SandboxIssue(code: "ENGINE_STOPPED", message: "Start Docker Desktop.")]
             ))
         }])
         let readiness = try port.readiness(context)
         #expect(!readiness.isReady)
         #expect(readiness.issues.map(\.code) == ["ENGINE_STOPPED"])
-        #expect(SandboxReadiness(version: nil).isReady)
+        #expect(SandboxReadiness(version: nil, confinements: []).isReady)
     }
 
     @Test(arguments: [SandboxSource.project(profile: "web"), .project(profile: nil), .template(id: "blank")])
@@ -192,16 +242,19 @@ struct SandboxRuntimePortTests {
         let port = runtimePort(handlers: ["review": { _, params in
             let sent = try params["source"]?.decode(SandboxSource.self)
             #expect(sent == source)
+            #expect(params["confinement"] == .string("virtualMachinePerWorkload"))
             return .object([
-                "reviewID": .string("review-1"), "isApproved": .bool(false),
+                "reviewID": .string("review-1"), "isApproved": .bool(false), "confinement": .string("virtualMachinePerWorkload"),
                 "permissions": .array([
                     .object(["id": .string("net"), "kind": .string("outboundNetwork"), "detail": .string("Connect to the internet")]),
                     .object(["id": .string("new"), "kind": .string("teleport"), "detail": .string("Something newer")]),
                 ]),
             ])
         }])
-        let review = try port.review(source, context)
-        #expect(review == SandboxReview(reviewID: "review-1", isApproved: false, permissions: review.permissions))
+        let review = try port.review(source, .virtualMachinePerWorkload, context)
+        #expect(review == SandboxReview(
+            reviewID: "review-1", isApproved: false, confinement: .virtualMachinePerWorkload, permissions: review.permissions
+        ))
         // A permission this version does not know still appears, so nobody approves it unseen.
         #expect(review.permissions.map(\.kind) == [.outboundNetwork, .unknown])
         #expect(review.permissions == [
@@ -472,6 +525,27 @@ struct SandboxSceneTests {
         #expect(scene == SandboxScene(machines: machines.reversed()))
     }
 
+    /// A view labels a group with the project's name and a machine with its branch, so both must be in the scene.
+    @Test func aSceneNamesItsProjectsAndBranches() {
+        let named = SandboxScene(machines: [machine()], projectNames: ["field-notes": "Field Notes"])
+        #expect(named.groups[0].name == "Field Notes")
+        #expect(named.groups[0].machines[0].branch == "main")
+        #expect(SandboxScene(machines: [pair()]).groups[0].name == "field-notes")
+        #expect(SandboxScene(machines: [pair()]).groups[0].machines[0].branch == nil)
+    }
+
+    /// A view says what went wrong without asking the provider again.
+    @Test func aSceneCarriesTheProblem() {
+        let issue = SandboxIssue(code: "CLEANUP_PENDING", message: "Its storage could not be removed.")
+        let troubled = SandboxMachine(
+            id: "run-1", generation: 1, providerID: "test.sandbox", name: "Field Notes", scope: scope,
+            confinement: .virtualMachine, outboundNetwork: .denied, state: .cleanupPending, workloads: [],
+            startedAtMilliseconds: 1, issue: issue
+        )
+        #expect(SandboxScene.Machine(troubled).issue == issue)
+        #expect(SandboxScene.Machine(pair()).issue == nil)
+    }
+
     @Test func linksJoinOnlyWorkloadsThatExist() {
         let links = SandboxScene(machines: [pair()]).groups[0].machines[0].links
         #expect(links == [SandboxScene.Link(from: "web", to: "db")])
@@ -490,7 +564,7 @@ struct SandboxSceneTests {
 
     /// A list identifies rows by `id`, so machines from two providers must not collide there either.
     @Test func groupsAndMachinesHaveStableIdentities() {
-        let scene = SandboxScene(groups: [SandboxScene.Group(projectID: "field-notes", machines: [
+        let scene = SandboxScene(groups: [SandboxScene.Group(projectID: "field-notes", name: "Field Notes", machines: [
             SandboxScene.Machine(machine()), SandboxScene.Machine(machine(providerID: "other")),
         ])])
         #expect(scene.groups.map(\.id) == ["field-notes"])
