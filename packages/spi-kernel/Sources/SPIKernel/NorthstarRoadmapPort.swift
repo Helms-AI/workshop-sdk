@@ -532,12 +532,6 @@ public struct NorthstarRoadmapPort: Sendable {
         let projects: [PortfolioProjectScorecard]
     }
 
-    private static let mutatingRejectionCodes: Set<String> = [
-        "DENIED",
-        "HUMAN_PIN_PROTECTED",
-        "DAG_CYCLE"
-    ]
-
     private let container: SpiContainer
     private let injectedProviders: [SpiProviderDescriptor]?
     private let explicitProvider: String?
@@ -571,35 +565,44 @@ public struct NorthstarRoadmapPort: Sendable {
     }
 
     public func loadWorkspace(repoPath: String? = nil) -> NorthstarWorkspaceSnapshot {
-        var params: [String: SpiJsonValue] = [:]
-        if let repoPath {
-            params["repoPath"] = .string(repoPath)
-        }
-        guard let response = invoke(op: "load_workspace", params: params),
-              let snapshot = decodeWorkspace(from: response) else {
-            return fallback.loadWorkspace(repoPath: repoPath)
-        }
-        return snapshot
+        confirmedWorkspace(repoPath: repoPath) ?? fallback.loadWorkspace(repoPath: repoPath)
     }
 
-    public func upsertStep(repoPath: String? = nil, command: StepUpsertCommand) -> NorthstarWorkspaceSnapshot {
+    /// Adds or updates a step, and reports a refusal with its code.
+    public func editStep(repoPath: String? = nil, command: StepUpsertCommand) -> NorthstarEditOutcome {
         var params: [String: SpiJsonValue] = [:]
-        if let repoPath {
-            params["repoPath"] = .string(repoPath)
-        }
         if let encoded = try? SpiJsonValue.fromEncodable(command) {
             params["command"] = encoded
         }
-        guard let response = invoke(op: "upsert_step", params: params) else {
-            return fallback.upsertStep(repoPath: repoPath, command: command)
+        return edit(op: "upsert_step", repoPath: repoPath, params: params) {
+            fallback.upsertStep(repoPath: repoPath, command: command)
         }
-        if let snapshot = decodeWorkspace(from: response) {
-            return snapshot
+    }
+
+    /// Steers an idea, and reports a refusal with its code.
+    public func editIdea(
+        repoPath: String? = nil, ideaID: String, action: NorthstarIdeaAction
+    ) -> NorthstarEditOutcome {
+        edit(op: "steer_idea", repoPath: repoPath, params: [
+            "ideaID": .string(ideaID), "action": .string(action.rawValue)
+        ]) {
+            fallback.steerIdea(repoPath: repoPath, ideaID: ideaID, action: action)
         }
-        if let error = response.error, Self.mutatingRejectionCodes.contains(error.code) {
-            return loadWorkspace(repoPath: repoPath)
+    }
+
+    /// Records verified criteria, and reports a refusal with its code.
+    public func editVerification(repoPath: String? = nil, command: VerifyShipCommand) -> NorthstarEditOutcome {
+        var params: [String: SpiJsonValue] = [:]
+        if let encoded = try? SpiJsonValue.fromEncodable(command) {
+            params["command"] = encoded
         }
-        return fallback.upsertStep(repoPath: repoPath, command: command)
+        return edit(op: "verify_ship", repoPath: repoPath, params: params) {
+            fallback.verifyAndShip(repoPath: repoPath, command: command)
+        }
+    }
+
+    public func upsertStep(repoPath: String? = nil, command: StepUpsertCommand) -> NorthstarWorkspaceSnapshot {
+        workspace(after: editStep(repoPath: repoPath, command: command), repoPath: repoPath)
     }
 
     public func steerIdea(
@@ -607,43 +610,55 @@ public struct NorthstarRoadmapPort: Sendable {
         ideaID: String,
         action: NorthstarIdeaAction
     ) -> NorthstarWorkspaceSnapshot {
-        var params: [String: SpiJsonValue] = [
-            "ideaID": .string(ideaID),
-            "action": .string(action.rawValue)
-        ]
-        if let repoPath {
-            params["repoPath"] = .string(repoPath)
-        }
-        guard let response = invoke(op: "steer_idea", params: params) else {
-            return fallback.steerIdea(repoPath: repoPath, ideaID: ideaID, action: action)
-        }
-        if let snapshot = decodeWorkspace(from: response) {
-            return snapshot
-        }
-        if let error = response.error, Self.mutatingRejectionCodes.contains(error.code) {
-            return loadWorkspace(repoPath: repoPath)
-        }
-        return fallback.steerIdea(repoPath: repoPath, ideaID: ideaID, action: action)
+        workspace(after: editIdea(repoPath: repoPath, ideaID: ideaID, action: action), repoPath: repoPath)
     }
 
     public func verifyAndShip(repoPath: String? = nil, command: VerifyShipCommand) -> NorthstarWorkspaceSnapshot {
+        workspace(after: editVerification(repoPath: repoPath, command: command), repoPath: repoPath)
+    }
+
+    /// An edit that did not succeed changes nothing here, so show the saved workspace again.
+    private func workspace(after outcome: NorthstarEditOutcome, repoPath: String?) -> NorthstarWorkspaceSnapshot {
+        if case .saved(let snapshot, _) = outcome { return snapshot }
+        return loadWorkspace(repoPath: repoPath)
+    }
+
+    /// Only a roadmap without a provider uses the fallback. A provider's failed edit is never repeated there.
+    private func edit(
+        op: String, repoPath: String?, params: [String: SpiJsonValue], withoutProvider: () -> NorthstarWorkspaceSnapshot
+    ) -> NorthstarEditOutcome {
+        guard let provider = activePlan().selected.first else {
+            let snapshot = withoutProvider()
+            return snapshot.initialized ? .saved(snapshot, nil) : .unavailable
+        }
+        var params = params
+        if let repoPath {
+            params["repoPath"] = .string(repoPath)
+        }
+        let response: SpiWireResponse
+        do {
+            response = try container.transport.invoke(descriptor: provider, op: op, params: params)
+        } catch let error as SpiProviderError {
+            return .refused(error)
+        } catch {
+            return .unavailable
+        }
+        if !response.ok, let error = response.error { return .refused(error) }
+        if response.ok, let changes = try? response.result?.decode(NorthstarChangeSet.self) {
+            // The host saved these changes before it replied. Load them with fresh scores.
+            guard let saved = confirmedWorkspace(repoPath: repoPath) else { return .unavailable }
+            return .saved(saved, changes)
+        }
+        guard let snapshot = decodeWorkspace(from: response) else { return .unavailable }
+        return .saved(snapshot, nil)
+    }
+
+    private func confirmedWorkspace(repoPath: String?) -> NorthstarWorkspaceSnapshot? {
         var params: [String: SpiJsonValue] = [:]
         if let repoPath {
             params["repoPath"] = .string(repoPath)
         }
-        if let encoded = try? SpiJsonValue.fromEncodable(command) {
-            params["command"] = encoded
-        }
-        guard let response = invoke(op: "verify_ship", params: params) else {
-            return fallback.verifyAndShip(repoPath: repoPath, command: command)
-        }
-        if let snapshot = decodeWorkspace(from: response) {
-            return snapshot
-        }
-        if let error = response.error, Self.mutatingRejectionCodes.contains(error.code) {
-            return loadWorkspace(repoPath: repoPath)
-        }
-        return fallback.verifyAndShip(repoPath: repoPath, command: command)
+        return invoke(op: "load_workspace", params: params).flatMap(decodeWorkspace)
     }
 
     public func harvestReality(repoPath: String? = nil) -> RealityDossierSummary {

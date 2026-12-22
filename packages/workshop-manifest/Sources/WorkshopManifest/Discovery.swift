@@ -434,27 +434,55 @@ private struct Definition: Decodable {
         let feature: String?
     }
 
+    /// A definition file may key its operations by name or list them with a `name` in each entry.
+    struct Operations: Decodable {
+        private struct Listed: Decodable {
+            let name: String
+            let required: Bool?
+            let feature: String?
+        }
+
+        let byName: [String: Operation]
+
+        init(from decoder: any Decoder) throws {
+            let container = try decoder.singleValueContainer()
+            if let keyed = try? container.decode([String: Operation].self) {
+                byName = keyed
+                return
+            }
+            var listed: [String: Operation] = [:]
+            for entry in try container.decode([Listed].self) {
+                let operation = Operation(required: entry.required, feature: entry.feature)
+                guard listed.updateValue(operation, forKey: entry.name) == nil else {
+                    throw DecodingError.dataCorruptedError(
+                        in: container, debugDescription: "The operation \(entry.name) is listed twice.")
+                }
+            }
+            byName = listed
+        }
+    }
+
     let id: String
     let version: String
     let cardinality: Discovery.Cardinality
     let failMode: Discovery.Failure
     let supportedTransports: [String]
     let features: Features?
-    let operations: [String: Operation]
+    let operations: Operations
 
     private var allFeatures: [String] {
         (features?.required ?? []) + (features?.optional ?? [])
     }
 
     var isValid: Bool {
-        ReleaseVersion.matches(contract: id, version: version) && !operations.isEmpty &&
-            names(Array(operations.keys)) && names(allFeatures) &&
-            operations.values.compactMap(\.feature).allSatisfy { allFeatures.contains($0) }
+        ReleaseVersion.matches(contract: id, version: version) && !operations.byName.isEmpty &&
+            names(Array(operations.byName.keys)) && names(allFeatures) &&
+            operations.byName.values.compactMap(\.feature).allSatisfy { allFeatures.contains($0) }
     }
 
     func supports(_ consumer: Discovery.Consumer) -> Bool {
         consumer.cardinality == cardinality && (consumer.failure == .failClosed || failMode == .failOpen)
-            && Set(consumer.operations).isSubset(of: operations.keys)
+            && Set(consumer.operations).isSubset(of: operations.byName.keys)
             && Set(consumer.requiredFeatures).isSubset(of: allFeatures)
     }
 
@@ -462,9 +490,9 @@ private struct Definition: Decodable {
         let advertised = Set(offer.operations)
         let enabled = Set(offer.features)
         guard supportedTransports.contains(offer.transport.rawValue), enabled.isSubset(of: allFeatures),
-            enabled.isSuperset(of: features?.required ?? []), advertised.isSubset(of: operations.keys)
+            enabled.isSuperset(of: features?.required ?? []), advertised.isSubset(of: operations.byName.keys)
         else { return false }
-        for (name, operation) in operations {
+        for (name, operation) in operations.byName {
             if operation.required == true && !advertised.contains(name) { return false }
             if let feature = operation.feature, enabled.contains(feature) != advertised.contains(name) { return false }
         }
