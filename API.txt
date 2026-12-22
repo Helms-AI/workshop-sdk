@@ -10600,6 +10600,8 @@ WorkshopUI.VerticalTabStyle.makeBody(configuration:) | @MainActor func makeBody(
 
 WorkshopUI.View.focusRing(isFocused:) | @MainActor func focusRing(isFocused: Bool) -> some View
 
+WorkshopUI.View.onStayedOnScreen(for:perform:) | @MainActor func onStayedOnScreen(for duration: Duration = .milliseconds(300), perform action: @escaping @MainActor @Sendable () -> Void) -> some View
+
 WorkshopUI.View.reveal(index:) | @MainActor func reveal(index: Int = 0) -> some View
 
 WorkshopUI.View.seamBoundary(_:) | @MainActor func seamBoundary(_ interaction: SeamInteraction) -> some View
