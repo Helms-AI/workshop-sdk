@@ -201,13 +201,23 @@ struct SandboxRuntimePortTests {
             ])
         }])
         let review = try port.review(source, context)
-        #expect(!review.isApproved)
+        #expect(review == SandboxReview(reviewID: "review-1", isApproved: false, permissions: review.permissions))
         // A permission this version does not know still appears, so nobody approves it unseen.
         #expect(review.permissions.map(\.kind) == [.outboundNetwork, .unknown])
         #expect(review.permissions == [
             SandboxPermission(id: "net", kind: .outboundNetwork, detail: "Connect to the internet"),
             SandboxPermission(id: "new", kind: .unknown, detail: "Something newer"),
         ])
+    }
+
+    @Test(arguments: [
+        #"{"machines":"none"}"#, #"{}"#, #"[]"#, #"{"machines":[{"id":"run-1"}]}"#,
+    ])
+    func aMalformedAnswerIsAProviderProblem(json: String) throws {
+        let answer = try JSONDecoder().decode(SpiJsonValue.self, from: Data(json.utf8))
+        let port = runtimePort(handlers: ["list": { _, _ in answer }, "end": { _, _ in answer }])
+        #expect(port.list(context).first?.issue?.code == "INVALID_RESPONSE")
+        #expect(code { _ = try port.end(machine(), context) } == "INVALID_RESPONSE")
     }
 
     @Test func anUnexpectedFailureStillExplainsItself() {
