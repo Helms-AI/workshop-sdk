@@ -287,8 +287,13 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
     private let emptyContent: () -> EmptyContent
 
     @State private var internalPage: Int = 0
+    /// The height of each row shown so far. Pages are sized for the tallest one.
+    @State private var rowHeights: [Item.ID: Double] = [:]
     @Environment(\.workshopTheme) private var theme
 
+    private static var pageBarHeight: Double { 38 }
+
+    /// - Parameter estimatedRowHeight: Sizes the page until the first rows are laid out. Real row heights replace it.
     public init(
         items: [Item],
         estimatedRowHeight: Double,
@@ -352,9 +357,10 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
                 spacing: spacing,
                 maximumColumns: maximumColumns
             )
+            let rowHeight = items.lazy.compactMap { rowHeights[$0.id] }.max() ?? estimatedRowHeight
             let rowsWithoutFooter = PagedSlice<Item>.fittedRowCount(
                 availableHeight: height,
-                rowHeight: estimatedRowHeight,
+                rowHeight: rowHeight,
                 spacing: spacing,
                 footerHeight: 0,
                 minimumRows: minimumRows,
@@ -364,9 +370,9 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
             let rowsPerColumn = needsBar
                 ? PagedSlice<Item>.fittedRowCount(
                     availableHeight: height,
-                    rowHeight: estimatedRowHeight,
+                    rowHeight: rowHeight,
                     spacing: spacing,
-                    footerHeight: 38,
+                    footerHeight: Self.pageBarHeight + spacing,
                     minimumRows: minimumRows,
                     maximumRows: maximumRows
                 )
@@ -374,14 +380,14 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
             let pageSize = max(1, rowsPerColumn * columns)
             let slice = PagedSlice(allItems: items, page: activePage, pageSize: pageSize)
 
-            VStack(alignment: .leading, spacing: spacing) {
+            VStack(alignment: .leading, spacing: 0) {
                 if slice.items.isEmpty {
                     emptyContent()
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else if columns == 1 {
                     VStack(alignment: .leading, spacing: spacing) {
                         ForEach(slice.items) { item in
-                            rowContent(item)
+                            measuredRow(item, on: slice.items)
                         }
                     }
                 } else {
@@ -391,7 +397,7 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
                     )
                     LazyVGrid(columns: gridColumns, alignment: .leading, spacing: spacing) {
                         ForEach(slice.items) { item in
-                            rowContent(item)
+                            measuredRow(item, on: slice.items)
                         }
                     }
                 }
@@ -407,6 +413,7 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
                     ) { nextPage in
                         setPage(nextPage)
                     }
+                    .padding(.top, spacing)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -415,6 +422,8 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
                     setPage(max(0, newTotal - 1))
                 }
             }
+            .onChange(of: width) { keepHeights(of: slice.items) }
+            .onChange(of: theme) { keepHeights(of: slice.items) }
             .onChange(of: items.count) { _, _ in
                 let maxIndex = max(0, slice.totalPages - 1)
                 if activePage > maxIndex {
@@ -423,6 +432,27 @@ public struct ResponsivePagedList<Item: Identifiable, RowContent: View, EmptyCon
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    /// A row at its own height, so a page that is too full cannot squeeze it and hide the overflow.
+    private func measuredRow(_ item: Item, on visible: [Item]) -> some View {
+        rowContent(item)
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: Double.self) { proxy in
+                proxy.size.height
+            } action: { height in
+                // A row that shrinks means the content changed, so rows that are off screen may have shrunk too.
+                if let previous = rowHeights[item.id], height < previous {
+                    keepHeights(of: visible)
+                }
+                rowHeights[item.id] = height
+            }
+    }
+
+    /// Drops the heights of rows that are not on screen, because they no longer apply. Visible rows report again.
+    private func keepHeights(of visible: [Item]) {
+        let ids = Set(visible.map(\.id))
+        rowHeights = rowHeights.filter { ids.contains($0.key) }
     }
 }
 
