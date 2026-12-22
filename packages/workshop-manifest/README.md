@@ -10,6 +10,19 @@ For v1, supply a reviewed complete v2 supplement. The migration compares all ori
 
 For this contract, support v1 **migration** for at least 180 days and two stable SDK releases after the first public v2 release, whichever is later. Announce deprecation in release metadata and the SDK changelog. Changes to required fields, operation semantics, identity, privileges, canonical bytes or supported ranges require SDK, marketplace and protected host review. Publish a new schema or compatibility channel, add old-reader refusal and migration fixtures, and test rollback before removing a reader. Revocation still applies during this window.
 
+## List the files a plugin adds for people and the Assistant
+
+Two optional top-level fields name a file at the archive root. Each accepts one exact value. Leave the field out when the archive has no such file.
+
+| Field | Value | Contents |
+| --- | --- | --- |
+| `thirdPartyNotices` | `THIRD_PARTY_NOTICES` | Licence notices for third-party code |
+| `assistantGuide` | `ASSISTANT_GUIDE.md` | Advice for the host's Assistant about the plugin |
+
+`validate` checks the fields, not the archive. A builder, marketplace or host must check that the file exists. Read the guide with `PluginDeclaration.readAssistantGuide(_:)`. It accepts UTF-8 text of at most 16 KiB and refuses control, invisible and bidirectional characters, except line breaks and tabs.
+
+Treat the guide as untrusted advice from the plugin. It ranks below the host's own rules, and it never grants a permission or approves an action.
+
 ## Validate offline
 
 Use [valid.json](Tests/WorkshopManifestTests/Fixtures/valid.json) as a consumer-only example and [provider.json](Tests/WorkshopManifestTests/Fixtures/provider.json) as a separate provider example. They are independent test cases, never two releases for one catalog entry.

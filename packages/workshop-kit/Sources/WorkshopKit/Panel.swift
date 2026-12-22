@@ -35,6 +35,8 @@ public enum Panel {
     }
     /// `ade/panel@0.3`: one person on one row, with an optional light, word and contact card.
     public static func person(_ id: String, _ option: Option) -> Node { Node(id,.person(option)) }
+    /// `ade/panel@0.4`: plain text with line breaks, up to `PluginPanel.textLimit` characters.
+    public static func text(_ id: String, _ text: String) -> Node { Node(id,.text(text)) }
     public static func build(revision: Int, root: Node) throws -> PluginPanel {
         let panel = PluginPanel(revision:revision,root:root)
         guard panel.valid else { throw BindingIssue.incompatible }

@@ -66,6 +66,46 @@ struct PanelContractTests {
     }
 }
 
+/// `ade/panel@0.4`: longer plain text with line breaks. Older documents keep their contract and bytes.
+struct PanelTextContractTests {
+    typealias Node = PluginPanel.Node
+
+    private func panel(_ text: String) -> PluginPanel {
+        PluginPanel(revision: 1, root: Node("root", .column, children: [Node("body", .text(text))]))
+    }
+
+    @Test func textRequiresItsOwnContract() throws {
+        let panel = panel("First line\nSecond line")
+        #expect(panel.contract == "ade/panel@0.4" && panel.valid)
+        for old in ["ade/panel@0.1", "ade/panel@0.2", "ade/panel@0.3"] {
+            #expect(try !PanelContractTests.relabel(panel, as: old).valid, "\(old) must not carry a text node")
+        }
+    }
+
+    @Test func textUsesTheSameWireShapeAsALabel() throws {
+        let wire = Data(#"{"contract":"ade/panel@0.4","revision":1,"root":{"id":"body","content":{"text":{"_0":"One\nTwo"}},"children":[]}}"#.utf8)
+        let panel = try JSONDecoder().decode(PluginPanel.self, from: wire)
+        #expect(panel == PluginPanel(revision: 1, root: Node("body", .text("One\nTwo"))) && panel.valid)
+    }
+
+    @Test func textIsBoundedByCharacters() {
+        #expect(panel(String(repeating: "é", count: 4000)).valid)
+        #expect(!panel(String(repeating: "é", count: 4001)).valid)
+        #expect(!panel("e" + String(repeating: "\u{301}", count: 20_000)).valid, "Combining marks must not hide size")
+    }
+
+    @Test(arguments: ["", " \n ", "a\tb", "a\rb", "a\u{202E}b", "a\u{200B}b", "a\u{0}b"])
+    func refusesBlankControlAndInvisibleText(_ text: String) {
+        #expect(!panel(text).valid)
+    }
+
+    @Test func textTakesNoInputOrChildren() {
+        #expect(!panel("Read me").accepts(.init(control: "body", revision: 1, input: .press)))
+        let nested = PluginPanel(revision: 1, root: Node("body", .text("Read me"), children: [Node("x", .label("x", .primary))]))
+        #expect(!nested.valid)
+    }
+}
+
 @MainActor
 struct PanelLeafTests {
     @Test func tonesAndLightsMapToTheSharedRoles() {
@@ -99,7 +139,8 @@ struct PanelLeafTests {
             .choice(prompt: "Invite", options: [.init(id: "a", label: "Ada", detail: "Operator")], action: "Invite"),
             .search(prompt: "Invite an operator", query: "ad", options: [PanelSearchContractTests.ada], action: "Invite"),
             .search(prompt: "Invite an operator", query: "zz", options: [], action: "Invite"),
-            .person(PanelSearchContractTests.ada), .person(.init(id: "b", label: "Bo"))
+            .person(PanelSearchContractTests.ada), .person(.init(id: "b", label: "Bo")),
+            .text("First line\n**Not bold**")
         ]
         // Containers render nothing here: the host lays them out.
         #expect(ImageRenderer(content: PanelLeaf(.slot) { _ in }).cgImage == nil)
