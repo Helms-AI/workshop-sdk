@@ -65,3 +65,22 @@ class BindingProductTests(unittest.TestCase):
         self.assertEqual(graph["WorkshopManifest"], [])
         self.assertNotIn("WorkshopBindings", graph["WorkshopContracts"])
         self.assertIn('.library(name: "WorkshopBindings", targets: ["WorkshopBindings"])', definition.manifest())
+
+class SharedLibraryTests(unittest.TestCase):
+    def test_one_dynamic_library_holds_the_shared_modules(self) -> None:
+        release = Release.read()
+        self.assertEqual(release.sharedModules, [module.name for module in release.modules if module.name != "WorkshopMCP"])
+        targets = ", ".join(f'"{name}"' for name in release.sharedModules)
+        self.assertIn(f'.library(name: "WorkshopSDK", type: .dynamic, targets: [{targets}])', release.manifest())
+
+    def test_separate_products_and_preview_stay_the_same(self) -> None:
+        release = Release.read()
+        for module in release.modules:
+            self.assertIn(f'.library(name: "{module.name}", targets: ["{module.name}"])', release.manifest())
+        self.assertNotIn('"WorkshopSDK"', release.generate("a" * 64)[Path("preview.json")])
+
+    def test_rejects_an_incomplete_library(self) -> None:
+        release = Release.read()
+        for modules in ([], ["Unknown"], ["UIBase", "UIBase"], ["WorkshopContracts"]):
+            with self.assertRaisesRegex(ValueError, "shared library"):
+                replace(release, sharedModules=modules).validate("Swift version 6.4")
