@@ -223,7 +223,7 @@ final class FollowScrollController: NSObject {
     @ObservationIgnored private weak var scrollView: NSScrollView?
     @ObservationIgnored private var last = FollowScrollMetrics()
     @ObservationIgnored private var adjusting = false
-    @ObservationIgnored private var gliding = false
+    @ObservationIgnored private(set) var gliding = false
     @ObservationIgnored private var liveScrolling = false
     @ObservationIgnored private var lastInput: ContinuousClock.Instant?
     @ObservationIgnored private var monitor: Any?

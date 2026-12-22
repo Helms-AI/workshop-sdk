@@ -378,7 +378,9 @@ struct FollowingScrollTests {
         #expect(controller.control == .jumpToBottom && !controller.state.isPinned)
         controller.jump(glide: 0.05)
         #expect(controller.control == .none && controller.state.isPinned)
-        #expect(try await poll { clip.bounds.minY < 1 })
+        #expect(controller.gliding)
+        // The view can reach the bottom before AppKit reports that the glide finished, so wait for both.
+        #expect(try await poll { clip.bounds.minY < 1 && !controller.gliding })
         controller.attach(to: nil)
         controller.reconcile()
         clip.scroll(to: NSPoint(x: 0, y: 300))
