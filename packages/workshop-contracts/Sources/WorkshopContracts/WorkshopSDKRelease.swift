@@ -6,9 +6,9 @@ public enum WorkshopSDKRelease {
 
     private static let stamp: WorkshopPluginBuildStamp = {
         WorkshopPluginBuildStamp(
-            sdkVersion: "0.10.13",
+            sdkVersion: "0.10.14",
             sdkAbiEpoch: 2,
-            sdkInterfaceSHA256: "f1155846da68accd1418e0706849358e0ee6202ef1c5895a91380d3feac9554a"
+            sdkInterfaceSHA256: "078699573505120cfe6700773fa51253dee5b267e580b9a5ac9a743c0e05238c"
         )
     }()
 }
