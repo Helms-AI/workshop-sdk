@@ -857,6 +857,25 @@ SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.Equatable
 SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.Hashable
 SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.Sendable
 SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarEditOutcome conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarEditOutcome conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarEditOutcome conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarFieldChange conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarFieldChange conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarFieldChange conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NorthstarIdeaAction conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.NorthstarIdeaAction conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NorthstarIdeaAction conformsTo Swift.Encodable
@@ -883,6 +902,12 @@ SPIKernel | SPIKernel.NorthstarRoadmapFallback.validateAndSync(repoPath: Swift.S
 SPIKernel | SPIKernel.NorthstarRoadmapFallback.verifyAndShip(repoPath: Swift.String?, command: SPIKernel.VerifyShipCommand) -> SPIKernel.NorthstarWorkspaceSnapshot requirementOf SPIKernel.NorthstarRoadmapFallback
 SPIKernel | SPIKernel.NorthstarRoadmapPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.NorthstarRoadmapPort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NorthstarStepHorizon conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.NorthstarStepHorizon conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NorthstarStepHorizon conformsTo Swift.Encodable
@@ -3244,6 +3269,24 @@ SPIKernel.LocalStorageConfiguration.ownerScopedLayout | let ownerScopedLayout: B
 SPIKernel.LocalStorageConfiguration.rootDirectory | let rootDirectory: String
 SPIKernel.LocalStorageConfiguration.worktreeStrategy | let worktreeStrategy: WorktreeStrategy
 SPIKernel.LocalStorageConfiguration.worktreeTemplate | let worktreeTemplate: String
+SPIKernel.NorthstarActor | enum NorthstarActor
+SPIKernel.NorthstarActor.agent | case agent
+SPIKernel.NorthstarActor.human | case human
+SPIKernel.NorthstarActor.init(rawValue:) | init?(rawValue: String)
+SPIKernel.NorthstarChangeSet | struct NorthstarChangeSet
+SPIKernel.NorthstarChangeSet.addedSteps | let addedSteps: [RoadmapStepRecord]
+SPIKernel.NorthstarChangeSet.baseRevision | let baseRevision: Int
+SPIKernel.NorthstarChangeSet.changedSteps | let changedSteps: [NorthstarStepChange]
+SPIKernel.NorthstarChangeSet.init(baseRevision:addedSteps:changedSteps:) | init(baseRevision: Int, addedSteps: [RoadmapStepRecord], changedSteps: [NorthstarStepChange])
+SPIKernel.NorthstarChangeSet.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NorthstarEditOutcome | enum NorthstarEditOutcome
+SPIKernel.NorthstarEditOutcome.refused(_:) | case refused(SpiProviderError)
+SPIKernel.NorthstarEditOutcome.saved(_:_:) | case saved(NorthstarWorkspaceSnapshot, NorthstarChangeSet?)
+SPIKernel.NorthstarEditOutcome.unavailable | case unavailable
+SPIKernel.NorthstarFieldChange | enum NorthstarFieldChange<Value> where Value : Decodable, Value : Encodable, Value : Equatable, Value : Sendable
+SPIKernel.NorthstarFieldChange.cleared | case cleared
+SPIKernel.NorthstarFieldChange.set(_:) | case set(Value)
+SPIKernel.NorthstarFieldChange.unchanged | case unchanged
 SPIKernel.NorthstarIdeaAction | enum NorthstarIdeaAction
 SPIKernel.NorthstarIdeaAction.deferIdea | case deferIdea
 SPIKernel.NorthstarIdeaAction.init(rawValue:) | init?(rawValue: String)
@@ -3275,6 +3318,9 @@ SPIKernel.NorthstarRoadmapPort.activePlan() | func activePlan() -> SpiSelectionP
 SPIKernel.NorthstarRoadmapPort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String]) -> SpiSelectionPlan
 SPIKernel.NorthstarRoadmapPort.contract | static let contract: String
 SPIKernel.NorthstarRoadmapPort.defaultRange | static let defaultRange: String
+SPIKernel.NorthstarRoadmapPort.editIdea(repoPath:ideaID:action:) | func editIdea(repoPath: String? = nil, ideaID: String, action: NorthstarIdeaAction) -> NorthstarEditOutcome
+SPIKernel.NorthstarRoadmapPort.editStep(repoPath:command:) | func editStep(repoPath: String? = nil, command: StepUpsertCommand) -> NorthstarEditOutcome
+SPIKernel.NorthstarRoadmapPort.editVerification(repoPath:command:) | func editVerification(repoPath: String? = nil, command: VerifyShipCommand) -> NorthstarEditOutcome
 SPIKernel.NorthstarRoadmapPort.generateSwarmBrief(repoPath:focusTopic:horizon:) | func generateSwarmBrief(repoPath: String? = nil, focusTopic: String, horizon: NorthstarStepHorizon) -> SwarmPlanBrief
 SPIKernel.NorthstarRoadmapPort.harvestReality(repoPath:) | func harvestReality(repoPath: String? = nil) -> RealityDossierSummary
 SPIKernel.NorthstarRoadmapPort.init(container:injectedProviders:explicitProvider:range:fallback:) | init(container: SpiContainer = SpiContainer(), injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = NorthstarRoadmapPort.defaultRange, fallback: (any NorthstarRoadmapFallback)? = nil)
@@ -3284,6 +3330,26 @@ SPIKernel.NorthstarRoadmapPort.steerIdea(repoPath:ideaID:action:) | func steerId
 SPIKernel.NorthstarRoadmapPort.upsertStep(repoPath:command:) | func upsertStep(repoPath: String? = nil, command: StepUpsertCommand) -> NorthstarWorkspaceSnapshot
 SPIKernel.NorthstarRoadmapPort.validateAndSync(repoPath:dryRun:) | func validateAndSync(repoPath: String? = nil, dryRun: Bool = false) -> NorthstarSyncReceipt
 SPIKernel.NorthstarRoadmapPort.verifyAndShip(repoPath:command:) | func verifyAndShip(repoPath: String? = nil, command: VerifyShipCommand) -> NorthstarWorkspaceSnapshot
+SPIKernel.NorthstarStepChange | struct NorthstarStepChange
+SPIKernel.NorthstarStepChange.assignedWorktree | let assignedWorktree: NorthstarFieldChange<String>
+SPIKernel.NorthstarStepChange.correlatedThreadID | let correlatedThreadID: NorthstarFieldChange<String>
+SPIKernel.NorthstarStepChange.dependsOn | let dependsOn: [String]?
+SPIKernel.NorthstarStepChange.effort | let effort: Int?
+SPIKernel.NorthstarStepChange.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.NorthstarStepChange.exitCriteria | let exitCriteria: [String]?
+SPIKernel.NorthstarStepChange.horizon | let horizon: NorthstarStepHorizon?
+SPIKernel.NorthstarStepChange.humanPin | let humanPin: Bool?
+SPIKernel.NorthstarStepChange.id | let id: String
+SPIKernel.NorthstarStepChange.impact | let impact: Int?
+SPIKernel.NorthstarStepChange.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NorthstarStepChange.init(id:title:summary:tier:horizon:status:objectiveIDs:dependsOn:exitCriteria:verifiedCriteriaIndices:humanPin:impact:effort:issueNumber:assignedWorktree:correlatedThreadID:) | init(id: String, title: String? = nil, summary: String? = nil, tier: NorthstarStepTier? = nil, horizon: NorthstarStepHorizon? = nil, status: NorthstarStepStatus? = nil, objectiveIDs: [String]? = nil, dependsOn: [String]? = nil, exitCriteria: [String]? = nil, verifiedCriteriaIndices: [Int]? = nil, humanPin: Bool? = nil, impact: Int? = nil, effort: Int? = nil, issueNumber: NorthstarFieldChange<Int> = .unchanged, assignedWorktree: NorthstarFieldChange<String> = .unchanged, correlatedThreadID: NorthstarFieldChange<String> = .unchanged)
+SPIKernel.NorthstarStepChange.issueNumber | let issueNumber: NorthstarFieldChange<Int>
+SPIKernel.NorthstarStepChange.objectiveIDs | let objectiveIDs: [String]?
+SPIKernel.NorthstarStepChange.status | let status: NorthstarStepStatus?
+SPIKernel.NorthstarStepChange.summary | let summary: String?
+SPIKernel.NorthstarStepChange.tier | let tier: NorthstarStepTier?
+SPIKernel.NorthstarStepChange.title | let title: String?
+SPIKernel.NorthstarStepChange.verifiedCriteriaIndices | let verifiedCriteriaIndices: [Int]?
 SPIKernel.NorthstarStepHorizon | enum NorthstarStepHorizon
 SPIKernel.NorthstarStepHorizon.init(rawValue:) | init?(rawValue: String)
 SPIKernel.NorthstarStepHorizon.later | case later
@@ -8749,6 +8815,7 @@ WorkshopManifest.PluginDeclaration.discovery | let discovery: Discovery
 WorkshopManifest.PluginDeclaration.id | let id: String
 WorkshopManifest.PluginDeclaration.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle)
+WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:thirdPartyNotices:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle, thirdPartyNotices: String?)
 WorkshopManifest.PluginDeclaration.license | let license: String
 WorkshopManifest.PluginDeclaration.lifecycle | let lifecycle: Lifecycle
 WorkshopManifest.PluginDeclaration.migrate(from:supplement:) | static func migrate(from data: Data, supplement: PluginDeclaration) throws -> PluginDeclaration
@@ -8766,6 +8833,8 @@ WorkshopManifest.PluginDeclaration.sdk | let sdk: SDKRelease
 WorkshopManifest.PluginDeclaration.sourceRevision | let sourceRevision: String
 WorkshopManifest.PluginDeclaration.storage | let storage: [StorageSchema]
 WorkshopManifest.PluginDeclaration.summary | let summary: String
+WorkshopManifest.PluginDeclaration.thirdPartyNotices | let thirdPartyNotices: String?
+WorkshopManifest.PluginDeclaration.thirdPartyNoticesPath | static let thirdPartyNoticesPath: String
 WorkshopManifest.PluginDeclaration.validate() | func validate() throws
 WorkshopManifest.PluginDeclaration.version | let version: String
 WorkshopManifest.PluginDeclaration.workshopRange | let workshopRange: String

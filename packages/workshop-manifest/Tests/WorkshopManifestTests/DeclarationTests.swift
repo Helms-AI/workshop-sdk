@@ -323,3 +323,39 @@ extension DeclarationTests {
         #expect(throws: DeclarationError.invalidPath) { try changed.validate() }
     }
 }
+
+extension DeclarationTests {
+    private func declaring(notices path: String) throws -> PluginDeclaration {
+        try decode(fixture().replacingOccurrences(
+            of: #""license": "MIT","#, with: #""license": "MIT", "thirdPartyNotices": "\#(path)","#))
+    }
+
+    @Test func listsTheThirdPartyNotices() throws {
+        let plugin = try declaring(notices: "THIRD_PARTY_NOTICES")
+        try plugin.validate()
+        #expect(plugin.thirdPartyNotices == "THIRD_PARTY_NOTICES")
+        let encoded = try ManifestJSON.encode(plugin)
+        #expect(try ManifestJSON.decode(PluginDeclaration.self, from: encoded) == plugin)
+    }
+
+    @Test func releasesWithoutNoticesKeepTheirBytes() throws {
+        let plugin = try decode(fixture())
+        #expect(plugin.thirdPartyNotices == nil)
+        #expect(!String(decoding: try ManifestJSON.encode(plugin), as: UTF8.self).contains("thirdPartyNotices"))
+    }
+
+    @Test(arguments: ["", "NOTICE", "third_party_notices", "legal/THIRD_PARTY_NOTICES", "../THIRD_PARTY_NOTICES"])
+    func rejectsNoticesOutsideTheArchiveRoot(_ path: String) throws {
+        let plugin = try declaring(notices: path)
+        #expect(throws: DeclarationError.invalidPath) { try plugin.validate() }
+    }
+
+    @Test func noticesNeverShareAPathWithAnotherMember() throws {
+        let source = try fixture().replacingOccurrences(
+            of: #""license": "MIT","#, with: #""license": "MIT", "thirdPartyNotices": "THIRD_PARTY_NOTICES","#)
+        for path in ["third_party_notices", "THIRD_PARTY_NOTICES/schema.json"] {
+            let plugin = try decode(source.replacingOccurrences(of: "Schemas/preferences.json", with: path))
+            #expect(throws: DeclarationError.invalidPath) { try plugin.validate() }
+        }
+    }
+}

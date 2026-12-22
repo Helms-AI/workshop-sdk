@@ -291,6 +291,8 @@ public struct Lifecycle: Codable, Equatable, Sendable {
 /// Untrusted Workshop v2 declaration. Use PluginDeclaration.read(_:) for the strict wire boundary.
 public struct PluginDeclaration: Codable, Equatable, Sendable {
     public static let schemaID = "workshop-plugin@2"
+    /// The only accepted location of the licence notices, at the archive root.
+    public static let thirdPartyNoticesPath = "THIRD_PARTY_NOTICES"
 
     public let schema: String
     public let id: String
@@ -301,6 +303,8 @@ public struct PluginDeclaration: Codable, Equatable, Sendable {
     public let version: String
     public let channel: String
     public let license: String
+    /// Names the archive member that holds third-party licence notices. Releases without it keep their exact bytes.
+    public let thirdPartyNotices: String?
     public let repositoryURL: String
     public let sourceRevision: String
     public let workshopRange: String
@@ -339,6 +343,58 @@ public struct PluginDeclaration: Codable, Equatable, Sendable {
         dataUse: [DataUse],
         lifecycle: Lifecycle
     ) {
+        self.init(
+            schema: schema,
+            id: id,
+            publisherID: publisherID,
+            organizationID: organizationID,
+            name: name,
+            summary: summary,
+            version: version,
+            channel: channel,
+            license: license,
+            repositoryURL: repositoryURL,
+            sourceRevision: sourceRevision,
+            workshopRange: workshopRange,
+            sdk: sdk,
+            platforms: platforms,
+            architectures: architectures,
+            discovery: discovery,
+            contributions: contributions,
+            storage: storage,
+            resources: resources,
+            permissions: permissions,
+            dataUse: dataUse,
+            lifecycle: lifecycle,
+            thirdPartyNotices: nil
+        )
+    }
+
+    public init(
+        schema: String = Self.schemaID,
+        id: String,
+        publisherID: String,
+        organizationID: String,
+        name: String,
+        summary: String,
+        version: String,
+        channel: String,
+        license: String,
+        repositoryURL: String,
+        sourceRevision: String,
+        workshopRange: String,
+        sdk: SDKRelease,
+        platforms: [String],
+        architectures: [String],
+        discovery: Discovery,
+        contributions: Contributions,
+        storage: [StorageSchema],
+        resources: ResourceBudget,
+        permissions: [PermissionRequest],
+        dataUse: [DataUse],
+        lifecycle: Lifecycle,
+        thirdPartyNotices: String?
+    ) {
         self.schema = schema
         self.id = id
         self.publisherID = publisherID
@@ -348,6 +404,7 @@ public struct PluginDeclaration: Codable, Equatable, Sendable {
         self.version = version
         self.channel = channel
         self.license = license
+        self.thirdPartyNotices = thirdPartyNotices
         self.repositoryURL = repositoryURL
         self.sourceRevision = sourceRevision
         self.workshopRange = workshopRange
@@ -436,6 +493,10 @@ extension PluginDeclaration {
         let executables = Set(discovery.offers.compactMap(\.entrypoint))
         var paths = Set(executables.map { $0.lowercased() })
         guard paths.count == executables.count else { throw .invalidPath }
+        if let notices = thirdPartyNotices {
+            guard notices == Self.thirdPartyNoticesPath, paths.insert(notices.lowercased()).inserted
+            else { throw .invalidPath }
+        }
         for path in storage.map(\.schemaPath) + contributions.themes.map(\.path) {
             guard DeclarationRules.isSafePath(path), paths.insert(path.lowercased()).inserted
             else { throw .invalidPath }
