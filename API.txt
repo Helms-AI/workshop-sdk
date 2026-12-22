@@ -1185,6 +1185,12 @@ SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.Hashable
 SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.RawRepresentable
 SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Equatable
@@ -3998,9 +4004,16 @@ SPIKernel.SandboxConfinement.init(rawValue:) | init?(rawValue: String)
 SPIKernel.SandboxConfinement.none | case none
 SPIKernel.SandboxConfinement.unknown | case unknown
 SPIKernel.SandboxConfinement.virtualMachine | case virtualMachine
+SPIKernel.SandboxConfinement.virtualMachinePerWorkload | case virtualMachinePerWorkload
+SPIKernel.SandboxConfinementOption | struct SandboxConfinementOption
+SPIKernel.SandboxConfinementOption.confinement | let confinement: SandboxConfinement
+SPIKernel.SandboxConfinementOption.init(_:issue:) | init(_ confinement: SandboxConfinement, issue: SandboxIssue? = nil)
+SPIKernel.SandboxConfinementOption.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxConfinementOption.issue | let issue: SandboxIssue?
 SPIKernel.SandboxCreateRequest | struct SandboxCreateRequest
+SPIKernel.SandboxCreateRequest.confinement | let confinement: SandboxConfinement
 SPIKernel.SandboxCreateRequest.context | let context: SandboxRequestContext
-SPIKernel.SandboxCreateRequest.init(context:source:reviewID:lifetimeSeconds:origin:) | init(context: SandboxRequestContext, source: SandboxSource, reviewID: String? = nil, lifetimeSeconds: Int, origin: SandboxOrigin)
+SPIKernel.SandboxCreateRequest.init(context:source:confinement:reviewID:lifetimeSeconds:origin:) | init(context: SandboxRequestContext, source: SandboxSource, confinement: SandboxConfinement, reviewID: String? = nil, lifetimeSeconds: Int, origin: SandboxOrigin)
 SPIKernel.SandboxCreateRequest.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SandboxCreateRequest.lifetimeSeconds | let lifetimeSeconds: Int
 SPIKernel.SandboxCreateRequest.maximumLifetimeSeconds | static let maximumLifetimeSeconds: Int
@@ -4015,6 +4028,7 @@ SPIKernel.SandboxEndpoint.init(id:title:address:) | init(id: String, title: Stri
 SPIKernel.SandboxEndpoint.localURL | var localURL: URL? { get }
 SPIKernel.SandboxEndpoint.title | let title: String
 SPIKernel.SandboxErrorCode | enum SandboxErrorCode
+SPIKernel.SandboxErrorCode.confinementUnavailable | static let confinementUnavailable: String
 SPIKernel.SandboxErrorCode.reviewChanged | static let reviewChanged: String
 SPIKernel.SandboxErrorCode.reviewRequired | static let reviewRequired: String
 SPIKernel.SandboxEvent | struct SandboxEvent
@@ -4120,9 +4134,11 @@ SPIKernel.SandboxPermission.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SandboxPermission.init(id:kind:detail:) | init(id: String, kind: SandboxPermission.Kind, detail: String)
 SPIKernel.SandboxPermission.kind | let kind: SandboxPermission.Kind
 SPIKernel.SandboxReadiness | struct SandboxReadiness
+SPIKernel.SandboxReadiness.confinements | let confinements: [SandboxConfinementOption]
 SPIKernel.SandboxReadiness.init(from:) | init(from decoder: any Decoder) throws
-SPIKernel.SandboxReadiness.init(version:issues:) | init(version: String?, issues: [SandboxIssue] = [])
+SPIKernel.SandboxReadiness.init(version:confinements:issues:) | init(version: String?, confinements: [SandboxConfinementOption], issues: [SandboxIssue] = [])
 SPIKernel.SandboxReadiness.isReady | var isReady: Bool { get }
+SPIKernel.SandboxReadiness.issue(for:) | func issue(for confinement: SandboxConfinement) -> SandboxIssue?
 SPIKernel.SandboxReadiness.issues | let issues: [SandboxIssue]
 SPIKernel.SandboxReadiness.version | let version: String?
 SPIKernel.SandboxRequestContext | struct SandboxRequestContext
@@ -4131,8 +4147,9 @@ SPIKernel.SandboxRequestContext.init(requestID:scope:) | init(requestID: String,
 SPIKernel.SandboxRequestContext.requestID | let requestID: String
 SPIKernel.SandboxRequestContext.scope | let scope: SandboxScope
 SPIKernel.SandboxReview | struct SandboxReview
+SPIKernel.SandboxReview.confinement | let confinement: SandboxConfinement
 SPIKernel.SandboxReview.init(from:) | init(from decoder: any Decoder) throws
-SPIKernel.SandboxReview.init(reviewID:isApproved:permissions:) | init(reviewID: String, isApproved: Bool, permissions: [SandboxPermission])
+SPIKernel.SandboxReview.init(reviewID:isApproved:confinement:permissions:) | init(reviewID: String, isApproved: Bool, confinement: SandboxConfinement, permissions: [SandboxPermission])
 SPIKernel.SandboxReview.isApproved | let isApproved: Bool
 SPIKernel.SandboxReview.permissions | let permissions: [SandboxPermission]
 SPIKernel.SandboxReview.reviewID | let reviewID: String
@@ -4157,7 +4174,7 @@ SPIKernel.SandboxRuntimePort.installedProviders | var installedProviders: [SpiPr
 SPIKernel.SandboxRuntimePort.list(_:) | func list(_ context: SandboxRequestContext) -> [SandboxListing]
 SPIKernel.SandboxRuntimePort.provider | var provider: SpiProviderDescriptor? { get }
 SPIKernel.SandboxRuntimePort.readiness(_:) | func readiness(_ context: SandboxRequestContext) throws -> SandboxReadiness
-SPIKernel.SandboxRuntimePort.review(_:_:) | func review(_ source: SandboxSource, _ context: SandboxRequestContext) throws -> SandboxReview
+SPIKernel.SandboxRuntimePort.review(_:_:_:) | func review(_ source: SandboxSource, _ confinement: SandboxConfinement, _ context: SandboxRequestContext) throws -> SandboxReview
 SPIKernel.SandboxRuntimePort.supports(_:providerID:) | func supports(_ operation: SandboxRuntimePort.Operation, providerID: String) -> Bool
 SPIKernel.SandboxRuntimePort.sweep(providerID:_:_:) | func sweep(providerID: String, _ mode: SandboxSweepMode, _ context: SandboxRequestContext) throws -> SandboxSweepResult
 SPIKernel.SandboxScene | struct SandboxScene

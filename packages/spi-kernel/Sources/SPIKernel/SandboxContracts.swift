@@ -51,7 +51,10 @@ public enum SandboxConfinement: String, SandboxOpenValue, CaseIterable {
     /// Programs run as the signed-in person.
     case none
     case container
+    /// One virtual machine for the whole sandbox. Its workloads share a kernel.
     case virtualMachine
+    /// Each workload has its own virtual machine.
+    case virtualMachinePerWorkload
     case unknown
 }
 
@@ -113,6 +116,8 @@ public enum SandboxErrorCode {
     public static let reviewRequired = "REVIEW_REQUIRED"
     /// The project changed after the review named in the request.
     public static let reviewChanged = "REVIEW_CHANGED"
+    /// The requested confinement cannot be used. A provider returns this and never substitutes another.
+    public static let confinementUnavailable = "CONFINEMENT_UNAVAILABLE"
 }
 
 /// A stable code to act on and a sentence to show.
