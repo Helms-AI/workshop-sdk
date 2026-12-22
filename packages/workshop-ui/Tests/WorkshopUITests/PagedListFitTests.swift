@@ -152,4 +152,30 @@ struct PagedListFitTests {
         model.tall = false
         try Self.expectFilled(Self.inspect(window), total: 30, tallest: 40, spacing: 8)
     }
+
+    @MainActor
+    private final class Record {
+        var appeared: Set<Int> = []
+        var stayed: Set<Int> = []
+    }
+
+    /// The first guess creates every row. Only the rows that remain count as read.
+    @Test func rowsMovedToALaterPageDoNotCountAsRead() async throws {
+        let record = Record()
+        let window = Self.window(
+            ResponsivePagedList(items: (1...8).map { Row(id: $0, height: 40) }, estimatedRowHeight: 5) { row in
+                Self.label(row)
+                    .onAppear { record.appeared.insert(row.id) }
+                    .onStayedOnScreen { record.stayed.insert(row.id) }
+            },
+            width: 400,
+            height: 220
+        )
+        defer { window.close() }
+        let shown = try Self.inspect(window).rows.count
+        try await Task.sleep(for: .milliseconds(900))
+        #expect(record.appeared.count == 8)
+        #expect(shown < 8)
+        #expect(record.stayed == Set(1...shown))
+    }
 }
