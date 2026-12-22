@@ -49,11 +49,12 @@ public struct SandboxScene: Codable, Equatable, Hashable, Sendable {
         public let confinement: SandboxConfinement
         public let parts: [Part]
         public let links: [Link]
+        public let issue: SandboxIssue?
         public var id: Key { key }
 
         public init(
             key: Key, name: String, branch: String? = nil, state: SandboxState, confinement: SandboxConfinement, parts: [Part],
-            links: [Link]
+            links: [Link], issue: SandboxIssue? = nil
         ) {
             self.key = key
             self.name = name
@@ -62,6 +63,7 @@ public struct SandboxScene: Codable, Equatable, Hashable, Sendable {
             self.confinement = confinement
             self.parts = parts
             self.links = links
+            self.issue = issue
         }
     }
 
@@ -116,7 +118,8 @@ extension SandboxScene.Machine {
                     hasLocalLink: workload.endpoints.contains { $0.localURL != nil }
                 )
             },
-            links: links
+            links: links,
+            issue: machine.issue
         )
     }
 }

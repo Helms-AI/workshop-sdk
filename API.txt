@@ -4201,7 +4201,8 @@ SPIKernel.SandboxScene.Machine.confinement | let confinement: SandboxConfinement
 SPIKernel.SandboxScene.Machine.id | var id: SandboxScene.Key { get }
 SPIKernel.SandboxScene.Machine.init(_:) | init(_ machine: SandboxMachine)
 SPIKernel.SandboxScene.Machine.init(from:) | init(from decoder: any Decoder) throws
-SPIKernel.SandboxScene.Machine.init(key:name:branch:state:confinement:parts:links:) | init(key: SandboxScene.Key, name: String, branch: String? = nil, state: SandboxState, confinement: SandboxConfinement, parts: [SandboxScene.Part], links: [SandboxScene.Link])
+SPIKernel.SandboxScene.Machine.init(key:name:branch:state:confinement:parts:links:issue:) | init(key: SandboxScene.Key, name: String, branch: String? = nil, state: SandboxState, confinement: SandboxConfinement, parts: [SandboxScene.Part], links: [SandboxScene.Link], issue: SandboxIssue? = nil)
+SPIKernel.SandboxScene.Machine.issue | let issue: SandboxIssue?
 SPIKernel.SandboxScene.Machine.key | let key: SandboxScene.Key
 SPIKernel.SandboxScene.Machine.links | let links: [SandboxScene.Link]
 SPIKernel.SandboxScene.Machine.name | let name: String

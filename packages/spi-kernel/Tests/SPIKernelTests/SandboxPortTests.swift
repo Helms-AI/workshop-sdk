@@ -534,6 +534,18 @@ struct SandboxSceneTests {
         #expect(SandboxScene(machines: [pair()]).groups[0].machines[0].branch == nil)
     }
 
+    /// A view says what went wrong without asking the provider again.
+    @Test func aSceneCarriesTheProblem() {
+        let issue = SandboxIssue(code: "CLEANUP_PENDING", message: "Its storage could not be removed.")
+        let troubled = SandboxMachine(
+            id: "run-1", generation: 1, providerID: "test.sandbox", name: "Field Notes", scope: scope,
+            confinement: .virtualMachine, outboundNetwork: .denied, state: .cleanupPending, workloads: [],
+            startedAtMilliseconds: 1, issue: issue
+        )
+        #expect(SandboxScene.Machine(troubled).issue == issue)
+        #expect(SandboxScene.Machine(pair()).issue == nil)
+    }
+
     @Test func linksJoinOnlyWorkloadsThatExist() {
         let links = SandboxScene(machines: [pair()]).groups[0].machines[0].links
         #expect(links == [SandboxScene.Link(from: "web", to: "db")])
