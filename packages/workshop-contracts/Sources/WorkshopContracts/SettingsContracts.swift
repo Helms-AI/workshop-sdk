@@ -9,6 +9,8 @@ public enum SettingsScopeID: String, Codable, CaseIterable, Sendable {
 public enum SettingsSectionID: String, Codable, CaseIterable, Identifiable, Sendable {
     case accounts, pool, installers, projects, assistant, voice, companion, typography, notifications
     case general, developer, automation, routing, collaboration, repositories
+    /// Pages that turned-on plugins add. The host lists them by plugin ID.
+    case plugins
 
     public var id: String { rawValue }
 }

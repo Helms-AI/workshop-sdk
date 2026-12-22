@@ -9,7 +9,7 @@ The SwiftPM identity is `workshop-sdk`. Each library has the same module and pro
 | SPIKernel | Version selection, wire types and injected ports | None |
 | WorkshopContracts | Requests, replies, contributions and immutable inspection values | WorkshopTheme |
 | WorkshopUI | SwiftUI primitives, composition, streaming and docking layouts | UIBase, WorkshopTheme |
-| WorkshopPanels | Views for declarative panels and search | UIBase, WorkshopTheme, WorkshopUI, WorkshopContracts |
+| WorkshopPanels | Views for declarative panels and search, and the native view contract for plugins that ship inside Workshop | UIBase, WorkshopTheme, WorkshopUI, WorkshopContracts |
 | WorkshopKit | Panel builders, typed publications, draft validation and command data | WorkshopContracts, WorkshopTheme |
 | WorkshopManifest | Offline v2 declaration, discovery and release inspection | None |
 | WorkshopMCP | In-memory JSON-RPC authoring sessions | None |
@@ -20,6 +20,12 @@ The [release definition](../release.json) is the machine-readable dependency inv
 ## Start with a panel
 
 [PanelExample](../Examples/Sources/PanelExample/main.swift) builds a section, encodes and decodes it, then checks a slot. Assign unique IDs within one document and increment the revision when its content changes. Check `PluginPanel.valid` and `accepts(_:)` before processing an event. Keep state in your own provider. Consumers receive a document, never a native callback.
+
+## Add native views to Workshop
+
+`PluginSurfaces` lets a plugin supply a main view, a dock panel and a Settings page that share one lifetime. A bundle names a class that conforms to `PluginSurfacesEntry` as its principal class. The host passes a `PluginSurfaceHost`, which can bring the main view forward, move it into a window and ask to open a link. It grants no permission.
+
+Workshop loads only bundles that ship inside the app and are signed with it. Every other plugin contributes a declarative panel and runs outside the app. Link such a bundle against the app, so both use the same copy of the SDK.
 
 ## Publish a contract
 
