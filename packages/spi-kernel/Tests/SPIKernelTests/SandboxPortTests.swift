@@ -167,6 +167,48 @@ struct SandboxRuntimePortTests {
         #expect(try port.sweep(providerID: "test.sandbox", .apply, context).items.map(\.isRemoved) == [true])
     }
 
+    @Test func readinessNamesWhatToFix() throws {
+        let port = runtimePort(handlers: ["readiness": { _, params in
+            #expect(try params["context"]?.decode(SandboxRequestContext.self) == context)
+            return try .fromEncodable(SandboxReadiness(
+                version: "1.0.0", issues: [SandboxIssue(code: "ENGINE_STOPPED", message: "Start Docker Desktop.")]
+            ))
+        }])
+        let readiness = try port.readiness(context)
+        #expect(!readiness.isReady)
+        #expect(readiness.issues.map(\.code) == ["ENGINE_STOPPED"])
+        #expect(SandboxReadiness(version: nil).isReady)
+    }
+
+    @Test(arguments: [SandboxSource.project(profile: "web"), .project(profile: nil), .template(id: "blank")])
+    func reviewDescribesExactlyTheRequestedSource(source: SandboxSource) throws {
+        let port = runtimePort(handlers: ["review": { _, params in
+            let sent = try params["source"]?.decode(SandboxSource.self)
+            #expect(sent == source)
+            return .object([
+                "reviewID": .string("review-1"), "isApproved": .bool(false),
+                "permissions": .array([
+                    .object(["id": .string("net"), "kind": .string("outboundNetwork"), "detail": .string("Connect to the internet")]),
+                    .object(["id": .string("new"), "kind": .string("teleport"), "detail": .string("Something newer")]),
+                ]),
+            ])
+        }])
+        let review = try port.review(source, context)
+        #expect(!review.isApproved)
+        // A permission this version does not know still appears, so nobody approves it unseen.
+        #expect(review.permissions.map(\.kind) == [.outboundNetwork, .unknown])
+        #expect(review.permissions == [
+            SandboxPermission(id: "net", kind: .outboundNetwork, detail: "Connect to the internet"),
+            SandboxPermission(id: "new", kind: .unknown, detail: "Something newer"),
+        ])
+    }
+
+    @Test func anUnexpectedFailureStillExplainsItself() {
+        let port = runtimePort(handlers: ["list": { _, _ in throw CocoaError(.fileNoSuchFile) }])
+        #expect(port.installedProviders.map(\.id) == ["test.sandbox"])
+        #expect(port.list(context).first?.issue?.code == "PROVIDER_ERROR")
+    }
+
     // MARK: Several providers
 
     private func twoProviders(
@@ -295,6 +337,7 @@ struct SandboxFeedTests {
         #expect(feed.apply(SandboxEvent(sequence: 6, change: .machine(machine("run-2")))) == .machines)
         #expect(feed.apply(SandboxEvent(sequence: 7, change: .removed(id: "run-1", generation: 1))) == .machines)
         #expect(feed.machines.map(\.id) == ["run-2"])
+        #expect(feed.apply(SandboxEvent(sequence: 8, change: .removed(id: "run-1", generation: 1))) == .unchanged)
     }
 
     @Test func anIdenticalMachineIsNotAChange() {
@@ -360,6 +403,15 @@ struct SandboxFeedTests {
         #expect(feed.apply(SandboxEvent(sequence: 1, change: .snapshot([machine()]))) == .machines)
     }
 
+    @Test func aSnapshotKeepsUsageOnlyForTheSameGeneration() {
+        var feed = feed([machine(), machine("run-2")])
+        let usage = SandboxUsage(memoryBytes: 9)
+        _ = feed.apply(SandboxEvent(sequence: 6, change: .usage(id: "run-1", generation: 1, usage)))
+        _ = feed.apply(SandboxEvent(sequence: 7, change: .usage(id: "run-2", generation: 1, usage)))
+        #expect(feed.apply(SandboxEvent(sequence: 1, change: .snapshot([machine(), machine("run-2", generation: 2)]))) == .machines)
+        #expect(feed.usage == ["run-1": usage])
+    }
+
     @Test func unmeasuredUsageStaysUnknown() throws {
         let usage = try JSONDecoder().decode(SandboxUsage.self, from: Data(#"{"memoryBytes":0}"#.utf8))
         #expect(usage.memoryBytes == 0)
@@ -414,6 +466,18 @@ struct SandboxSceneTests {
     @Test func timeLeftDoesNotChangeTheScene() {
         #expect(SandboxScene(machines: [machine()]) == SandboxScene(machines: [machine(expiresAt: 9_999_999)]))
         #expect(SandboxScene(machines: [machine()]) != SandboxScene(machines: [machine(state: .failed)]))
+    }
+
+    /// A list identifies rows by `id`, so machines from two providers must not collide there either.
+    @Test func groupsAndMachinesHaveStableIdentities() {
+        let scene = SandboxScene(groups: [SandboxScene.Group(projectID: "field-notes", machines: [
+            SandboxScene.Machine(machine()), SandboxScene.Machine(machine(providerID: "other")),
+        ])])
+        #expect(scene.groups.map(\.id) == ["field-notes"])
+        #expect(scene.groups[0].machines.map(\.id) == [
+            SandboxScene.Key(providerID: "test.sandbox", machineID: "run-1"), SandboxScene.Key(providerID: "other", machineID: "run-1"),
+        ])
+        #expect(scene.groups[0].machines[0].parts[0].hasLocalLink)
     }
 
     @Test func aSceneSurvivesTheWire() throws {
