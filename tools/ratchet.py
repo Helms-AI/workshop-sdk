@@ -95,6 +95,20 @@ def counts(report: Path, delta: dict[str, set[int]]) -> tuple[dict[str, Count], 
             raise ValueError(f"missing function instrumentation: {name}")
     return measured, modified
 
+def uncovered(report: Path) -> list[str]:
+    """Name each production function that no test reached, so that a changed total can be traced."""
+    hits: dict[tuple[str, int, int, int, int], bool] = {}
+    for group in json.loads(report.read_text())["data"]:
+        for fn in group["functions"]:
+            if not fn["filenames"]:
+                continue
+            name = str(Path(fn["filenames"][0]).relative_to(Path.cwd()))
+            if "/Sources/" in name:
+                first, column, last, end = fn["regions"][0][:4]
+                key = (name, first, column, last, end)
+                hits[key] = hits.get(key, False) or fn["count"] > 0
+    return [f"{name}:{first}-{last}" for (name, first, _, last, _), hit in sorted(hits.items()) if not hit]
+
 def enforce_patch(metric: str, patch: Count) -> None:
     policy = json.loads(POLICY.read_text())
     if patch.ratio is not None and patch.ratio < Fraction(policy["diffPercent"], 100):
@@ -135,6 +149,7 @@ def gate(report: Path, diff: Path, destination: Path) -> None:
             errors.append(str(error))
         baseline[key] = asdict(value)
     if errors:
+        print("Functions that no test reached:", *uncovered(report), sep="\n  ")
         raise ValueError("; ".join(errors))
     destination.write_text(json.dumps(config, indent=2) + "\n")
 
