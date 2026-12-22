@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from tools import ratchet
 from fractions import Fraction
 
@@ -26,6 +29,16 @@ class CoverageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ratchet.enforce_patch("functions", ratchet.Count(8999,10000))
         ratchet.enforce_patch("lines", ratchet.Count(9,10))
+
+    def test_names_functions_that_no_test_reaches(self) -> None:
+        def record(count: int, start: int, file: str = "packages/a/Sources/A/F.swift") -> dict[str, object]:
+            return {"count": count, "filenames": [str(Path.cwd() / file)], "regions": [[start, 5, start + 5, 6, count, 0, 0, 0]]}
+        # A generic function has one record per use. One hit covers it.
+        functions = [record(0, 10), record(0, 20), record(3, 20), record(1, 30), record(0, 40, "packages/a/Tests/T.swift")]
+        with tempfile.TemporaryDirectory() as folder:
+            report = Path(folder) / "all.json"
+            report.write_text(json.dumps({"data": [{"functions": functions}]}))
+            self.assertEqual(ratchet.uncovered(report), ["packages/a/Sources/A/F.swift:10-15"])
 
     def test_tag_never_lowers_baseline(self) -> None:
         with self.assertRaises(ValueError):
