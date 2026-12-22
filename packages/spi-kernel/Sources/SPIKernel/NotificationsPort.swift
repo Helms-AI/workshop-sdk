@@ -73,6 +73,8 @@ public struct NotificationRequest: Codable, Sendable, Equatable, Hashable, Ident
     public let actions: [NotificationAction]
     public let progress: Double?
     public let createdAt: Date
+    /// Set when the person is needed. Nil keeps the notification an ordinary toast.
+    public internal(set) var attention: NotificationAttention?
 
     public init(
         id: String = UUID().uuidString,
@@ -122,7 +124,7 @@ public struct NotificationRequest: Codable, Sendable, Equatable, Hashable, Ident
         let safeProgress: Double? = nil
         if progress != nil { reasons.append("progress restricted to internal seam") }
 
-        let cleaned = NotificationRequest(
+        var cleaned = NotificationRequest(
             id: id,
             dedupeKey: dedupeKey.map { "ext:\(scope.sourceLabel):\($0)" },
             scope: scope,
@@ -137,6 +139,13 @@ public struct NotificationRequest: Codable, Sendable, Equatable, Hashable, Ident
             progress: safeProgress,
             createdAt: createdAt
         )
+        if let attention {
+            if attention.hasUsableCorrelationID {
+                cleaned.attention = attention
+            } else {
+                reasons.append("attention needs a correlation ID of 1 to \(NotificationAttention.correlationIDByteLimit) bytes")
+            }
+        }
         return (cleaned, reasons)
     }
 }
@@ -183,6 +192,8 @@ public protocol NotificationDestinationProvider: Sendable {
     var descriptor: NotificationDestinationDescriptor { get }
     func isAvailable() async -> Bool
     func present(_ request: NotificationRequest) async -> Bool
+    /// Removes a resolved attention request that `scope` posted.
+    func withdraw(correlationID: String, from scope: NotificationCallerScope) async -> Bool
 }
 
 /// Pluggable Harness SPI provider contract for `ade/notifications@1`.
@@ -192,6 +203,8 @@ public protocol NotificationProvider: Sendable {
     func deliver(_ request: NotificationRequest) async -> NotificationReceipt
     func dismiss(id: String, by scope: NotificationCallerScope) async -> Bool
     func clearAll(by scope: NotificationCallerScope) async -> Bool
+    /// Withdraws an attention request. Only the scope that posted it may do so.
+    func withdraw(correlationID: String, by scope: NotificationCallerScope) async -> Bool
 }
 
 /// Priority-ordered, hot-swappable Harness SPI consumer port for `ade/notifications@1`
@@ -235,6 +248,10 @@ public actor NotificationsPort {
 
     public func dismiss(id: String, by scope: NotificationCallerScope) async -> Bool {
         await providers.first?.dismiss(id: id, by: scope) ?? false
+    }
+
+    public func withdraw(correlationID: String, by scope: NotificationCallerScope) async -> Bool {
+        await providers.first?.withdraw(correlationID: correlationID, by: scope) ?? false
     }
 
     public func clearAll(by scope: NotificationCallerScope) async -> Bool {

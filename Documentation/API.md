@@ -73,3 +73,7 @@ swift run workshop-manifest resolve "$fixtures/valid.json" "$fixtures/catalog.js
 ```
 
 The CLI accepts only caller-supplied inputs. The signing command accepts a temporary seed through standard input and writes a fresh output directory. It never enrolls a publisher. Provide the verification trust snapshot independently from the release being checked. The plugin's signed `release.json` and this SDK repository's build definition have different purposes.
+
+## Ask for the person's attention
+
+Call `requestingAttention(_:)` on a `NotificationRequest` when a question, an approval, a finished task or a failure needs the person. The kind decides the urgency. Give each request a correlation ID of 1 to 128 bytes that is unique within your plugin, and a `NotificationTarget` that names the surface to open. Post the same ID again to replace the request. Call `NotificationsPort.withdraw(correlationID:by:)` once it is resolved, so that a stale notification disappears. The host must check the caller's identity, because a scope is only a claim. Requests without attention behave as before. [Attention tests](../packages/spi-kernel/Tests/SPIKernelTests/NotificationAttentionTests.swift) cover the plugin seam, ownership and older implementations.
