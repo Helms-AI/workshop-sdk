@@ -8319,6 +8319,7 @@ WorkshopContracts.SettingsSectionID.id | var id: String { get }
 WorkshopContracts.SettingsSectionID.init(rawValue:) | init?(rawValue: String)
 WorkshopContracts.SettingsSectionID.installers | case installers
 WorkshopContracts.SettingsSectionID.notifications | case notifications
+WorkshopContracts.SettingsSectionID.plugins | case plugins
 WorkshopContracts.SettingsSectionID.pool | case pool
 WorkshopContracts.SettingsSectionID.projects | case projects
 WorkshopContracts.SettingsSectionID.repositories | case repositories
@@ -9534,12 +9535,53 @@ WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.Sendable
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.SendableMetatype
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo SwiftUI.View
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo UIBase.InspectableComponent
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Equatable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Hashable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.RawRepresentable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Sendable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.SendableMetatype
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.mode : WorkshopPanels.PluginSurfaceMode requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.open(Foundation.URL) -> () requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.popOutStage() -> () requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.showStage() -> () requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.Equatable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.Hashable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.RawRepresentable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.Sendable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.SendableMetatype
+WorkshopPanels | WorkshopPanels.PluginSurfaces.dock(SwiftUI.Binding<UIBase.DockablePanelState>) -> SwiftUI.AnyView? requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.dockPolicy : UIBase.DockablePanelPolicy? requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.retire() -> () requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.settings : SwiftUI.AnyView? requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.stage(in: WorkshopPanels.PluginStagePlacement) -> SwiftUI.AnyView requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
 WorkshopPanels.PanelLeaf | @MainActor struct PanelLeaf
 WorkshopPanels.PanelLeaf.componentBody | @MainActor var componentBody: some View { get }
 WorkshopPanels.PanelLeaf.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
 WorkshopPanels.PanelLeaf.init(_:send:) | @MainActor init(_ content: PluginPanel.Content, send: @escaping (PluginPanel.Input) -> Void)
 WorkshopPanels.PluginPanel.Light.state | var state: StatusLightState { get }
 WorkshopPanels.PluginPanel.Tone.color(in:) | func color(in theme: ThemeTokens) -> ThemeColor
+WorkshopPanels.PluginStagePlacement | enum PluginStagePlacement
+WorkshopPanels.PluginStagePlacement.init(rawValue:) | init?(rawValue: String)
+WorkshopPanels.PluginStagePlacement.window | case window
+WorkshopPanels.PluginStagePlacement.workbench | case workbench
+WorkshopPanels.PluginSurfaceHost | @MainActor protocol PluginSurfaceHost : AnyObject
+WorkshopPanels.PluginSurfaceHost.mode | @MainActor var mode: PluginSurfaceMode { get }
+WorkshopPanels.PluginSurfaceHost.open(_:) | @MainActor func open(_ link: URL)
+WorkshopPanels.PluginSurfaceHost.popOutStage() | @MainActor func popOutStage()
+WorkshopPanels.PluginSurfaceHost.showStage() | @MainActor func showStage()
+WorkshopPanels.PluginSurfaceMode | enum PluginSurfaceMode
+WorkshopPanels.PluginSurfaceMode.demo | case demo
+WorkshopPanels.PluginSurfaceMode.init(rawValue:) | init?(rawValue: String)
+WorkshopPanels.PluginSurfaceMode.live | case live
+WorkshopPanels.PluginSurfaces | @MainActor protocol PluginSurfaces : AnyObject
+WorkshopPanels.PluginSurfaces.dock(_:) | @MainActor func dock(_ state: Binding<DockablePanelState>) -> AnyView?
+WorkshopPanels.PluginSurfaces.dockPolicy | @MainActor var dockPolicy: DockablePanelPolicy? { get }
+WorkshopPanels.PluginSurfaces.retire() | @MainActor func retire()
+WorkshopPanels.PluginSurfaces.settings | @MainActor var settings: AnyView? { get }
+WorkshopPanels.PluginSurfaces.stage(in:) | @MainActor func stage(in placement: PluginStagePlacement) -> AnyView
+WorkshopPanels.PluginSurfacesEntry | @MainActor protocol PluginSurfacesEntry : AnyObject
+WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host:) | @MainActor static func makeSurfaces(host: any PluginSurfaceHost) -> any PluginSurfaces
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Decodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Encodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Equatable

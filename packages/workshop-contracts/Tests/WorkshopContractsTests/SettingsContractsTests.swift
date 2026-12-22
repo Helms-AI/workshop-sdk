@@ -15,7 +15,7 @@ struct SettingsContractsTests {
         let raw = SettingsSectionID.allCases.map(\.rawValue)
         #expect(raw == [
             "accounts", "pool", "installers", "projects", "assistant", "voice", "companion", "typography",
-            "notifications", "general", "developer", "automation", "routing", "collaboration", "repositories"
+            "notifications", "general", "developer", "automation", "routing", "collaboration", "repositories", "plugins"
         ])
         #expect(Set(raw).count == raw.count)
         #expect(SettingsSectionID(rawValue: "installers") == .installers)
