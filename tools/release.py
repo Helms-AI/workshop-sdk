@@ -64,6 +64,8 @@ class Release:
     swift: str
     macOS: int
     modules: list[Module]
+    # One dynamic library for a host and the plugins it loads, so both use the same copy of these modules.
+    sharedModules: list[str]
 
     @property
     def archive(self) -> str:
@@ -94,6 +96,10 @@ class Release:
             ):
                 raise ValueError("invalid executable product")
             ready.add(module.name)
+        shared = set(self.sharedModules)
+        if (not shared or len(shared) != len(self.sharedModules) or not ready.issuperset(shared)
+                or any(not shared.issuperset(m.dependencies) for m in self.modules if m.name in shared)):
+            raise ValueError("the shared library needs known modules and everything they depend on")
 
     @staticmethod
     def check(files: dict[Path, str]) -> None:
@@ -111,7 +117,8 @@ class Release:
         return change
 
     def manifest(self) -> str:
-        products: list[str] = []
+        shared = json.dumps(self.sharedModules)
+        products = [f'        .library(name: "WorkshopSDK", type: .dynamic, targets: {shared}),']
         targets: list[str] = []
         for module in self.modules:
             name = module.name

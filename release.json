@@ -1,5 +1,5 @@
 {
-  "version": "0.10.9",
+  "version": "0.10.21",
   "abiEpoch": 2,
   "swift": "6.0",
   "macOS": 14,
@@ -14,5 +14,9 @@
     {"name":"WorkshopMCP","package":"workshop-kit","dependencies":[]},
     {"name":"WorkshopManifest","package":"workshop-manifest","dependencies":[],"fixtures":true,"executable":"workshop-manifest","cli":"ManifestCLI"},
     {"name":"WorkshopBindings","package":"workshop-bindings","dependencies":["WorkshopManifest","WorkshopContracts"],"fixtures":true}
+  ],
+  "sharedModules": [
+    "UIBase", "WorkshopTheme", "SPIKernel", "WorkshopContracts", "WorkshopUI",
+    "WorkshopPanels", "WorkshopKit", "WorkshopManifest", "WorkshopBindings"
   ]
 }

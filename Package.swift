@@ -6,6 +6,7 @@ let package = Package(
     name: "WorkshopSDK",
     platforms: [.macOS(.v14)],
     products: [
+        .library(name: "WorkshopSDK", type: .dynamic, targets: ["UIBase", "WorkshopTheme", "SPIKernel", "WorkshopContracts", "WorkshopUI", "WorkshopPanels", "WorkshopKit", "WorkshopManifest", "WorkshopBindings"]),
         .library(name: "UIBase", targets: ["UIBase"]),
         .library(name: "WorkshopTheme", targets: ["WorkshopTheme"]),
         .library(name: "SPIKernel", targets: ["SPIKernel"]),

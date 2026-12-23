@@ -63,6 +63,7 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
     private let isInvalid: Bool
     @Binding private var selection: Value
     @Environment(\.workshopTheme) private var theme
+    @Environment(\.selectMenuPresenter) private var menuPresenter
     @State private var isHovered = false
     @State private var menuTrigger = 0
     @FocusState private var isFocused: Bool
@@ -102,6 +103,7 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
             menuTrigger &+= 1
         } label: {
             SelectFace(title: title, isHovered: isHovered, isFocused: isFocused)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .focused($isFocused)
@@ -109,7 +111,8 @@ public struct Select<Value: Hashable & Sendable>: InspectableComponent {
             SelectMenuAnchor(
                 trigger: menuTrigger,
                 options: options,
-                selection: $selection
+                selection: $selection,
+                customPresenter: menuPresenter
             )
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -204,6 +207,20 @@ struct SelectChrome: ViewModifier {
     }
 }
 
+/// Shows a built menu in place of the system pop-up, so a test can observe a ``Select`` without tracking a real menu.
+typealias SelectMenuPresenter = @MainActor (NSMenu, NSMenuItem?, NSView) -> Void
+
+private struct SelectMenuPresenterKey: EnvironmentKey {
+    static let defaultValue: SelectMenuPresenter? = nil
+}
+
+extension EnvironmentValues {
+    var selectMenuPresenter: SelectMenuPresenter? {
+        get { self[SelectMenuPresenterKey.self] }
+        set { self[SelectMenuPresenterKey.self] = newValue }
+    }
+}
+
 /// Anchors an AppKit pop-up menu beneath ``Select`` without allowing `NSPopUpButton` to replace ``SelectFace``.
 @available(macOS 14, *)
 @MainActor
@@ -211,8 +228,9 @@ struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
     let trigger: Int
     let options: [SelectOption<Value>]
     var selection: Binding<Value>
-    var customPresenter: (@MainActor (NSMenu, NSMenuItem?, NSView) -> Void)?
+    var customPresenter: SelectMenuPresenter?
 
+    @MainActor
     final class Coordinator: NSObject {
         var lastTrigger: Int
         var options: [SelectOption<Value>]
@@ -276,7 +294,21 @@ struct SelectMenuAnchor<Value: Hashable & Sendable>: NSViewRepresentable {
         guard coordinator.lastTrigger != trigger else { return }
         coordinator.lastTrigger = trigger
         guard nsView.window != nil, !options.isEmpty else { return }
-        let built = coordinator.buildMenu(currentValue: selection.wrappedValue, minimumWidth: nsView.bounds.width)
+        // A menu tracks in a nested run loop until it closes. Opening it inside a view update would hold that update
+        // open and leave the field dead to later clicks, so it opens on the next run loop pass.
+        RunLoop.main.perform(inModes: [.common]) {
+            MainActor.assumeIsolated {
+                present(on: nsView, coordinator: coordinator)
+            }
+        }
+    }
+
+    private func present(on nsView: NSView, coordinator: Coordinator) {
+        guard nsView.window != nil else { return }
+        let built = coordinator.buildMenu(
+            currentValue: coordinator.selection.wrappedValue,
+            minimumWidth: nsView.bounds.width
+        )
         if let customPresenter {
             customPresenter(built.menu, built.selectedItem, nsView)
         } else {

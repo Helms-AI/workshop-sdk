@@ -857,6 +857,25 @@ SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.Equatable
 SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.Hashable
 SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.Sendable
 SPIKernel | SPIKernel.LocalStorageConfiguration conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarActor conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarChangeSet conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarEditOutcome conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarEditOutcome conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarEditOutcome conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarFieldChange conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarFieldChange conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarFieldChange conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NorthstarIdeaAction conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.NorthstarIdeaAction conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NorthstarIdeaAction conformsTo Swift.Encodable
@@ -883,6 +902,12 @@ SPIKernel | SPIKernel.NorthstarRoadmapFallback.validateAndSync(repoPath: Swift.S
 SPIKernel | SPIKernel.NorthstarRoadmapFallback.verifyAndShip(repoPath: Swift.String?, command: SPIKernel.VerifyShipCommand) -> SPIKernel.NorthstarWorkspaceSnapshot requirementOf SPIKernel.NorthstarRoadmapFallback
 SPIKernel | SPIKernel.NorthstarRoadmapPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.NorthstarRoadmapPort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NorthstarStepChange conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NorthstarStepHorizon conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.NorthstarStepHorizon conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NorthstarStepHorizon conformsTo Swift.Encodable
@@ -931,6 +956,20 @@ SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.Hashable
 SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.RawRepresentable
 SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.Sendable
 SPIKernel | SPIKernel.NotificationAction.Style conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NotificationAttention conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NotificationAttentionKind conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NotificationCallerScope conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationCallerScope conformsTo Swift.Encodable
 SPIKernel | SPIKernel.NotificationCallerScope conformsTo Swift.Equatable
@@ -949,6 +988,7 @@ SPIKernel | SPIKernel.NotificationDestinationProvider conformsTo Swift.SendableM
 SPIKernel | SPIKernel.NotificationDestinationProvider.descriptor : SPIKernel.NotificationDestinationDescriptor requirementOf SPIKernel.NotificationDestinationProvider
 SPIKernel | SPIKernel.NotificationDestinationProvider.isAvailable() async -> Swift.Bool requirementOf SPIKernel.NotificationDestinationProvider
 SPIKernel | SPIKernel.NotificationDestinationProvider.present(SPIKernel.NotificationRequest) async -> Swift.Bool requirementOf SPIKernel.NotificationDestinationProvider
+SPIKernel | SPIKernel.NotificationDestinationProvider.withdraw(correlationID: Swift.String, from: SPIKernel.NotificationCallerScope) async -> Swift.Bool requirementOf SPIKernel.NotificationDestinationProvider
 SPIKernel | SPIKernel.NotificationPriority conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationPriority conformsTo Swift.Encodable
 SPIKernel | SPIKernel.NotificationPriority conformsTo Swift.Equatable
@@ -963,6 +1003,7 @@ SPIKernel | SPIKernel.NotificationProvider.deliver(SPIKernel.NotificationRequest
 SPIKernel | SPIKernel.NotificationProvider.dismiss(id: Swift.String, by: SPIKernel.NotificationCallerScope) async -> Swift.Bool requirementOf SPIKernel.NotificationProvider
 SPIKernel | SPIKernel.NotificationProvider.priority : Swift.Int requirementOf SPIKernel.NotificationProvider
 SPIKernel | SPIKernel.NotificationProvider.providerID : Swift.String requirementOf SPIKernel.NotificationProvider
+SPIKernel | SPIKernel.NotificationProvider.withdraw(correlationID: Swift.String, by: SPIKernel.NotificationCallerScope) async -> Swift.Bool requirementOf SPIKernel.NotificationProvider
 SPIKernel | SPIKernel.NotificationReceipt conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationReceipt conformsTo Swift.Encodable
 SPIKernel | SPIKernel.NotificationReceipt conformsTo Swift.Equatable
@@ -976,6 +1017,12 @@ SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.Hashable
 SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.Identifiable
 SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.Sendable
 SPIKernel | SPIKernel.NotificationRequest conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Decodable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Encodable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Equatable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Hashable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.Sendable
+SPIKernel | SPIKernel.NotificationTarget conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.NotificationTone conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.NotificationTone conformsTo Swift.Decodable
 SPIKernel | SPIKernel.NotificationTone conformsTo Swift.Encodable
@@ -1149,6 +1196,252 @@ SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Equatable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxAttachPort conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxAttachPort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxConfinement conformsTo SPIKernel.SandboxOpenValue
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxConfinement conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxConfinementOption conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxCreateRequest conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxEndpoint conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxEndpoint conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxEndpoint conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxEndpoint conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxEndpoint conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxEndpoint conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxEndpoint conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxEvent conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxEvent conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxEvent conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxEvent conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxEvent conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxEvent.Change conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxEvent.Change conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxEvent.Change conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxEventSource conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxEventSource conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxEventSource.events(usageInterval: Swift.Duration?) -> Swift.AsyncThrowingStream<SPIKernel.SandboxEvent, Swift.Error> requirementOf SPIKernel.SandboxEventSource
+SPIKernel | SPIKernel.SandboxEventSource.providerID : Swift.String requirementOf SPIKernel.SandboxEventSource
+SPIKernel | SPIKernel.SandboxFeed conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxFeed conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxFeed conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxFeed.Outcome conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxFeed.Outcome conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxFeed.Outcome conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxFeed.Outcome conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxInterface conformsTo SPIKernel.SandboxOpenValue
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxInterface conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxIssue conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxIssue conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxIssue conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxIssue conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxIssue conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxIssue conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxListing conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxListing conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxListing conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxLogBatch conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxLogBatch conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxLogBatch conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxLogBatch conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxLogBatch conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxLogLine conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxLogLine conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxLogLine conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxLogLine conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxLogLine conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxLogLine conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxMachine conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxMachine conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxMachine conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxMachine conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxMachine conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxMachine conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxMachine conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo SPIKernel.SandboxOpenValue
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxNetworkAccess conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxOpenValue conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxOpenValue conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxOpenValue conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxOpenValue conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxOpenValue conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxOrigin conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxPermission conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxPermission conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxPermission conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxPermission conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxPermission conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxPermission conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxPermission conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo SPIKernel.SandboxOpenValue
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxPermission.Kind conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxReadiness conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxReadiness conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxReadiness conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxReadiness conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxReadiness conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxRequestContext conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxRequestContext conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxRequestContext conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxRequestContext conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxRequestContext conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxRequestContext conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxReview conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxReview conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxReview conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxReview conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxReview conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxRuntimePort conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxRuntimePort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxRuntimePort.Operation conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxRuntimePort.Operation conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxRuntimePort.Operation conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxRuntimePort.Operation conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxRuntimePort.Operation conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxRuntimePort.Operation conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxScene conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxScene conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxScene conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxScene conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxScene conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxScene conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxScene.Group conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxScene.Group conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxScene.Group conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxScene.Group conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxScene.Group conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxScene.Group conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxScene.Group conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxScene.Key conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxScene.Key conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxScene.Key conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxScene.Key conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxScene.Key conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxScene.Key conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxScene.Link conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxScene.Link conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxScene.Link conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxScene.Link conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxScene.Link conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxScene.Link conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxScene.Machine conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxScene.Machine conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxScene.Machine conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxScene.Machine conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxScene.Machine conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxScene.Machine conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxScene.Machine conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxScene.Part conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxScene.Part conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxScene.Part conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxScene.Part conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxScene.Part conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxScene.Part conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxScene.Part conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxScope conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxScope conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxScope conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxScope conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxScope conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxScope conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxSource conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxSource conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxSource conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxSource conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxSource conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxSource conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxState conformsTo SPIKernel.SandboxOpenValue
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxState conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxSweepItem conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxSweepItem conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxSweepItem conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxSweepItem conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxSweepItem conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxSweepItem conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxSweepItem conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxSweepMode conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxSweepResult conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxSweepResult conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxSweepResult conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxSweepResult conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxSweepResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxTerminalLaunch conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxTerminalLaunch conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxTerminalLaunch conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxTerminalLaunch conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxTerminalLaunch conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxTerminalLaunch conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxUsage conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxUsage conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxUsage conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxUsage conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxUsage conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxUsage conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SandboxWorkload conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SandboxWorkload conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SandboxWorkload conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SandboxWorkload conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SandboxWorkload conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SandboxWorkload conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SandboxWorkload conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SecretNamesResult conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SecretNamesResult conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SecretNamesResult conformsTo Swift.Equatable
@@ -1942,6 +2235,7 @@ SPIKernel | SPIKernel.WorktreeStrategy conformsTo Swift.Hashable
 SPIKernel | SPIKernel.WorktreeStrategy conformsTo Swift.RawRepresentable
 SPIKernel | SPIKernel.WorktreeStrategy conformsTo Swift.Sendable
 SPIKernel | SPIKernel.WorktreeStrategy conformsTo Swift.SendableMetatype
+SPIKernel | static SPIKernel.SandboxOpenValue.unknown : A requirementOf SPIKernel.SandboxOpenValue
 SPIKernel.ADEHarnessContractPort | struct ADEHarnessContractPort
 SPIKernel.ADEHarnessContractPort.activePlan() | func activePlan() -> SpiSelectionPlan
 SPIKernel.ADEHarnessContractPort.contract | static let contract: String
@@ -3244,6 +3538,24 @@ SPIKernel.LocalStorageConfiguration.ownerScopedLayout | let ownerScopedLayout: B
 SPIKernel.LocalStorageConfiguration.rootDirectory | let rootDirectory: String
 SPIKernel.LocalStorageConfiguration.worktreeStrategy | let worktreeStrategy: WorktreeStrategy
 SPIKernel.LocalStorageConfiguration.worktreeTemplate | let worktreeTemplate: String
+SPIKernel.NorthstarActor | enum NorthstarActor
+SPIKernel.NorthstarActor.agent | case agent
+SPIKernel.NorthstarActor.human | case human
+SPIKernel.NorthstarActor.init(rawValue:) | init?(rawValue: String)
+SPIKernel.NorthstarChangeSet | struct NorthstarChangeSet
+SPIKernel.NorthstarChangeSet.addedSteps | let addedSteps: [RoadmapStepRecord]
+SPIKernel.NorthstarChangeSet.baseRevision | let baseRevision: Int
+SPIKernel.NorthstarChangeSet.changedSteps | let changedSteps: [NorthstarStepChange]
+SPIKernel.NorthstarChangeSet.init(baseRevision:addedSteps:changedSteps:) | init(baseRevision: Int, addedSteps: [RoadmapStepRecord], changedSteps: [NorthstarStepChange])
+SPIKernel.NorthstarChangeSet.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NorthstarEditOutcome | enum NorthstarEditOutcome
+SPIKernel.NorthstarEditOutcome.refused(_:) | case refused(SpiProviderError)
+SPIKernel.NorthstarEditOutcome.saved(_:_:) | case saved(NorthstarWorkspaceSnapshot, NorthstarChangeSet?)
+SPIKernel.NorthstarEditOutcome.unavailable | case unavailable
+SPIKernel.NorthstarFieldChange | enum NorthstarFieldChange<Value> where Value : Decodable, Value : Encodable, Value : Equatable, Value : Sendable
+SPIKernel.NorthstarFieldChange.cleared | case cleared
+SPIKernel.NorthstarFieldChange.set(_:) | case set(Value)
+SPIKernel.NorthstarFieldChange.unchanged | case unchanged
 SPIKernel.NorthstarIdeaAction | enum NorthstarIdeaAction
 SPIKernel.NorthstarIdeaAction.deferIdea | case deferIdea
 SPIKernel.NorthstarIdeaAction.init(rawValue:) | init?(rawValue: String)
@@ -3275,6 +3587,9 @@ SPIKernel.NorthstarRoadmapPort.activePlan() | func activePlan() -> SpiSelectionP
 SPIKernel.NorthstarRoadmapPort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String]) -> SpiSelectionPlan
 SPIKernel.NorthstarRoadmapPort.contract | static let contract: String
 SPIKernel.NorthstarRoadmapPort.defaultRange | static let defaultRange: String
+SPIKernel.NorthstarRoadmapPort.editIdea(repoPath:ideaID:action:) | func editIdea(repoPath: String? = nil, ideaID: String, action: NorthstarIdeaAction) -> NorthstarEditOutcome
+SPIKernel.NorthstarRoadmapPort.editStep(repoPath:command:) | func editStep(repoPath: String? = nil, command: StepUpsertCommand) -> NorthstarEditOutcome
+SPIKernel.NorthstarRoadmapPort.editVerification(repoPath:command:) | func editVerification(repoPath: String? = nil, command: VerifyShipCommand) -> NorthstarEditOutcome
 SPIKernel.NorthstarRoadmapPort.generateSwarmBrief(repoPath:focusTopic:horizon:) | func generateSwarmBrief(repoPath: String? = nil, focusTopic: String, horizon: NorthstarStepHorizon) -> SwarmPlanBrief
 SPIKernel.NorthstarRoadmapPort.harvestReality(repoPath:) | func harvestReality(repoPath: String? = nil) -> RealityDossierSummary
 SPIKernel.NorthstarRoadmapPort.init(container:injectedProviders:explicitProvider:range:fallback:) | init(container: SpiContainer = SpiContainer(), injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = NorthstarRoadmapPort.defaultRange, fallback: (any NorthstarRoadmapFallback)? = nil)
@@ -3284,6 +3599,26 @@ SPIKernel.NorthstarRoadmapPort.steerIdea(repoPath:ideaID:action:) | func steerId
 SPIKernel.NorthstarRoadmapPort.upsertStep(repoPath:command:) | func upsertStep(repoPath: String? = nil, command: StepUpsertCommand) -> NorthstarWorkspaceSnapshot
 SPIKernel.NorthstarRoadmapPort.validateAndSync(repoPath:dryRun:) | func validateAndSync(repoPath: String? = nil, dryRun: Bool = false) -> NorthstarSyncReceipt
 SPIKernel.NorthstarRoadmapPort.verifyAndShip(repoPath:command:) | func verifyAndShip(repoPath: String? = nil, command: VerifyShipCommand) -> NorthstarWorkspaceSnapshot
+SPIKernel.NorthstarStepChange | struct NorthstarStepChange
+SPIKernel.NorthstarStepChange.assignedWorktree | let assignedWorktree: NorthstarFieldChange<String>
+SPIKernel.NorthstarStepChange.correlatedThreadID | let correlatedThreadID: NorthstarFieldChange<String>
+SPIKernel.NorthstarStepChange.dependsOn | let dependsOn: [String]?
+SPIKernel.NorthstarStepChange.effort | let effort: Int?
+SPIKernel.NorthstarStepChange.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.NorthstarStepChange.exitCriteria | let exitCriteria: [String]?
+SPIKernel.NorthstarStepChange.horizon | let horizon: NorthstarStepHorizon?
+SPIKernel.NorthstarStepChange.humanPin | let humanPin: Bool?
+SPIKernel.NorthstarStepChange.id | let id: String
+SPIKernel.NorthstarStepChange.impact | let impact: Int?
+SPIKernel.NorthstarStepChange.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NorthstarStepChange.init(id:title:summary:tier:horizon:status:objectiveIDs:dependsOn:exitCriteria:verifiedCriteriaIndices:humanPin:impact:effort:issueNumber:assignedWorktree:correlatedThreadID:) | init(id: String, title: String? = nil, summary: String? = nil, tier: NorthstarStepTier? = nil, horizon: NorthstarStepHorizon? = nil, status: NorthstarStepStatus? = nil, objectiveIDs: [String]? = nil, dependsOn: [String]? = nil, exitCriteria: [String]? = nil, verifiedCriteriaIndices: [Int]? = nil, humanPin: Bool? = nil, impact: Int? = nil, effort: Int? = nil, issueNumber: NorthstarFieldChange<Int> = .unchanged, assignedWorktree: NorthstarFieldChange<String> = .unchanged, correlatedThreadID: NorthstarFieldChange<String> = .unchanged)
+SPIKernel.NorthstarStepChange.issueNumber | let issueNumber: NorthstarFieldChange<Int>
+SPIKernel.NorthstarStepChange.objectiveIDs | let objectiveIDs: [String]?
+SPIKernel.NorthstarStepChange.status | let status: NorthstarStepStatus?
+SPIKernel.NorthstarStepChange.summary | let summary: String?
+SPIKernel.NorthstarStepChange.tier | let tier: NorthstarStepTier?
+SPIKernel.NorthstarStepChange.title | let title: String?
+SPIKernel.NorthstarStepChange.verifiedCriteriaIndices | let verifiedCriteriaIndices: [Int]?
 SPIKernel.NorthstarStepHorizon | enum NorthstarStepHorizon
 SPIKernel.NorthstarStepHorizon.init(rawValue:) | init?(rawValue: String)
 SPIKernel.NorthstarStepHorizon.later | case later
@@ -3339,6 +3674,20 @@ SPIKernel.NotificationAction.init(from:) | init(from decoder: any Decoder) throw
 SPIKernel.NotificationAction.init(id:label:style:) | init(id: String, label: String, style: NotificationAction.Style = .quiet)
 SPIKernel.NotificationAction.label | let label: String
 SPIKernel.NotificationAction.style | let style: NotificationAction.Style
+SPIKernel.NotificationAttention | struct NotificationAttention
+SPIKernel.NotificationAttention.correlationID | let correlationID: String
+SPIKernel.NotificationAttention.correlationIDByteLimit | static let correlationIDByteLimit: Int
+SPIKernel.NotificationAttention.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NotificationAttention.init(kind:correlationID:target:) | init(kind: NotificationAttentionKind, correlationID: String, target: NotificationTarget)
+SPIKernel.NotificationAttention.kind | let kind: NotificationAttentionKind
+SPIKernel.NotificationAttention.target | let target: NotificationTarget
+SPIKernel.NotificationAttentionKind | enum NotificationAttentionKind
+SPIKernel.NotificationAttentionKind.approval | case approval
+SPIKernel.NotificationAttentionKind.failed | case failed
+SPIKernel.NotificationAttentionKind.finished | case finished
+SPIKernel.NotificationAttentionKind.init(rawValue:) | init?(rawValue: String)
+SPIKernel.NotificationAttentionKind.isWaitingOnPerson | var isWaitingOnPerson: Bool { get }
+SPIKernel.NotificationAttentionKind.question | case question
 SPIKernel.NotificationCallerScope | enum NotificationCallerScope
 SPIKernel.NotificationCallerScope.external(pluginID:) | case external(pluginID: String)
 SPIKernel.NotificationCallerScope.init(from:) | init(from decoder: any Decoder) throws
@@ -3357,6 +3706,7 @@ SPIKernel.NotificationDestinationProvider | protocol NotificationDestinationProv
 SPIKernel.NotificationDestinationProvider.descriptor | var descriptor: NotificationDestinationDescriptor { get }
 SPIKernel.NotificationDestinationProvider.isAvailable() | func isAvailable() async -> Bool
 SPIKernel.NotificationDestinationProvider.present(_:) | func present(_ request: NotificationRequest) async -> Bool
+SPIKernel.NotificationDestinationProvider.withdraw(correlationID:from:) | func withdraw(correlationID: String, from scope: NotificationCallerScope) async -> Bool
 SPIKernel.NotificationPriority | enum NotificationPriority
 SPIKernel.NotificationPriority.critical | case critical
 SPIKernel.NotificationPriority.high | case high
@@ -3369,6 +3719,7 @@ SPIKernel.NotificationProvider.deliver(_:) | func deliver(_ request: Notificatio
 SPIKernel.NotificationProvider.dismiss(id:by:) | func dismiss(id: String, by scope: NotificationCallerScope) async -> Bool
 SPIKernel.NotificationProvider.priority | var priority: Int { get }
 SPIKernel.NotificationProvider.providerID | var providerID: String { get }
+SPIKernel.NotificationProvider.withdraw(correlationID:by:) | func withdraw(correlationID: String, by scope: NotificationCallerScope) async -> Bool
 SPIKernel.NotificationReceipt | struct NotificationReceipt
 SPIKernel.NotificationReceipt.accepted | let accepted: Bool
 SPIKernel.NotificationReceipt.clampedReasons | let clampedReasons: [String]
@@ -3377,6 +3728,7 @@ SPIKernel.NotificationReceipt.init(from:) | init(from decoder: any Decoder) thro
 SPIKernel.NotificationReceipt.init(id:accepted:clampedReasons:) | init(id: String, accepted: Bool, clampedReasons: [String] = [])
 SPIKernel.NotificationRequest | struct NotificationRequest
 SPIKernel.NotificationRequest.actions | let actions: [NotificationAction]
+SPIKernel.NotificationRequest.attention | var attention: NotificationAttention? { get }
 SPIKernel.NotificationRequest.createdAt | let createdAt: Date
 SPIKernel.NotificationRequest.dedupeKey | let dedupeKey: String?
 SPIKernel.NotificationRequest.durationSeconds | let durationSeconds: Double
@@ -3387,11 +3739,19 @@ SPIKernel.NotificationRequest.message | let message: String
 SPIKernel.NotificationRequest.persistent | let persistent: Bool
 SPIKernel.NotificationRequest.priority | let priority: NotificationPriority
 SPIKernel.NotificationRequest.progress | let progress: Double?
+SPIKernel.NotificationRequest.requestingAttention(_:) | func requestingAttention(_ attention: NotificationAttention) -> NotificationRequest
 SPIKernel.NotificationRequest.sanitizedForSeam() | func sanitizedForSeam() -> NotificationProjection
 SPIKernel.NotificationRequest.scope | let scope: NotificationCallerScope
 SPIKernel.NotificationRequest.symbol | let symbol: String?
 SPIKernel.NotificationRequest.title | let title: String
 SPIKernel.NotificationRequest.tone | let tone: NotificationTone
+SPIKernel.NotificationTarget | struct NotificationTarget
+SPIKernel.NotificationTarget.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.NotificationTarget.init(surfaceID:projectID:worktreePath:threadID:) | init(surfaceID: String, projectID: String? = nil, worktreePath: String? = nil, threadID: String? = nil)
+SPIKernel.NotificationTarget.projectID | let projectID: String?
+SPIKernel.NotificationTarget.surfaceID | let surfaceID: String
+SPIKernel.NotificationTarget.threadID | let threadID: String?
+SPIKernel.NotificationTarget.worktreePath | let worktreePath: String?
 SPIKernel.NotificationTone | enum NotificationTone
 SPIKernel.NotificationTone.error | case error
 SPIKernel.NotificationTone.info | case info
@@ -3410,6 +3770,7 @@ SPIKernel.NotificationsPort.init(providers:) | init(providers: [any Notification
 SPIKernel.NotificationsPort.internalSeam | static let internalSeam: String
 SPIKernel.NotificationsPort.post(_:) | @discardableResult func post(_ request: NotificationRequest) async -> NotificationReceipt
 SPIKernel.NotificationsPort.register(_:) | func register(_ provider: any NotificationProvider)
+SPIKernel.NotificationsPort.withdraw(correlationID:by:) | func withdraw(correlationID: String, by scope: NotificationCallerScope) async -> Bool
 SPIKernel.PluginDeliveryMode | enum PluginDeliveryMode
 SPIKernel.PluginDeliveryMode.hermeticSourceBuild | case hermeticSourceBuild
 SPIKernel.PluginDeliveryMode.init(rawValue:) | init?(rawValue: String)
@@ -3679,6 +4040,297 @@ SPIKernel.SCMRepositoryQuery.init(accountID:search:includePrivate:limit:) | init
 SPIKernel.SCMRepositoryQuery.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SCMRepositoryQuery.limit | let limit: Int?
 SPIKernel.SCMRepositoryQuery.search | let search: String?
+SPIKernel.SandboxAttachPort | struct SandboxAttachPort
+SPIKernel.SandboxAttachPort.contract | static let contract: String
+SPIKernel.SandboxAttachPort.defaultRange | static let defaultRange: String
+SPIKernel.SandboxAttachPort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = SandboxAttachPort.defaultRange)
+SPIKernel.SandboxAttachPort.logs(for:after:_:) | func logs(for machine: SandboxMachine, after sequence: Int, _ context: SandboxRequestContext) throws -> SandboxLogBatch
+SPIKernel.SandboxAttachPort.terminal(for:workloadID:_:) | func terminal(for machine: SandboxMachine, workloadID: String, _ context: SandboxRequestContext) throws -> SandboxTerminalLaunch
+SPIKernel.SandboxConfinement | enum SandboxConfinement
+SPIKernel.SandboxConfinement.container | case container
+SPIKernel.SandboxConfinement.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxConfinement.none | case none
+SPIKernel.SandboxConfinement.unknown | case unknown
+SPIKernel.SandboxConfinement.virtualMachine | case virtualMachine
+SPIKernel.SandboxConfinement.virtualMachinePerWorkload | case virtualMachinePerWorkload
+SPIKernel.SandboxConfinementOption | struct SandboxConfinementOption
+SPIKernel.SandboxConfinementOption.confinement | let confinement: SandboxConfinement
+SPIKernel.SandboxConfinementOption.init(_:issue:) | init(_ confinement: SandboxConfinement, issue: SandboxIssue? = nil)
+SPIKernel.SandboxConfinementOption.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxConfinementOption.issue | let issue: SandboxIssue?
+SPIKernel.SandboxCreateRequest | struct SandboxCreateRequest
+SPIKernel.SandboxCreateRequest.confinement | let confinement: SandboxConfinement
+SPIKernel.SandboxCreateRequest.context | let context: SandboxRequestContext
+SPIKernel.SandboxCreateRequest.init(context:source:confinement:reviewID:lifetimeSeconds:origin:) | init(context: SandboxRequestContext, source: SandboxSource, confinement: SandboxConfinement, reviewID: String? = nil, lifetimeSeconds: Int, origin: SandboxOrigin)
+SPIKernel.SandboxCreateRequest.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxCreateRequest.lifetimeSeconds | let lifetimeSeconds: Int
+SPIKernel.SandboxCreateRequest.maximumLifetimeSeconds | static let maximumLifetimeSeconds: Int
+SPIKernel.SandboxCreateRequest.origin | let origin: SandboxOrigin
+SPIKernel.SandboxCreateRequest.reviewID | let reviewID: String?
+SPIKernel.SandboxCreateRequest.source | let source: SandboxSource
+SPIKernel.SandboxEndpoint | struct SandboxEndpoint
+SPIKernel.SandboxEndpoint.address | let address: String
+SPIKernel.SandboxEndpoint.id | let id: String
+SPIKernel.SandboxEndpoint.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxEndpoint.init(id:title:address:) | init(id: String, title: String, address: String)
+SPIKernel.SandboxEndpoint.localURL | var localURL: URL? { get }
+SPIKernel.SandboxEndpoint.title | let title: String
+SPIKernel.SandboxErrorCode | enum SandboxErrorCode
+SPIKernel.SandboxErrorCode.confinementUnavailable | static let confinementUnavailable: String
+SPIKernel.SandboxErrorCode.reviewChanged | static let reviewChanged: String
+SPIKernel.SandboxErrorCode.reviewRequired | static let reviewRequired: String
+SPIKernel.SandboxEvent | struct SandboxEvent
+SPIKernel.SandboxEvent.Change | enum Change
+SPIKernel.SandboxEvent.Change.machine(_:) | case machine(SandboxMachine)
+SPIKernel.SandboxEvent.Change.removed(id:generation:) | case removed(id: String, generation: Int)
+SPIKernel.SandboxEvent.Change.snapshot(_:) | case snapshot([SandboxMachine])
+SPIKernel.SandboxEvent.Change.usage(id:generation:_:) | case usage(id: String, generation: Int, SandboxUsage)
+SPIKernel.SandboxEvent.change | let change: SandboxEvent.Change
+SPIKernel.SandboxEvent.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.SandboxEvent.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxEvent.init(sequence:change:) | init(sequence: Int, change: SandboxEvent.Change)
+SPIKernel.SandboxEvent.sequence | let sequence: Int
+SPIKernel.SandboxEventSource | protocol SandboxEventSource : Sendable
+SPIKernel.SandboxEventSource.events(usageInterval:) | func events(usageInterval: Duration?) -> AsyncThrowingStream<SandboxEvent, any Error>
+SPIKernel.SandboxEventSource.providerID | var providerID: String { get }
+SPIKernel.SandboxFeed | struct SandboxFeed
+SPIKernel.SandboxFeed.Outcome | enum Outcome
+SPIKernel.SandboxFeed.Outcome.machines | case machines
+SPIKernel.SandboxFeed.Outcome.needsSnapshot | case needsSnapshot
+SPIKernel.SandboxFeed.Outcome.unchanged | case unchanged
+SPIKernel.SandboxFeed.Outcome.usage | case usage
+SPIKernel.SandboxFeed.apply(_:) | mutating func apply(_ event: SandboxEvent) -> SandboxFeed.Outcome
+SPIKernel.SandboxFeed.init(providerID:) | init(providerID: String)
+SPIKernel.SandboxFeed.isCurrent | var isCurrent: Bool { get }
+SPIKernel.SandboxFeed.machines | var machines: [SandboxMachine] { get }
+SPIKernel.SandboxFeed.providerID | let providerID: String
+SPIKernel.SandboxFeed.usage | var usage: [String : SandboxUsage] { get }
+SPIKernel.SandboxInterface | enum SandboxInterface
+SPIKernel.SandboxInterface.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxInterface.logs | case logs
+SPIKernel.SandboxInterface.terminal | case terminal
+SPIKernel.SandboxInterface.unknown | case unknown
+SPIKernel.SandboxIssue | struct SandboxIssue
+SPIKernel.SandboxIssue.code | let code: String
+SPIKernel.SandboxIssue.init(code:message:) | init(code: String, message: String)
+SPIKernel.SandboxIssue.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxIssue.message | let message: String
+SPIKernel.SandboxListing | struct SandboxListing
+SPIKernel.SandboxListing.init(providerID:machines:issue:) | init(providerID: String, machines: [SandboxMachine], issue: SandboxIssue? = nil)
+SPIKernel.SandboxListing.issue | let issue: SandboxIssue?
+SPIKernel.SandboxListing.machines | let machines: [SandboxMachine]
+SPIKernel.SandboxListing.providerID | let providerID: String
+SPIKernel.SandboxLogBatch | struct SandboxLogBatch
+SPIKernel.SandboxLogBatch.droppedBefore | let droppedBefore: Int?
+SPIKernel.SandboxLogBatch.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxLogBatch.init(lines:droppedBefore:) | init(lines: [SandboxLogLine], droppedBefore: Int? = nil)
+SPIKernel.SandboxLogBatch.lines | let lines: [SandboxLogLine]
+SPIKernel.SandboxLogLine | struct SandboxLogLine
+SPIKernel.SandboxLogLine.channel | let channel: TerminalProcessChannel
+SPIKernel.SandboxLogLine.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxLogLine.init(sequence:workloadID:channel:text:) | init(sequence: Int, workloadID: String, channel: TerminalProcessChannel, text: String)
+SPIKernel.SandboxLogLine.sequence | let sequence: Int
+SPIKernel.SandboxLogLine.text | let text: String
+SPIKernel.SandboxLogLine.workloadID | let workloadID: String
+SPIKernel.SandboxMachine | struct SandboxMachine
+SPIKernel.SandboxMachine.branch | let branch: String?
+SPIKernel.SandboxMachine.confinement | let confinement: SandboxConfinement
+SPIKernel.SandboxMachine.expiresAtMilliseconds | let expiresAtMilliseconds: Int64?
+SPIKernel.SandboxMachine.generation | let generation: Int
+SPIKernel.SandboxMachine.id | let id: String
+SPIKernel.SandboxMachine.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxMachine.init(id:generation:providerID:name:scope:branch:confinement:outboundNetwork:state:workloads:startedAtMilliseconds:expiresAtMilliseconds:issue:) | init(id: String, generation: Int, providerID: String, name: String, scope: SandboxScope, branch: String? = nil, confinement: SandboxConfinement, outboundNetwork: SandboxNetworkAccess, state: SandboxState, workloads: [SandboxWorkload], startedAtMilliseconds: Int64, expiresAtMilliseconds: Int64? = nil, issue: SandboxIssue? = nil)
+SPIKernel.SandboxMachine.issue | let issue: SandboxIssue?
+SPIKernel.SandboxMachine.name | let name: String
+SPIKernel.SandboxMachine.outboundNetwork | let outboundNetwork: SandboxNetworkAccess
+SPIKernel.SandboxMachine.providerID | let providerID: String
+SPIKernel.SandboxMachine.sceneKey | var sceneKey: SandboxScene.Key { get }
+SPIKernel.SandboxMachine.scope | let scope: SandboxScope
+SPIKernel.SandboxMachine.startedAtMilliseconds | let startedAtMilliseconds: Int64
+SPIKernel.SandboxMachine.state | let state: SandboxState
+SPIKernel.SandboxMachine.workloads | let workloads: [SandboxWorkload]
+SPIKernel.SandboxNetworkAccess | enum SandboxNetworkAccess
+SPIKernel.SandboxNetworkAccess.allowed | case allowed
+SPIKernel.SandboxNetworkAccess.denied | case denied
+SPIKernel.SandboxNetworkAccess.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxNetworkAccess.unknown | case unknown
+SPIKernel.SandboxOpenValue | protocol SandboxOpenValue : Decodable, Encodable, RawRepresentable, Sendable where Self.RawValue == String
+SPIKernel.SandboxOpenValue.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxOpenValue.unknown | static var unknown: Self { get }
+SPIKernel.SandboxOrigin | enum SandboxOrigin
+SPIKernel.SandboxOrigin.agentSession | case agentSession
+SPIKernel.SandboxOrigin.assistant | case assistant
+SPIKernel.SandboxOrigin.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxOrigin.person | case person
+SPIKernel.SandboxOrigin.plugin | case plugin
+SPIKernel.SandboxOrigin.pullRequest | case pullRequest
+SPIKernel.SandboxPermission | struct SandboxPermission
+SPIKernel.SandboxPermission.Kind | enum Kind
+SPIKernel.SandboxPermission.Kind.image | case image
+SPIKernel.SandboxPermission.Kind.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxPermission.Kind.localPort | case localPort
+SPIKernel.SandboxPermission.Kind.nativeProgram | case nativeProgram
+SPIKernel.SandboxPermission.Kind.outboundNetwork | case outboundNetwork
+SPIKernel.SandboxPermission.Kind.projectFiles | case projectFiles
+SPIKernel.SandboxPermission.Kind.secret | case secret
+SPIKernel.SandboxPermission.Kind.storage | case storage
+SPIKernel.SandboxPermission.Kind.terminal | case terminal
+SPIKernel.SandboxPermission.Kind.unknown | case unknown
+SPIKernel.SandboxPermission.detail | let detail: String
+SPIKernel.SandboxPermission.id | let id: String
+SPIKernel.SandboxPermission.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxPermission.init(id:kind:detail:) | init(id: String, kind: SandboxPermission.Kind, detail: String)
+SPIKernel.SandboxPermission.kind | let kind: SandboxPermission.Kind
+SPIKernel.SandboxReadiness | struct SandboxReadiness
+SPIKernel.SandboxReadiness.confinements | let confinements: [SandboxConfinementOption]
+SPIKernel.SandboxReadiness.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxReadiness.init(version:confinements:issues:) | init(version: String?, confinements: [SandboxConfinementOption], issues: [SandboxIssue] = [])
+SPIKernel.SandboxReadiness.isReady | var isReady: Bool { get }
+SPIKernel.SandboxReadiness.issue(for:) | func issue(for confinement: SandboxConfinement) -> SandboxIssue?
+SPIKernel.SandboxReadiness.issues | let issues: [SandboxIssue]
+SPIKernel.SandboxReadiness.version | let version: String?
+SPIKernel.SandboxRequestContext | struct SandboxRequestContext
+SPIKernel.SandboxRequestContext.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxRequestContext.init(requestID:scope:) | init(requestID: String, scope: SandboxScope)
+SPIKernel.SandboxRequestContext.requestID | let requestID: String
+SPIKernel.SandboxRequestContext.scope | let scope: SandboxScope
+SPIKernel.SandboxReview | struct SandboxReview
+SPIKernel.SandboxReview.confinement | let confinement: SandboxConfinement
+SPIKernel.SandboxReview.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxReview.init(reviewID:isApproved:confinement:permissions:) | init(reviewID: String, isApproved: Bool, confinement: SandboxConfinement, permissions: [SandboxPermission])
+SPIKernel.SandboxReview.isApproved | let isApproved: Bool
+SPIKernel.SandboxReview.permissions | let permissions: [SandboxPermission]
+SPIKernel.SandboxReview.reviewID | let reviewID: String
+SPIKernel.SandboxRuntimePort | struct SandboxRuntimePort
+SPIKernel.SandboxRuntimePort.Operation | enum Operation
+SPIKernel.SandboxRuntimePort.Operation.create | case create
+SPIKernel.SandboxRuntimePort.Operation.end | case end
+SPIKernel.SandboxRuntimePort.Operation.extend | case extend
+SPIKernel.SandboxRuntimePort.Operation.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxRuntimePort.Operation.list | case list
+SPIKernel.SandboxRuntimePort.Operation.readiness | case readiness
+SPIKernel.SandboxRuntimePort.Operation.review | case review
+SPIKernel.SandboxRuntimePort.Operation.sweep | case sweep
+SPIKernel.SandboxRuntimePort.Operation.watch | case watch
+SPIKernel.SandboxRuntimePort.contract | static let contract: String
+SPIKernel.SandboxRuntimePort.create(_:) | func create(_ request: SandboxCreateRequest) throws -> SandboxMachine
+SPIKernel.SandboxRuntimePort.defaultRange | static let defaultRange: String
+SPIKernel.SandboxRuntimePort.end(_:_:) | func end(_ machine: SandboxMachine, _ context: SandboxRequestContext) throws -> SandboxMachine
+SPIKernel.SandboxRuntimePort.extend(_:until:_:) | func extend(_ machine: SandboxMachine, until expiresAtMilliseconds: Int64, _ context: SandboxRequestContext) throws -> SandboxMachine
+SPIKernel.SandboxRuntimePort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = SandboxRuntimePort.defaultRange)
+SPIKernel.SandboxRuntimePort.installedProviders | var installedProviders: [SpiProviderDescriptor] { get }
+SPIKernel.SandboxRuntimePort.list(_:) | func list(_ context: SandboxRequestContext) -> [SandboxListing]
+SPIKernel.SandboxRuntimePort.provider | var provider: SpiProviderDescriptor? { get }
+SPIKernel.SandboxRuntimePort.readiness(_:) | func readiness(_ context: SandboxRequestContext) throws -> SandboxReadiness
+SPIKernel.SandboxRuntimePort.review(_:_:_:) | func review(_ source: SandboxSource, _ confinement: SandboxConfinement, _ context: SandboxRequestContext) throws -> SandboxReview
+SPIKernel.SandboxRuntimePort.supports(_:providerID:) | func supports(_ operation: SandboxRuntimePort.Operation, providerID: String) -> Bool
+SPIKernel.SandboxRuntimePort.sweep(providerID:_:_:) | func sweep(providerID: String, _ mode: SandboxSweepMode, _ context: SandboxRequestContext) throws -> SandboxSweepResult
+SPIKernel.SandboxScene | struct SandboxScene
+SPIKernel.SandboxScene.Group | struct Group
+SPIKernel.SandboxScene.Group.id | var id: String { get }
+SPIKernel.SandboxScene.Group.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxScene.Group.init(projectID:name:machines:) | init(projectID: String, name: String, machines: [SandboxScene.Machine])
+SPIKernel.SandboxScene.Group.machines | let machines: [SandboxScene.Machine]
+SPIKernel.SandboxScene.Group.name | let name: String
+SPIKernel.SandboxScene.Group.projectID | let projectID: String
+SPIKernel.SandboxScene.Key | struct Key
+SPIKernel.SandboxScene.Key.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxScene.Key.init(providerID:machineID:) | init(providerID: String, machineID: String)
+SPIKernel.SandboxScene.Key.machineID | let machineID: String
+SPIKernel.SandboxScene.Key.providerID | let providerID: String
+SPIKernel.SandboxScene.Link | struct Link
+SPIKernel.SandboxScene.Link.from | let from: String
+SPIKernel.SandboxScene.Link.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxScene.Link.init(from:to:) | init(from: String, to: String)
+SPIKernel.SandboxScene.Link.to | let to: String
+SPIKernel.SandboxScene.Machine | struct Machine
+SPIKernel.SandboxScene.Machine.branch | let branch: String?
+SPIKernel.SandboxScene.Machine.confinement | let confinement: SandboxConfinement
+SPIKernel.SandboxScene.Machine.id | var id: SandboxScene.Key { get }
+SPIKernel.SandboxScene.Machine.init(_:) | init(_ machine: SandboxMachine)
+SPIKernel.SandboxScene.Machine.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxScene.Machine.init(key:name:branch:state:confinement:parts:links:issue:) | init(key: SandboxScene.Key, name: String, branch: String? = nil, state: SandboxState, confinement: SandboxConfinement, parts: [SandboxScene.Part], links: [SandboxScene.Link], issue: SandboxIssue? = nil)
+SPIKernel.SandboxScene.Machine.issue | let issue: SandboxIssue?
+SPIKernel.SandboxScene.Machine.key | let key: SandboxScene.Key
+SPIKernel.SandboxScene.Machine.links | let links: [SandboxScene.Link]
+SPIKernel.SandboxScene.Machine.name | let name: String
+SPIKernel.SandboxScene.Machine.parts | let parts: [SandboxScene.Part]
+SPIKernel.SandboxScene.Machine.state | let state: SandboxState
+SPIKernel.SandboxScene.Part | struct Part
+SPIKernel.SandboxScene.Part.hasLocalLink | let hasLocalLink: Bool
+SPIKernel.SandboxScene.Part.id | let id: String
+SPIKernel.SandboxScene.Part.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxScene.Part.init(id:name:state:hasLocalLink:) | init(id: String, name: String, state: SandboxState, hasLocalLink: Bool)
+SPIKernel.SandboxScene.Part.name | let name: String
+SPIKernel.SandboxScene.Part.state | let state: SandboxState
+SPIKernel.SandboxScene.contract | static let contract: String
+SPIKernel.SandboxScene.groups | let groups: [SandboxScene.Group]
+SPIKernel.SandboxScene.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxScene.init(groups:) | init(groups: [SandboxScene.Group])
+SPIKernel.SandboxScene.init(machines:projectNames:) | init(machines: [SandboxMachine], projectNames: [String : String] = [:])
+SPIKernel.SandboxScope | struct SandboxScope
+SPIKernel.SandboxScope.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxScope.init(projectID:worktreePath:owner:sessionID:revision:) | init(projectID: String, worktreePath: String?, owner: String, sessionID: String, revision: String)
+SPIKernel.SandboxScope.owner | let owner: String
+SPIKernel.SandboxScope.projectID | let projectID: String
+SPIKernel.SandboxScope.revision | let revision: String
+SPIKernel.SandboxScope.sessionID | let sessionID: String
+SPIKernel.SandboxScope.worktreePath | let worktreePath: String?
+SPIKernel.SandboxSource | enum SandboxSource
+SPIKernel.SandboxSource.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.SandboxSource.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxSource.project(profile:) | case project(profile: String?)
+SPIKernel.SandboxSource.template(id:) | case template(id: String)
+SPIKernel.SandboxState | enum SandboxState
+SPIKernel.SandboxState.cleanupPending | case cleanupPending
+SPIKernel.SandboxState.degraded | case degraded
+SPIKernel.SandboxState.ended | case ended
+SPIKernel.SandboxState.failed | case failed
+SPIKernel.SandboxState.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxState.isRunning | var isRunning: Bool { get }
+SPIKernel.SandboxState.ready | case ready
+SPIKernel.SandboxState.starting | case starting
+SPIKernel.SandboxState.stopping | case stopping
+SPIKernel.SandboxState.unknown | case unknown
+SPIKernel.SandboxSweepItem | struct SandboxSweepItem
+SPIKernel.SandboxSweepItem.detail | let detail: String
+SPIKernel.SandboxSweepItem.id | let id: String
+SPIKernel.SandboxSweepItem.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxSweepItem.init(id:detail:isRemoved:) | init(id: String, detail: String, isRemoved: Bool)
+SPIKernel.SandboxSweepItem.isRemoved | let isRemoved: Bool
+SPIKernel.SandboxSweepMode | enum SandboxSweepMode
+SPIKernel.SandboxSweepMode.apply | case apply
+SPIKernel.SandboxSweepMode.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SandboxSweepMode.preview | case preview
+SPIKernel.SandboxSweepResult | struct SandboxSweepResult
+SPIKernel.SandboxSweepResult.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxSweepResult.init(items:) | init(items: [SandboxSweepItem])
+SPIKernel.SandboxSweepResult.items | let items: [SandboxSweepItem]
+SPIKernel.SandboxTerminalLaunch | struct SandboxTerminalLaunch
+SPIKernel.SandboxTerminalLaunch.args | let args: [String]
+SPIKernel.SandboxTerminalLaunch.command | let command: String
+SPIKernel.SandboxTerminalLaunch.init(command:args:workingDirectory:) | init(command: String, args: [String], workingDirectory: String)
+SPIKernel.SandboxTerminalLaunch.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxTerminalLaunch.spawnRequest(for:paneID:cols:rows:) | func spawnRequest(for machine: SandboxMachine, paneID: String, cols: Int, rows: Int) -> TerminalRunSpawnRequest
+SPIKernel.SandboxTerminalLaunch.workingDirectory | let workingDirectory: String
+SPIKernel.SandboxUsage | struct SandboxUsage
+SPIKernel.SandboxUsage.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxUsage.init(processorFraction:memoryBytes:memoryLimitBytes:receivedBytes:sentBytes:processCount:) | init(processorFraction: Double? = nil, memoryBytes: Int64? = nil, memoryLimitBytes: Int64? = nil, receivedBytes: Int64? = nil, sentBytes: Int64? = nil, processCount: Int? = nil)
+SPIKernel.SandboxUsage.memoryBytes | let memoryBytes: Int64?
+SPIKernel.SandboxUsage.memoryLimitBytes | let memoryLimitBytes: Int64?
+SPIKernel.SandboxUsage.processCount | let processCount: Int?
+SPIKernel.SandboxUsage.processorFraction | let processorFraction: Double?
+SPIKernel.SandboxUsage.receivedBytes | let receivedBytes: Int64?
+SPIKernel.SandboxUsage.sentBytes | let sentBytes: Int64?
+SPIKernel.SandboxWorkload | struct SandboxWorkload
+SPIKernel.SandboxWorkload.connectsTo | let connectsTo: [String]
+SPIKernel.SandboxWorkload.endpoints | let endpoints: [SandboxEndpoint]
+SPIKernel.SandboxWorkload.id | let id: String
+SPIKernel.SandboxWorkload.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SandboxWorkload.init(id:name:state:endpoints:interfaces:connectsTo:) | init(id: String, name: String, state: SandboxState, endpoints: [SandboxEndpoint] = [], interfaces: [SandboxInterface] = [], connectsTo: [String] = [])
+SPIKernel.SandboxWorkload.interfaces | let interfaces: [SandboxInterface]
+SPIKernel.SandboxWorkload.name | let name: String
+SPIKernel.SandboxWorkload.state | let state: SandboxState
 SPIKernel.SecretNamesResult | struct SecretNamesResult
 SPIKernel.SecretNamesResult.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SecretNamesResult.init(names:providerId:) | init(names: [String], providerId: String? = nil)
@@ -7256,6 +7908,7 @@ WorkshopContracts.PluginPanel.Content.row | case row
 WorkshopContracts.PluginPanel.Content.search(prompt:query:options:action:) | case search(prompt: String, query: String, options: [PluginPanel.Option], action: String)
 WorkshopContracts.PluginPanel.Content.section(_:) | case section(String)
 WorkshopContracts.PluginPanel.Content.slot | case slot
+WorkshopContracts.PluginPanel.Content.text(_:) | case text(String)
 WorkshopContracts.PluginPanel.Content.toggle(_:_:) | case toggle(String, Bool)
 WorkshopContracts.PluginPanel.Event | struct Event
 WorkshopContracts.PluginPanel.Event.control | let control: String
@@ -7308,6 +7961,7 @@ WorkshopContracts.PluginPanel.Tone.warning | case warning
 WorkshopContracts.PluginPanel.accepts(_:) | func accepts(_ event: PluginPanel.Event) -> Bool
 WorkshopContracts.PluginPanel.acceptsContact(subject:body:) | static func acceptsContact(subject: String, body: String) -> Bool
 WorkshopContracts.PluginPanel.acceptsQuery(_:) | static func acceptsQuery(_ query: String) -> Bool
+WorkshopContracts.PluginPanel.acceptsText(_:) | static func acceptsText(_ text: String) -> Bool
 WorkshopContracts.PluginPanel.bodyLimit | static let bodyLimit: Int
 WorkshopContracts.PluginPanel.contract | let contract: String
 WorkshopContracts.PluginPanel.contractID | static let contractID: String
@@ -7321,6 +7975,8 @@ WorkshopContracts.PluginPanel.revision | let revision: Int
 WorkshopContracts.PluginPanel.root | let root: PluginPanel.Node
 WorkshopContracts.PluginPanel.subjectLimit | static let subjectLimit: Int
 WorkshopContracts.PluginPanel.supported | static let supported: Set<String>
+WorkshopContracts.PluginPanel.textID | static let textID: String
+WorkshopContracts.PluginPanel.textLimit | static let textLimit: Int
 WorkshopContracts.PluginPanel.valid | var valid: Bool { get }
 WorkshopContracts.PluginPort | @MainActor protocol PluginPort<Input, Output>
 WorkshopContracts.PluginPort.Input | associatedtype Input : Decodable, Encodable, Sendable
@@ -7715,6 +8371,7 @@ WorkshopContracts.SettingsSectionID.id | var id: String { get }
 WorkshopContracts.SettingsSectionID.init(rawValue:) | init?(rawValue: String)
 WorkshopContracts.SettingsSectionID.installers | case installers
 WorkshopContracts.SettingsSectionID.notifications | case notifications
+WorkshopContracts.SettingsSectionID.plugins | case plugins
 WorkshopContracts.SettingsSectionID.pool | case pool
 WorkshopContracts.SettingsSectionID.projects | case projects
 WorkshopContracts.SettingsSectionID.repositories | case repositories
@@ -8040,6 +8697,7 @@ WorkshopKit.Panel.row(_:_:) | static func row(_ id: String, _ children: [Panel.N
 WorkshopKit.Panel.search(_:prompt:query:options:action:) | static func search(_ id: String, prompt: String, query: String, options: [Panel.Option], action: String) -> Panel.Node
 WorkshopKit.Panel.section(_:_:_:) | static func section(_ id: String, _ title: String, _ children: [Panel.Node]) -> Panel.Node
 WorkshopKit.Panel.slot(_:) | static func slot(_ id: String) -> Panel.Node
+WorkshopKit.Panel.text(_:_:) | static func text(_ id: String, _ text: String) -> Panel.Node
 WorkshopKit.Panel.toggle(_:_:isOn:) | static func toggle(_ id: String, _ title: String, isOn: Bool) -> Panel.Node
 WorkshopKit.PanelDraft | struct PanelDraft
 WorkshopKit.PanelDraft.init(catalog:) | init(catalog data: Data) throws
@@ -8742,6 +9400,9 @@ WorkshopManifest.PluginCapabilities.spiVersion | let spiVersion: String
 WorkshopManifest.PluginCapabilities.version | let version: String
 WorkshopManifest.PluginDeclaration | struct PluginDeclaration
 WorkshopManifest.PluginDeclaration.architectures | let architectures: [String]
+WorkshopManifest.PluginDeclaration.assistantGuide | let assistantGuide: String?
+WorkshopManifest.PluginDeclaration.assistantGuideLimit | static let assistantGuideLimit: Int
+WorkshopManifest.PluginDeclaration.assistantGuidePath | static let assistantGuidePath: String
 WorkshopManifest.PluginDeclaration.channel | let channel: String
 WorkshopManifest.PluginDeclaration.contributions | let contributions: Contributions
 WorkshopManifest.PluginDeclaration.dataUse | let dataUse: [DataUse]
@@ -8749,6 +9410,8 @@ WorkshopManifest.PluginDeclaration.discovery | let discovery: Discovery
 WorkshopManifest.PluginDeclaration.id | let id: String
 WorkshopManifest.PluginDeclaration.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle)
+WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:thirdPartyNotices:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle, thirdPartyNotices: String?)
+WorkshopManifest.PluginDeclaration.init(schema:id:publisherID:organizationID:name:summary:version:channel:license:repositoryURL:sourceRevision:workshopRange:sdk:platforms:architectures:discovery:contributions:storage:resources:permissions:dataUse:lifecycle:thirdPartyNotices:assistantGuide:) | init(schema: String = Self.schemaID, id: String, publisherID: String, organizationID: String, name: String, summary: String, version: String, channel: String, license: String, repositoryURL: String, sourceRevision: String, workshopRange: String, sdk: SDKRelease, platforms: [String], architectures: [String], discovery: Discovery, contributions: Contributions, storage: [StorageSchema], resources: ResourceBudget, permissions: [PermissionRequest], dataUse: [DataUse], lifecycle: Lifecycle, thirdPartyNotices: String?, assistantGuide: String?)
 WorkshopManifest.PluginDeclaration.license | let license: String
 WorkshopManifest.PluginDeclaration.lifecycle | let lifecycle: Lifecycle
 WorkshopManifest.PluginDeclaration.migrate(from:supplement:) | static func migrate(from data: Data, supplement: PluginDeclaration) throws -> PluginDeclaration
@@ -8758,6 +9421,7 @@ WorkshopManifest.PluginDeclaration.permissions | let permissions: [PermissionReq
 WorkshopManifest.PluginDeclaration.platforms | let platforms: [String]
 WorkshopManifest.PluginDeclaration.publisherID | let publisherID: String
 WorkshopManifest.PluginDeclaration.read(_:) | static func read(_ data: Data) throws -> PluginDeclaration
+WorkshopManifest.PluginDeclaration.readAssistantGuide(_:) | static func readAssistantGuide(_ data: Data) throws(DeclarationError) -> String
 WorkshopManifest.PluginDeclaration.repositoryURL | let repositoryURL: String
 WorkshopManifest.PluginDeclaration.resources | let resources: ResourceBudget
 WorkshopManifest.PluginDeclaration.schema | let schema: String
@@ -8766,6 +9430,8 @@ WorkshopManifest.PluginDeclaration.sdk | let sdk: SDKRelease
 WorkshopManifest.PluginDeclaration.sourceRevision | let sourceRevision: String
 WorkshopManifest.PluginDeclaration.storage | let storage: [StorageSchema]
 WorkshopManifest.PluginDeclaration.summary | let summary: String
+WorkshopManifest.PluginDeclaration.thirdPartyNotices | let thirdPartyNotices: String?
+WorkshopManifest.PluginDeclaration.thirdPartyNoticesPath | static let thirdPartyNoticesPath: String
 WorkshopManifest.PluginDeclaration.validate() | func validate() throws
 WorkshopManifest.PluginDeclaration.version | let version: String
 WorkshopManifest.PluginDeclaration.workshopRange | let workshopRange: String
@@ -8927,12 +9593,53 @@ WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.Sendable
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.SendableMetatype
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo SwiftUI.View
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo UIBase.InspectableComponent
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Equatable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Hashable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.RawRepresentable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Sendable
+WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.SendableMetatype
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.mode : WorkshopPanels.PluginSurfaceMode requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.open(Foundation.URL) -> () requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.popOutStage() -> () requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceHost.showStage() -> () requirementOf WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.Equatable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.Hashable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.RawRepresentable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.Sendable
+WorkshopPanels | WorkshopPanels.PluginSurfaceMode conformsTo Swift.SendableMetatype
+WorkshopPanels | WorkshopPanels.PluginSurfaces.dock(SwiftUI.Binding<UIBase.DockablePanelState>) -> SwiftUI.AnyView? requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.dockPolicy : UIBase.DockablePanelPolicy? requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.retire() -> () requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.settings : SwiftUI.AnyView? requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.PluginSurfaces.stage(in: WorkshopPanels.PluginStagePlacement) -> SwiftUI.AnyView requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
 WorkshopPanels.PanelLeaf | @MainActor struct PanelLeaf
 WorkshopPanels.PanelLeaf.componentBody | @MainActor var componentBody: some View { get }
 WorkshopPanels.PanelLeaf.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
 WorkshopPanels.PanelLeaf.init(_:send:) | @MainActor init(_ content: PluginPanel.Content, send: @escaping (PluginPanel.Input) -> Void)
 WorkshopPanels.PluginPanel.Light.state | var state: StatusLightState { get }
 WorkshopPanels.PluginPanel.Tone.color(in:) | func color(in theme: ThemeTokens) -> ThemeColor
+WorkshopPanels.PluginStagePlacement | enum PluginStagePlacement
+WorkshopPanels.PluginStagePlacement.init(rawValue:) | init?(rawValue: String)
+WorkshopPanels.PluginStagePlacement.window | case window
+WorkshopPanels.PluginStagePlacement.workbench | case workbench
+WorkshopPanels.PluginSurfaceHost | @MainActor protocol PluginSurfaceHost : AnyObject
+WorkshopPanels.PluginSurfaceHost.mode | @MainActor var mode: PluginSurfaceMode { get }
+WorkshopPanels.PluginSurfaceHost.open(_:) | @MainActor func open(_ link: URL)
+WorkshopPanels.PluginSurfaceHost.popOutStage() | @MainActor func popOutStage()
+WorkshopPanels.PluginSurfaceHost.showStage() | @MainActor func showStage()
+WorkshopPanels.PluginSurfaceMode | enum PluginSurfaceMode
+WorkshopPanels.PluginSurfaceMode.demo | case demo
+WorkshopPanels.PluginSurfaceMode.init(rawValue:) | init?(rawValue: String)
+WorkshopPanels.PluginSurfaceMode.live | case live
+WorkshopPanels.PluginSurfaces | @MainActor protocol PluginSurfaces : AnyObject
+WorkshopPanels.PluginSurfaces.dock(_:) | @MainActor func dock(_ state: Binding<DockablePanelState>) -> AnyView?
+WorkshopPanels.PluginSurfaces.dockPolicy | @MainActor var dockPolicy: DockablePanelPolicy? { get }
+WorkshopPanels.PluginSurfaces.retire() | @MainActor func retire()
+WorkshopPanels.PluginSurfaces.settings | @MainActor var settings: AnyView? { get }
+WorkshopPanels.PluginSurfaces.stage(in:) | @MainActor func stage(in placement: PluginStagePlacement) -> AnyView
+WorkshopPanels.PluginSurfacesEntry | @MainActor protocol PluginSurfacesEntry : AnyObject
+WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host:) | @MainActor static func makeSurfaces(host: any PluginSurfaceHost) -> any PluginSurfaces
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Decodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Encodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Equatable
@@ -10719,6 +11426,8 @@ WorkshopUI.VerticalTabStyle.isSelected | @MainActor let isSelected: Bool
 WorkshopUI.VerticalTabStyle.makeBody(configuration:) | @MainActor func makeBody(configuration: VerticalTabStyle.Configuration) -> some View
 
 WorkshopUI.View.focusRing(isFocused:) | @MainActor func focusRing(isFocused: Bool) -> some View
+
+WorkshopUI.View.onStayedOnScreen(for:perform:) | @MainActor func onStayedOnScreen(for duration: Duration = .milliseconds(300), perform action: @escaping @MainActor @Sendable () -> Void) -> some View
 
 WorkshopUI.View.reveal(index:) | @MainActor func reveal(index: Int = 0) -> some View
 

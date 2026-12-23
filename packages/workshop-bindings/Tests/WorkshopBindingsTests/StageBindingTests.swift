@@ -127,6 +127,7 @@ struct StageBindingTests {
             Node("status", .light(.ok, "Ready")),
             Node("description", .label("Document", .primary)),
             Node("tag", .badge("Published", .secondary)),
+            Node("body", .text("First line\nSecond line")),
             Node("preview", .slot),
             Node("reader", .person(display)),
             Node("reviewer", .person(.init(id: "reviewer", label: "Reviewer", card: .init())))

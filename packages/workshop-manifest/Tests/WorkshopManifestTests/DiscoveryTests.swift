@@ -311,3 +311,35 @@ extension DiscoveryTests {
         #expect(matched.first?.providers.map(\.schemaDigest) == [minimal])
     }
 }
+
+extension DiscoveryTests {
+    private func resolved(_ operations: String, offering: [String] = ["list"]) throws -> [Discovery.Binding] {
+        let bytes = Data("""
+            {"id":"example@0.2","version":"0.2.4","cardinality":"singleton","failMode":"fail-closed",
+             "supportedTransports":["exec"],"operations":\(operations)}
+            """.utf8)
+        let hash = ReleaseBundle.digest(bytes)
+        let catalog = Discovery.Catalog(id: "fixture", visibility: .public, definitions: [bytes])
+        let pin = Discovery.Pin(
+            catalogID: "fixture", visibility: .public, contract: "example@0.2", contractVersion: "0.2.4", schemaDigest: hash)
+        return try Discovery(offers: [offer(hash: hash, operations: offering)])
+            .resolve(providers: [], catalogs: [catalog], authorized: [pin])
+    }
+
+    @Test(arguments: [
+        #"{"list":{"required":true},"inspect":{}}"#,
+        #"[{"name":"list","required":true,"input":{"type":"object"}},{"name":"inspect","output":{}}]"#,
+    ])
+    func acceptsOperationsAsAnObjectOrAList(_ operations: String) throws {
+        #expect(try resolved(operations).isEmpty)
+        #expect(throws: Discovery.Issue.incompatible) { try resolved(operations, offering: ["list", "missing"]) }
+        #expect(throws: Discovery.Issue.incompatible) { try resolved(operations, offering: ["inspect"]) }
+    }
+
+    @Test(arguments: [
+        "[]", #"[{"required":true}]"#, #"[{"name":"list"},{"name":"list"}]"#, #"[{"name":"bad name"}]"#, #"["list"]"#, "null",
+    ])
+    func rejectsAnInvalidOperationList(_ operations: String) {
+        #expect(throws: Discovery.Issue.invalidDefinition) { try resolved(operations) }
+    }
+}
