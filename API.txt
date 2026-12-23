@@ -7309,6 +7309,17 @@ WorkshopContracts | WorkshopContracts.PublishedData.Icon conformsTo Swift.Sendab
 WorkshopContracts | WorkshopContracts.PublishedData.Icon conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.PublishedResultSPI conformsTo WorkshopContracts.CachedResultSPI
 WorkshopContracts | WorkshopContracts.PublishedResultSPI.requestRefresh() async throws -> WorkshopContracts.CacheStorage.Snapshot<A.Value> requirementOf WorkshopContracts.PublishedResultSPI
+WorkshopContracts | WorkshopContracts.RecoveryOffer conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.RecoveryOffer conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.RecoveryOffer conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.Registration.Action conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.Registration.Action conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.Registration.Action conformsTo Swift.Equatable
@@ -7376,6 +7387,19 @@ WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.Deco
 WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.ReplyResuming.appIsClosing(stoppingReplies: Swift.Bool) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.backgroundWorkEnded(in: WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.claim(in: WorkshopContracts.ResumableChat) -> WorkshopContracts.RecoveryOffer? requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.forget(WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.recoveryRefused(in: WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.recoverySettled(in: WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyBegan(in: WorkshopContracts.ResumableChat, projectID: Swift.String, turnID: Swift.String, route: WorkshopContracts.ResumableRoute, at: Foundation.Date) -> Swift.Bool requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyEnded(in: WorkshopContracts.ResumableChat, turnID: Swift.String, hasOpenWork: Swift.Bool) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyMoved(in: WorkshopContracts.ResumableChat, turnID: Swift.String, to: WorkshopContracts.ResumableRoute) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyWasUnreachable(in: WorkshopContracts.ResumableChat, turnID: Swift.String) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.settlingTime : Swift.Duration requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.waiting(in: WorkshopContracts.ResumableChat) -> WorkshopContracts.RecoveryOffer? requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResumingProvider.open(fileURL: Foundation.URL, isEnabled: @Swift.MainActor @Sendable () -> Swift.Bool) -> WorkshopContracts.ReplyResuming requirementOf WorkshopContracts.ReplyResumingProvider
 WorkshopContracts | WorkshopContracts.Request conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.Request conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.Request conformsTo Swift.Sendable
@@ -7385,6 +7409,18 @@ WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.Enco
 WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.Equatable
 WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.ReviewBrief conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.ReviewBrief conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.ReviewBrief conformsTo Swift.Equatable
@@ -8457,6 +8493,16 @@ WorkshopContracts.PublishedData.Icon.sha256 | let sha256: String
 WorkshopContracts.PublishedData.contract | static let contract: String
 WorkshopContracts.PublishedResultSPI | @MainActor protocol PublishedResultSPI<Value> : CachedResultSPI
 WorkshopContracts.PublishedResultSPI.requestRefresh() | @MainActor func requestRefresh() async throws -> CacheStorage.Snapshot<Self.Value>
+WorkshopContracts.RecoveryOffer | struct RecoveryOffer
+WorkshopContracts.RecoveryOffer.init(reason:turnID:route:) | init(reason: RecoveryReason, turnID: String, route: ResumableRoute)
+WorkshopContracts.RecoveryOffer.reason | let reason: RecoveryReason
+WorkshopContracts.RecoveryOffer.route | let route: ResumableRoute
+WorkshopContracts.RecoveryOffer.turnID | let turnID: String
+WorkshopContracts.RecoveryReason | enum RecoveryReason
+WorkshopContracts.RecoveryReason.backgroundWorkLost | case backgroundWorkLost
+WorkshopContracts.RecoveryReason.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.RecoveryReason.message | var message: String { get }
+WorkshopContracts.RecoveryReason.replyCutOff | case replyCutOff
 WorkshopContracts.Registration | enum Registration
 WorkshopContracts.Registration.Action | enum Action
 WorkshopContracts.Registration.Action.create(name:fields:using:) | case create(name: String, fields: [Registration.Field], using: Registration.ExternalID?)
@@ -8545,6 +8591,21 @@ WorkshopContracts.Registration.Receipt.profile | let profile: Registration.Profi
 WorkshopContracts.Registration.Receipt.revision | let revision: Int
 WorkshopContracts.Registration.connector | static let connector: String
 WorkshopContracts.Registration.contract | static let contract: String
+WorkshopContracts.ReplyResuming | @MainActor protocol ReplyResuming : AnyObject
+WorkshopContracts.ReplyResuming.appIsClosing(stoppingReplies:) | @MainActor func appIsClosing(stoppingReplies: Bool)
+WorkshopContracts.ReplyResuming.backgroundWorkEnded(in:) | @MainActor func backgroundWorkEnded(in chat: ResumableChat)
+WorkshopContracts.ReplyResuming.claim(in:) | @MainActor func claim(in chat: ResumableChat) -> RecoveryOffer?
+WorkshopContracts.ReplyResuming.forget(_:) | @MainActor func forget(_ chat: ResumableChat)
+WorkshopContracts.ReplyResuming.recoveryRefused(in:) | @MainActor func recoveryRefused(in chat: ResumableChat)
+WorkshopContracts.ReplyResuming.recoverySettled(in:) | @MainActor func recoverySettled(in chat: ResumableChat)
+WorkshopContracts.ReplyResuming.replyBegan(in:projectID:turnID:route:at:) | @discardableResult @MainActor func replyBegan(in chat: ResumableChat, projectID: String, turnID: String, route: ResumableRoute, at date: Date) -> Bool
+WorkshopContracts.ReplyResuming.replyEnded(in:turnID:hasOpenWork:) | @MainActor func replyEnded(in chat: ResumableChat, turnID: String, hasOpenWork: Bool)
+WorkshopContracts.ReplyResuming.replyMoved(in:turnID:to:) | @MainActor func replyMoved(in chat: ResumableChat, turnID: String, to route: ResumableRoute)
+WorkshopContracts.ReplyResuming.replyWasUnreachable(in:turnID:) | @MainActor func replyWasUnreachable(in chat: ResumableChat, turnID: String)
+WorkshopContracts.ReplyResuming.settlingTime | @MainActor var settlingTime: Duration { get }
+WorkshopContracts.ReplyResuming.waiting(in:) | @MainActor func waiting(in chat: ResumableChat) -> RecoveryOffer?
+WorkshopContracts.ReplyResumingProvider | @MainActor protocol ReplyResumingProvider
+WorkshopContracts.ReplyResumingProvider.open(fileURL:isEnabled:) | @MainActor func open(fileURL: URL, isEnabled: @escaping @MainActor @Sendable () -> Bool) -> any ReplyResuming
 WorkshopContracts.Request | struct Request<Params> where Params : Decodable, Params : Encodable, Params : Sendable
 WorkshopContracts.Request.contract | let contract: String
 WorkshopContracts.Request.id | let id: String
@@ -8562,6 +8623,16 @@ WorkshopContracts.ResolvedSettingValue.revision | let revision: Int
 WorkshopContracts.ResolvedSettingValue.settingID | let settingID: String
 WorkshopContracts.ResolvedSettingValue.source | let source: SettingsScopeID?
 WorkshopContracts.ResolvedSettingValue.value | let value: SettingValue
+WorkshopContracts.ResumableChat | struct ResumableChat
+WorkshopContracts.ResumableChat.archive | let archive: String
+WorkshopContracts.ResumableChat.init(archive:threadID:) | init(archive: String, threadID: String)
+WorkshopContracts.ResumableChat.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.ResumableChat.threadID | let threadID: String
+WorkshopContracts.ResumableRoute | struct ResumableRoute
+WorkshopContracts.ResumableRoute.accountID | let accountID: String?
+WorkshopContracts.ResumableRoute.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.ResumableRoute.init(modelID:accountID:) | init(modelID: String, accountID: String?)
+WorkshopContracts.ResumableRoute.modelID | let modelID: String
 WorkshopContracts.ReviewBrief | struct ReviewBrief
 WorkshopContracts.ReviewBrief.Field | struct Field
 WorkshopContracts.ReviewBrief.Field.control | var control: String { get }
