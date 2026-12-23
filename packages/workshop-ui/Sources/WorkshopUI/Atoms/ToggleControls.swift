@@ -2,6 +2,15 @@ import SwiftUI
 import UIBase
 import WorkshopTheme
 
+/// Draws the label as given. The system's plain style dims all of a disabled label, which
+/// would hide whether a locked control is on.
+@available(macOS 14, *)
+private struct ToggleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+    }
+}
+
 /// Token-driven square switch toggle style.
 @available(macOS 14, *)
 public struct SwitchToggleStyle: ToggleStyle {
@@ -35,13 +44,13 @@ private struct SwitchToggleBody: View {
         } label: {
             HStack(spacing: theme.space.s2) {
                 configuration.label
+                    .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
                 track
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ToggleButtonStyle())
         .focused($isFocused)
-        .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
         .onHover { isHovered = $0 }
         .workshopCursor(.pointingHand)
         .accessibilityAddTraits(.isToggle)
@@ -49,14 +58,20 @@ private struct SwitchToggleBody: View {
     }
 
     private var track: some View {
-        let trackFill = configuration.isOn ? theme.colors.accent : theme.colors.bg300
+        // A dimmed accent hides the thumb, so a locked switch uses muted colours instead.
+        let trackFill = configuration.isOn && isEnabled ? theme.colors.accent : theme.colors.bg300
         let borderColor: ThemeColor = {
+            guard isEnabled else { return theme.colors.line300 }
             if configuration.isOn {
-                return isEnabled && isHovered ? theme.colors.accentHover : theme.colors.accent
+                return isHovered ? theme.colors.accentHover : theme.colors.accent
             }
-            return isEnabled && isHovered ? theme.colors.accentText : theme.colors.line300
+            return isHovered ? theme.colors.accentText : theme.colors.line300
         }()
-        let thumbFill = configuration.isOn ? theme.colors.onAccent : theme.colors.text200
+        let thumbFill: ThemeColor = if isEnabled {
+            configuration.isOn ? theme.colors.onAccent : theme.colors.text200
+        } else {
+            theme.colors.text300
+        }
 
         return ZStack(alignment: configuration.isOn ? .trailing : .leading) {
             Rectangle()
@@ -107,12 +122,12 @@ private struct CheckboxToggleBody: View {
             HStack(spacing: theme.space.s2) {
                 box
                 configuration.label
+                    .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ToggleButtonStyle())
         .focused($isFocused)
-        .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
         .onHover { isHovered = $0 }
         .workshopCursor(.pointingHand)
         .accessibilityAddTraits(.isToggle)
@@ -120,12 +135,14 @@ private struct CheckboxToggleBody: View {
     }
 
     private var box: some View {
-        let fill = configuration.isOn ? theme.colors.accent : theme.colors.bg100
+        // A dimmed accent hides the check mark, so a locked box uses muted colours instead.
+        let fill = configuration.isOn && isEnabled ? theme.colors.accent : theme.colors.bg100
         let borderColor: ThemeColor = {
+            guard isEnabled else { return theme.colors.line300 }
             if configuration.isOn {
                 return theme.colors.accent
             }
-            return isEnabled && isHovered ? theme.colors.accentText : theme.colors.line300
+            return isHovered ? theme.colors.accentText : theme.colors.line300
         }()
 
         return ZStack {
@@ -135,7 +152,7 @@ private struct CheckboxToggleBody: View {
             if configuration.isOn {
                 Image(systemName: "checkmark")
                     .font(theme.font(\.axis, weight: .bold))
-                    .foregroundStyle(theme.color(\.onAccent))
+                    .foregroundStyle(theme.color(isEnabled ? \.onAccent : \.text300))
             }
         }
         .frame(width: theme.size.icon, height: theme.size.icon)
