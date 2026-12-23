@@ -27,13 +27,14 @@ struct ReplyResumingTests {
         #expect(chat != ResumableChat(archive: "owner/web", threadID: "other"))
     }
 
-    @Test @MainActor func aHostReachesThePolicyThroughTheProvider() {
+    @Test @MainActor func aHostReachesThePolicyThroughTheProvider() throws {
+        let markers = try #require(URL(string: "memory:markers"))
         let provider: any ReplyResumingProvider = OneOfferProvider(offer: RecoveryOffer(reason: .replyCutOff, turnID: "t1", route: route))
-        let on = provider.open(fileURL: URL(fileURLWithPath: "/unused"), isEnabled: { true })
+        let on = provider.open(fileURL: markers, isEnabled: { true })
         #expect(on.claim(in: chat) == RecoveryOffer(reason: .replyCutOff, turnID: "t1", route: route))
         #expect(on.waiting(in: chat) == nil)
         #expect(on.replyBegan(in: chat, projectID: "web", turnID: "t2", route: route, at: .now))
-        let off = provider.open(fileURL: URL(fileURLWithPath: "/unused"), isEnabled: { false })
+        let off = provider.open(fileURL: markers, isEnabled: { false })
         #expect(off.claim(in: chat) == nil)
     }
 }
