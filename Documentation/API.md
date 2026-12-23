@@ -79,3 +79,11 @@ The CLI accepts only caller-supplied inputs. The signing command accepts a tempo
 ## Ask for the person's attention
 
 Call `requestingAttention(_:)` on a `NotificationRequest` when a question, an approval, a finished task or a failure needs the person. The kind decides the urgency. Give each request a correlation ID of 1 to 128 bytes that is unique within your plugin, and a `NotificationTarget` that names the surface to open. Post the same ID again to replace the request. Call `NotificationsPort.withdraw(correlationID:by:)` once it is resolved, so that a stale notification disappears. The host must check the caller's identity, because a scope is only a claim. Requests without attention behave as before. [Attention tests](../packages/spi-kernel/Tests/SPIKernelTests/NotificationAttentionTests.swift) cover the plugin seam, ownership and older implementations.
+
+## Create and link projects
+
+Three ports in `SPIKernel` prepare a project for a host to register. Each lists every provider, then sends a request only to the one that a person picked. They check requests before sending them and replies before returning them.
+
+- `ProjectSourcePort` lists project sources and their wizard steps, and creates or adopts a folder. With no source installed it offers the built-in local folder, which the host adopts itself.
+- `ProjectTemplatePort` lists templates and returns their files as data. It refuses paths that leave the project, touch `.git` or collide on macOS. The host must still check for links in the folder when it writes the files.
+- `SCMProviderPort` now also lists organizations, creates repositories and links remotes. A new repository is private unless the request says otherwise. The host must ask the person before it sends `createRepository`.

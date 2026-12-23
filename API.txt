@@ -1089,6 +1089,12 @@ SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.Hashable
 SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.Identifiable
 SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.Sendable
 SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.Decodable
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.Encodable
@@ -1099,6 +1105,109 @@ SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.Sendable
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.ProjectRegistryPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.ProjectRegistryPort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourcePort conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourcePort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplatePort conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplatePort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.ProjectsHubAccessMode conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.ProjectsHubAccessMode conformsTo Swift.Decodable
 SPIKernel | SPIKernel.ProjectsHubAccessMode conformsTo Swift.Encodable
@@ -1152,6 +1261,10 @@ SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.Encodable
 SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.Equatable
 SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.Sendable
 SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMAccountSummary conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMAccountSummary conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMAccountSummary conformsTo Swift.Equatable
@@ -1169,6 +1282,29 @@ SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.Equatable
 SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.Encodable
@@ -1179,11 +1315,29 @@ SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMProviderPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMProviderPort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Equatable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMRepositoryDescriptor conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMRepositoryDescriptor conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMRepositoryDescriptor conformsTo Swift.Equatable
@@ -1196,6 +1350,14 @@ SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Equatable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SandboxAttachPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SandboxAttachPort conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SandboxConfinement conformsTo SPIKernel.SandboxOpenValue
@@ -3868,6 +4030,14 @@ SPIKernel.ProjectAccountPool.init(from:) | init(from decoder: any Decoder) throw
 SPIKernel.ProjectAccountPool.init(projectID:target:entries:continuationPolicy:) | init(projectID: String, target: String = "mac-local", entries: [AccountPoolEntry] = [], continuationPolicy: AccountContinuationPolicy = .default)
 SPIKernel.ProjectAccountPool.projectID | let projectID: String
 SPIKernel.ProjectAccountPool.target | let target: String
+SPIKernel.ProjectDraft | struct ProjectDraft
+SPIKernel.ProjectDraft.defaultBranch | let defaultBranch: String
+SPIKernel.ProjectDraft.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectDraft.init(name:localPath:defaultBranch:remoteURL:owner:) | init(name: String, localPath: String, defaultBranch: String, remoteURL: String? = nil, owner: String? = nil)
+SPIKernel.ProjectDraft.localPath | let localPath: String
+SPIKernel.ProjectDraft.name | let name: String
+SPIKernel.ProjectDraft.owner | let owner: String?
+SPIKernel.ProjectDraft.remoteURL | let remoteURL: String?
 SPIKernel.ProjectOpenBehavior | enum ProjectOpenBehavior
 SPIKernel.ProjectOpenBehavior.alwaysNewWindow | case alwaysNewWindow
 SPIKernel.ProjectOpenBehavior.focusOrNewWindow | case focusOrNewWindow
@@ -3887,6 +4057,126 @@ SPIKernel.ProjectRegistryPort.scanLocalRepositories(rootDirectory:) | func scanL
 SPIKernel.ProjectRegistryPort.setStorageConfig(_:) | func setStorageConfig(_ config: LocalStorageConfiguration) throws -> LocalStorageConfiguration
 SPIKernel.ProjectRootDeriver | enum ProjectRootDeriver
 SPIKernel.ProjectRootDeriver.derive(from:) | static func derive(from samplePaths: [String]) -> DerivedRootProposal
+SPIKernel.ProjectSourceDescription | struct ProjectSourceDescription
+SPIKernel.ProjectSourceDescription.displayName | let displayName: String
+SPIKernel.ProjectSourceDescription.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectSourceDescription.init(sourceID:displayName:kinds:requiresAccount:) | init(sourceID: String, displayName: String, kinds: [ProjectWizardKind], requiresAccount: Bool)
+SPIKernel.ProjectSourceDescription.kinds | let kinds: [ProjectWizardKind]
+SPIKernel.ProjectSourceDescription.requiresAccount | let requiresAccount: Bool
+SPIKernel.ProjectSourceDescription.sourceID | let sourceID: String
+SPIKernel.ProjectSourceListing | struct ProjectSourceListing
+SPIKernel.ProjectSourceListing.id | var id: String { get }
+SPIKernel.ProjectSourceListing.init(providerID:source:) | init(providerID: String, source: ProjectSourceDescription)
+SPIKernel.ProjectSourceListing.providerID | let providerID: String
+SPIKernel.ProjectSourceListing.source | let source: ProjectSourceDescription
+SPIKernel.ProjectSourcePort | struct ProjectSourcePort
+SPIKernel.ProjectSourcePort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String] = []) -> SpiSelectionPlan
+SPIKernel.ProjectSourcePort.adopt(_:providerID:) | func adopt(_ request: ProjectSourceRequest, providerID: String) throws -> ProjectSourceResult
+SPIKernel.ProjectSourcePort.builtIn | static let builtIn: ProjectSourceListing
+SPIKernel.ProjectSourcePort.builtInSteps | static let builtInSteps: [ProjectWizardStep]
+SPIKernel.ProjectSourcePort.contract | static let contract: String
+SPIKernel.ProjectSourcePort.create(_:providerID:) | func create(_ request: ProjectSourceRequest, providerID: String) throws -> ProjectSourceResult
+SPIKernel.ProjectSourcePort.defaultRange | static let defaultRange: String
+SPIKernel.ProjectSourcePort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = ProjectSourcePort.defaultRange)
+SPIKernel.ProjectSourcePort.sources() | func sources() -> [ProjectSourceListing]
+SPIKernel.ProjectSourcePort.wizardSteps(_:providerID:) | func wizardSteps(_ kind: ProjectWizardKind, providerID: String) throws -> [ProjectWizardStep]
+SPIKernel.ProjectSourceRequest | struct ProjectSourceRequest
+SPIKernel.ProjectSourceRequest.answers | let answers: [ProjectWizardAnswer]
+SPIKernel.ProjectSourceRequest.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectSourceRequest.init(requestID:answers:) | init(requestID: String, answers: [ProjectWizardAnswer])
+SPIKernel.ProjectSourceRequest.requestID | let requestID: String
+SPIKernel.ProjectSourceResult | struct ProjectSourceResult
+SPIKernel.ProjectSourceResult.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectSourceResult.init(project:warnings:) | init(project: ProjectDraft, warnings: [String] = [])
+SPIKernel.ProjectSourceResult.project | let project: ProjectDraft
+SPIKernel.ProjectSourceResult.warnings | let warnings: [String]
+SPIKernel.ProjectTemplate | struct ProjectTemplate
+SPIKernel.ProjectTemplate.iconSystemName | let iconSystemName: String?
+SPIKernel.ProjectTemplate.id | let id: String
+SPIKernel.ProjectTemplate.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectTemplate.init(id:name:summary:iconSystemName:) | init(id: String, name: String, summary: String, iconSystemName: String? = nil)
+SPIKernel.ProjectTemplate.name | let name: String
+SPIKernel.ProjectTemplate.summary | let summary: String
+SPIKernel.ProjectTemplateFile | struct ProjectTemplateFile
+SPIKernel.ProjectTemplateFile.Encoding | enum Encoding
+SPIKernel.ProjectTemplateFile.Encoding.base64 | case base64
+SPIKernel.ProjectTemplateFile.Encoding.init(rawValue:) | init?(rawValue: String)
+SPIKernel.ProjectTemplateFile.Encoding.utf8 | case utf8
+SPIKernel.ProjectTemplateFile.content | let content: String
+SPIKernel.ProjectTemplateFile.data | var data: Data? { get }
+SPIKernel.ProjectTemplateFile.encoding | let encoding: ProjectTemplateFile.Encoding
+SPIKernel.ProjectTemplateFile.executable | let executable: Bool?
+SPIKernel.ProjectTemplateFile.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectTemplateFile.init(path:content:encoding:executable:) | init(path: String, content: String, encoding: ProjectTemplateFile.Encoding = .utf8, executable: Bool? = nil)
+SPIKernel.ProjectTemplateFile.isExecutable | var isExecutable: Bool { get }
+SPIKernel.ProjectTemplateFile.path | let path: String
+SPIKernel.ProjectTemplateListing | struct ProjectTemplateListing
+SPIKernel.ProjectTemplateListing.init(providerID:template:) | init(providerID: String, template: ProjectTemplate)
+SPIKernel.ProjectTemplateListing.providerID | let providerID: String
+SPIKernel.ProjectTemplateListing.template | let template: ProjectTemplate
+SPIKernel.ProjectTemplatePort | struct ProjectTemplatePort
+SPIKernel.ProjectTemplatePort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String] = []) -> SpiSelectionPlan
+SPIKernel.ProjectTemplatePort.contract | static let contract: String
+SPIKernel.ProjectTemplatePort.defaultRange | static let defaultRange: String
+SPIKernel.ProjectTemplatePort.empty | static let empty: ProjectTemplateListing
+SPIKernel.ProjectTemplatePort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = ProjectTemplatePort.defaultRange)
+SPIKernel.ProjectTemplatePort.maximumContentLength | static let maximumContentLength: Int
+SPIKernel.ProjectTemplatePort.maximumFiles | static let maximumFiles: Int
+SPIKernel.ProjectTemplatePort.render(_:projectName:) | func render(_ listing: ProjectTemplateListing, projectName: String) throws -> [ProjectTemplateFile]
+SPIKernel.ProjectTemplatePort.templates() | func templates() -> [ProjectTemplateListing]
+SPIKernel.ProjectWizardAnswer | struct ProjectWizardAnswer
+SPIKernel.ProjectWizardAnswer.fieldID | let fieldID: String
+SPIKernel.ProjectWizardAnswer.init(fieldID:value:) | init(fieldID: String, value: ProjectWizardValue)
+SPIKernel.ProjectWizardAnswer.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardAnswer.value | let value: ProjectWizardValue
+SPIKernel.ProjectWizardCondition | struct ProjectWizardCondition
+SPIKernel.ProjectWizardCondition.equals | let equals: ProjectWizardValue
+SPIKernel.ProjectWizardCondition.fieldID | let fieldID: String
+SPIKernel.ProjectWizardCondition.init(fieldID:equals:) | init(fieldID: String, equals: ProjectWizardValue)
+SPIKernel.ProjectWizardCondition.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardControl | enum ProjectWizardControl
+SPIKernel.ProjectWizardControl.choice(options:defaultValue:) | case choice(options: [ProjectWizardOption], defaultValue: String? = nil)
+SPIKernel.ProjectWizardControl.folder(mustExist:defaultValue:) | case folder(mustExist: Bool, defaultValue: String? = nil)
+SPIKernel.ProjectWizardControl.projectTemplate | case projectTemplate
+SPIKernel.ProjectWizardControl.scmAccount | case scmAccount
+SPIKernel.ProjectWizardControl.scmOrganization(accountField:) | case scmOrganization(accountField: String)
+SPIKernel.ProjectWizardControl.scmRepository(accountField:) | case scmRepository(accountField: String)
+SPIKernel.ProjectWizardControl.text(placeholder:defaultValue:maxLength:) | case text(placeholder: String? = nil, defaultValue: String? = nil, maxLength: Int? = nil)
+SPIKernel.ProjectWizardControl.toggle(defaultValue:) | case toggle(defaultValue: Bool)
+SPIKernel.ProjectWizardField | struct ProjectWizardField
+SPIKernel.ProjectWizardField.control | let control: ProjectWizardControl
+SPIKernel.ProjectWizardField.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.ProjectWizardField.help | let help: String?
+SPIKernel.ProjectWizardField.id | let id: String
+SPIKernel.ProjectWizardField.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardField.init(id:label:isRequired:help:visibleWhen:control:) | init(id: String, label: String, isRequired: Bool, help: String? = nil, visibleWhen: ProjectWizardCondition? = nil, control: ProjectWizardControl)
+SPIKernel.ProjectWizardField.isRequired | let isRequired: Bool
+SPIKernel.ProjectWizardField.label | let label: String
+SPIKernel.ProjectWizardField.visibleWhen | let visibleWhen: ProjectWizardCondition?
+SPIKernel.ProjectWizardKind | enum ProjectWizardKind
+SPIKernel.ProjectWizardKind.existing | case existing
+SPIKernel.ProjectWizardKind.init(rawValue:) | init?(rawValue: String)
+SPIKernel.ProjectWizardKind.new | case new
+SPIKernel.ProjectWizardOption | struct ProjectWizardOption
+SPIKernel.ProjectWizardOption.detail | let detail: String?
+SPIKernel.ProjectWizardOption.disabledReason | let disabledReason: String?
+SPIKernel.ProjectWizardOption.id | var id: String { get }
+SPIKernel.ProjectWizardOption.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardOption.init(value:label:detail:disabledReason:) | init(value: String, label: String, detail: String? = nil, disabledReason: String? = nil)
+SPIKernel.ProjectWizardOption.label | let label: String
+SPIKernel.ProjectWizardOption.value | let value: String
+SPIKernel.ProjectWizardStep | struct ProjectWizardStep
+SPIKernel.ProjectWizardStep.fields | let fields: [ProjectWizardField]
+SPIKernel.ProjectWizardStep.id | let id: String
+SPIKernel.ProjectWizardStep.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardStep.init(id:title:summary:fields:) | init(id: String, title: String, summary: String? = nil, fields: [ProjectWizardField])
+SPIKernel.ProjectWizardStep.summary | let summary: String?
+SPIKernel.ProjectWizardStep.title | let title: String
+SPIKernel.ProjectWizardValue | enum ProjectWizardValue
+SPIKernel.ProjectWizardValue.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.ProjectWizardValue.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardValue.text(_:) | case text(String)
+SPIKernel.ProjectWizardValue.toggle(_:) | case toggle(Bool)
 SPIKernel.ProjectsHubAccessMode | enum ProjectsHubAccessMode
 SPIKernel.ProjectsHubAccessMode.floatingPaletteOnly | case floatingPaletteOnly
 SPIKernel.ProjectsHubAccessMode.init(rawValue:) | init?(rawValue: String)
@@ -3970,6 +4260,10 @@ SPIKernel.RulebookSyncResult.init(from:) | init(from decoder: any Decoder) throw
 SPIKernel.RulebookSyncResult.init(synced:changedFiles:checkOnly:providerId:) | init(synced: Bool, changedFiles: [String] = [], checkOnly: Bool = false, providerId: String? = nil)
 SPIKernel.RulebookSyncResult.providerId | let providerId: String?
 SPIKernel.RulebookSyncResult.synced | let synced: Bool
+SPIKernel.SCMAccountListing | struct SCMAccountListing
+SPIKernel.SCMAccountListing.account | let account: SCMAccountSummary
+SPIKernel.SCMAccountListing.init(providerID:account:) | init(providerID: String, account: SCMAccountSummary)
+SPIKernel.SCMAccountListing.providerID | let providerID: String
 SPIKernel.SCMAccountSummary | struct SCMAccountSummary
 SPIKernel.SCMAccountSummary.active | let active: Bool
 SPIKernel.SCMAccountSummary.avatarURL | let avatarURL: String?
@@ -3995,6 +4289,30 @@ SPIKernel.SCMCloneResult.localPath | let localPath: String
 SPIKernel.SCMCloneResult.message | let message: String
 SPIKernel.SCMCloneResult.ok | let ok: Bool
 SPIKernel.SCMCloneResult.repository | let repository: SCMRepositoryDescriptor?
+SPIKernel.SCMCreateRestriction | enum SCMCreateRestriction
+SPIKernel.SCMCreateRestriction.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMCreateRestriction.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SCMCreateRestriction.memberPolicy | case memberPolicy
+SPIKernel.SCMCreateRestriction.notPermitted | case notPermitted
+SPIKernel.SCMCreateRestriction.ssoRequired | case ssoRequired
+SPIKernel.SCMCreateRestriction.unknown | case unknown
+SPIKernel.SCMOrganization | struct SCMOrganization
+SPIKernel.SCMOrganization.allowedVisibilities | let allowedVisibilities: [SCMRepositoryVisibility]?
+SPIKernel.SCMOrganization.avatarURL | let avatarURL: String?
+SPIKernel.SCMOrganization.canCreateRepository | let canCreateRepository: Bool
+SPIKernel.SCMOrganization.createRestriction | let createRestriction: SCMCreateRestriction?
+SPIKernel.SCMOrganization.displayName | let displayName: String?
+SPIKernel.SCMOrganization.id | let id: String
+SPIKernel.SCMOrganization.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMOrganization.init(id:login:displayName:avatarURL:kind:canCreateRepository:createRestriction:allowedVisibilities:) | init(id: String, login: String, displayName: String? = nil, avatarURL: String? = nil, kind: SCMOwnerKind, canCreateRepository: Bool, createRestriction: SCMCreateRestriction? = nil, allowedVisibilities: [SCMRepositoryVisibility]? = nil)
+SPIKernel.SCMOrganization.kind | let kind: SCMOwnerKind
+SPIKernel.SCMOrganization.login | let login: String
+SPIKernel.SCMOwnerKind | enum SCMOwnerKind
+SPIKernel.SCMOwnerKind.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMOwnerKind.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SCMOwnerKind.organization | case organization
+SPIKernel.SCMOwnerKind.unknown | case unknown
+SPIKernel.SCMOwnerKind.user | case user
 SPIKernel.SCMProviderKind | enum SCMProviderKind
 SPIKernel.SCMProviderKind.bitbucket | case bitbucket
 SPIKernel.SCMProviderKind.gitCLI | case gitCLI
@@ -4002,20 +4320,50 @@ SPIKernel.SCMProviderKind.github | case github
 SPIKernel.SCMProviderKind.gitlab | case gitlab
 SPIKernel.SCMProviderKind.init(rawValue:) | init?(rawValue: String)
 SPIKernel.SCMProviderPort | struct SCMProviderPort
+SPIKernel.SCMProviderPort.accountListings() | func accountListings() -> [SCMAccountListing]
 SPIKernel.SCMProviderPort.accounts() | func accounts() -> [SCMAccountSummary]
 SPIKernel.SCMProviderPort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String] = []) -> SpiSelectionPlan
 SPIKernel.SCMProviderPort.cloneRepository(_:) | func cloneRepository(_ request: SCMCloneRequest) throws -> SCMCloneResult
 SPIKernel.SCMProviderPort.contract | static let contract: String
+SPIKernel.SCMProviderPort.createRepository(_:providerID:) | func createRepository(_ request: SCMRepositoryCreateRequest, providerID: String) throws -> SCMRepositoryDescriptor
 SPIKernel.SCMProviderPort.defaultRange | static let defaultRange: String
 SPIKernel.SCMProviderPort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = SCMProviderPort.defaultRange)
 SPIKernel.SCMProviderPort.inspectRepository(path:) | func inspectRepository(path: String) throws -> SCMRepositoryDescriptor?
+SPIKernel.SCMProviderPort.linkRemote(_:providerID:) | func linkRemote(_ request: SCMRemoteLinkRequest, providerID: String) throws -> SCMRemoteLinkResult
 SPIKernel.SCMProviderPort.listRepositories(query:) | func listRepositories(query: SCMRepositoryQuery = SCMRepositoryQuery()) -> SCMRepositoryCollectionResult
+SPIKernel.SCMProviderPort.organizations(accountID:providerID:) | func organizations(accountID: String, providerID: String) throws -> [SCMOrganization]
+SPIKernel.SCMRemoteLinkRequest | struct SCMRemoteLinkRequest
+SPIKernel.SCMRemoteLinkRequest.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMRemoteLinkRequest.init(path:remoteURL:remoteName:replaceExisting:) | init(path: String, remoteURL: String, remoteName: String? = nil, replaceExisting: Bool? = nil)
+SPIKernel.SCMRemoteLinkRequest.isValidRemoteURL(_:) | static func isValidRemoteURL(_ url: String) -> Bool
+SPIKernel.SCMRemoteLinkRequest.path | let path: String
+SPIKernel.SCMRemoteLinkRequest.remoteName | let remoteName: String?
+SPIKernel.SCMRemoteLinkRequest.remoteURL | let remoteURL: String
+SPIKernel.SCMRemoteLinkRequest.replaceExisting | let replaceExisting: Bool?
+SPIKernel.SCMRemoteLinkResult | struct SCMRemoteLinkResult
+SPIKernel.SCMRemoteLinkResult.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMRemoteLinkResult.init(path:remoteName:remoteURL:previousRemoteURL:) | init(path: String, remoteName: String, remoteURL: String, previousRemoteURL: String? = nil)
+SPIKernel.SCMRemoteLinkResult.path | let path: String
+SPIKernel.SCMRemoteLinkResult.previousRemoteURL | let previousRemoteURL: String?
+SPIKernel.SCMRemoteLinkResult.remoteName | let remoteName: String
+SPIKernel.SCMRemoteLinkResult.remoteURL | let remoteURL: String
 SPIKernel.SCMRepositoryCollectionResult | struct SCMRepositoryCollectionResult
 SPIKernel.SCMRepositoryCollectionResult.failedProviders | let failedProviders: [String]
 SPIKernel.SCMRepositoryCollectionResult.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SCMRepositoryCollectionResult.init(repositories:succeededProviders:failedProviders:) | init(repositories: [SCMRepositoryDescriptor], succeededProviders: [String], failedProviders: [String])
 SPIKernel.SCMRepositoryCollectionResult.repositories | let repositories: [SCMRepositoryDescriptor]
 SPIKernel.SCMRepositoryCollectionResult.succeededProviders | let succeededProviders: [String]
+SPIKernel.SCMRepositoryCreateRequest | struct SCMRepositoryCreateRequest
+SPIKernel.SCMRepositoryCreateRequest.accountID | let accountID: String
+SPIKernel.SCMRepositoryCreateRequest.description | let description: String?
+SPIKernel.SCMRepositoryCreateRequest.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMRepositoryCreateRequest.init(requestID:accountID:owner:name:visibility:description:) | init(requestID: String, accountID: String, owner: String, name: String, visibility: SCMRepositoryVisibility = .private, description: String? = nil)
+SPIKernel.SCMRepositoryCreateRequest.isValidName(_:) | static func isValidName(_ name: String) -> Bool
+SPIKernel.SCMRepositoryCreateRequest.maximumDescriptionLength | static let maximumDescriptionLength: Int
+SPIKernel.SCMRepositoryCreateRequest.name | let name: String
+SPIKernel.SCMRepositoryCreateRequest.owner | let owner: String
+SPIKernel.SCMRepositoryCreateRequest.requestID | let requestID: String
+SPIKernel.SCMRepositoryCreateRequest.visibility | let visibility: SCMRepositoryVisibility
 SPIKernel.SCMRepositoryDescriptor | struct SCMRepositoryDescriptor
 SPIKernel.SCMRepositoryDescriptor.cloneURL | let cloneURL: String
 SPIKernel.SCMRepositoryDescriptor.currentBranch | let currentBranch: String?
@@ -4040,6 +4388,11 @@ SPIKernel.SCMRepositoryQuery.init(accountID:search:includePrivate:limit:) | init
 SPIKernel.SCMRepositoryQuery.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SCMRepositoryQuery.limit | let limit: Int?
 SPIKernel.SCMRepositoryQuery.search | let search: String?
+SPIKernel.SCMRepositoryVisibility | enum SCMRepositoryVisibility
+SPIKernel.SCMRepositoryVisibility.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SCMRepositoryVisibility.internal | case `internal`
+SPIKernel.SCMRepositoryVisibility.private | case `private`
+SPIKernel.SCMRepositoryVisibility.public | case `public`
 SPIKernel.SandboxAttachPort | struct SandboxAttachPort
 SPIKernel.SandboxAttachPort.contract | static let contract: String
 SPIKernel.SandboxAttachPort.defaultRange | static let defaultRange: String

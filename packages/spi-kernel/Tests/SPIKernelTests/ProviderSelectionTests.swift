@@ -34,6 +34,8 @@ struct ProviderSelectionTests {
         Route(PluginInstallerPort.contract) { PluginInstallerPort(container: $0, injectedProviders: $1).activePlan() },
         Route(PolicyGuardPort.contract) { PolicyGuardPort(container: $0, injectedProviders: $1).activePlan() },
         Route(ProjectRegistryPort.contract) { ProjectRegistryPort(container: $0, injectedProviders: $1).activePlan() },
+        Route(ProjectSourcePort.contract) { ProjectSourcePort(container: $0, injectedProviders: $1).activePlan() },
+        Route(ProjectTemplatePort.contract) { ProjectTemplatePort(container: $0, injectedProviders: $1).activePlan() },
         Route(RulebookEnginePort.contract) { RulebookEnginePort(container: $0, injectedProviders: $1).activePlan() },
         Route(SCMProviderPort.contract) { SCMProviderPort(container: $0, injectedProviders: $1).activePlan() },
         Route(SecretProviderPort.contract) { SecretProviderPort(container: $0, injectedProviders: $1).activePlan() },
