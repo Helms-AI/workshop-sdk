@@ -5,8 +5,8 @@
   "stepUnits": 10,
   "baseline": {
     "lines": {
-      "covered": 30813,
-      "total": 31548
+      "covered": 30826,
+      "total": 31561
     },
     "statements": null,
     "functions": {
