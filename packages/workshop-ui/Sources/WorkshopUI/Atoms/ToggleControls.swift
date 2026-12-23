@@ -2,12 +2,13 @@ import SwiftUI
 import UIBase
 import WorkshopTheme
 
-/// Draws the label as given. The system's plain style dims all of a disabled label, which
-/// would hide whether a locked control is on.
+/// Makes the whole label clickable and draws it at full strength. The system's plain style
+/// dims all of a disabled label, which would hide whether a locked control is on.
 @available(macOS 14, *)
-private struct ToggleButtonStyle: ButtonStyle {
+struct ToggleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .contentShape(Rectangle())
     }
 }
 
@@ -47,7 +48,6 @@ private struct SwitchToggleBody: View {
                     .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
                 track
             }
-            .contentShape(Rectangle())
         }
         .buttonStyle(ToggleButtonStyle())
         .focused($isFocused)
@@ -124,7 +124,6 @@ private struct CheckboxToggleBody: View {
                 configuration.label
                     .opacity(isEnabled ? 1 : Metrics.disabledOpacity)
             }
-            .contentShape(Rectangle())
         }
         .buttonStyle(ToggleButtonStyle())
         .focused($isFocused)
