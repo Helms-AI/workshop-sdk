@@ -62,6 +62,13 @@ struct ProjectSourcePortTests {
         #expect(port.sources() == [ProjectSourceListing(providerID: "second", source: ProjectSourceDescription(
             sourceID: "github", displayName: "GitHub", kinds: [.new, .existing], requiresAccount: true
         ))])
+        #expect(port.sources().map(\.id) == ["second"])
+    }
+
+    @Test func aChoiceNeedsNoDefault() throws {
+        let choice = #"{"id":"x","control":"choice","label":"X","required":true,"options":[{"value":"a","label":"A"}]}"#
+        #expect(try steps(#"[{"id":"a","title":"A","fields":[\#(choice)]}]"#)[0].fields[0].control
+            == .choice(options: [.init(value: "a", label: "A")]))
     }
 
     @Test func withNoSourceAFolderCanStillBeAdopted() throws {
@@ -353,6 +360,23 @@ struct SCMRepositoryManagementTests {
             return try .fromEncodable(result)
         }]])
         #expect(try port.linkRemote(link, providerID: "first") == result)
+    }
+
+    @Test func whatIsLeftOutIsNotSent() throws {
+        let port = port(["first": [
+            "createRepository": { _, params in
+                #expect(params["description"] == nil)
+                return .object(["repository": try .fromEncodable(repository())])
+            },
+            "linkRemote": { _, params in
+                #expect(Set(params.keys) == ["path", "remoteURL"])
+                return try .fromEncodable(SCMRemoteLinkResult(path: "/tmp/app", remoteName: "origin", remoteURL: "https://h/o/r"))
+            },
+        ]])
+        let create = SCMRepositoryCreateRequest(requestID: "request-1", accountID: "me", owner: "Helms-AI", name: "app")
+        #expect(try port.createRepository(create, providerID: "first").name == "app")
+        let link = SCMRemoteLinkRequest(path: "/tmp/app", remoteURL: "https://h/o/r")
+        #expect(try port.linkRemote(link, providerID: "first").previousRemoteURL == nil)
     }
 
     @Test(arguments: [
