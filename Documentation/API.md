@@ -87,3 +87,7 @@ Three ports in `SPIKernel` prepare a project for a host to register. Each lists 
 - `ProjectSourcePort` lists project sources and their wizard steps, and creates or adopts a folder. With no source installed it offers the built-in local folder, which the host adopts itself.
 - `ProjectTemplatePort` lists templates and returns their files as data. It refuses paths that leave the project, touch `.git` or collide on macOS. The host must still check for links in the folder when it writes the files.
 - `SCMProviderPort` now also lists organizations, creates repositories and links remotes. A new repository is private unless the request says otherwise. The host must ask the person before it sends `createRepository`.
+
+## Continue a reply after a restart
+
+`ReplyResuming` in `WorkshopContracts` lets an Assistant plugin decide which cut-off replies continue after the host restarts. The plugin supplies a `ReplyResumingProvider`. The host opens it once, reports when replies start and end, and claims an offer before it sends anything, so that a crash cannot continue the same reply twice. `RecoveryReason` is a closed list with fixed messages, so nobody can send hidden text of their own. A message approves nothing. The host must still ask the person before any action that needs confirmation.
