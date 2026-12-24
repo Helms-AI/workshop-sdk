@@ -81,10 +81,14 @@ struct SnapshotTests {
     }
 
     @Test func themeGalleryStacksEveryTheme() throws {
-        let single = try Self.render(ThemedSample(theme: .helms) { ComponentGallery.tag.sample })
         let all = try Self.render(ThemeGallery { ComponentGallery.tag.sample })
-        #expect(all.pixelsHigh == single.pixelsHigh * ThemeTokens.all.count)
-        #expect(Self.matches(all.colorAt(x: 1, y: single.pixelsHigh * 2 + 1), ThemeTokens.helmsLight.colors.bg100))
+        // Themes differ in density, so each one has its own height.
+        var top = 0
+        for theme in ThemeTokens.all {
+            #expect(Self.matches(all.colorAt(x: 1, y: top + 1), theme.colors.bg100), "\(theme.name)")
+            top += try Self.render(ThemedSample(theme: theme) { ComponentGallery.tag.sample }).pixelsHigh
+        }
+        #expect(all.pixelsHigh == top)
     }
 
     @Test func emptyStateErrorFramesInRose() throws {
