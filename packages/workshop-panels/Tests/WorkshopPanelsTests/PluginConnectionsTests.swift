@@ -95,9 +95,9 @@ struct PluginConnectionsTests {
 
     @Test func aSavedChoiceComesBackUntilItIsRemoved() {
         let host = ConnectedHost()
-        host.saveState(Data("dense".utf8), as: "view")
+        #expect(host.saveState(Data("dense".utf8), as: "view"))
         #expect(host.savedState("view") == Data("dense".utf8))
-        host.saveState(nil, as: "view")
+        #expect(host.saveState(nil, as: "view"))
         #expect(host.savedState("view") == nil)
     }
 
