@@ -10,7 +10,9 @@
 
 ## Workshop themes in SDK 0.10.23
 
-`ThemeTokens` adds two themes, `workshopDay` and `workshopNight`, and 37 members: 30 colors, three radii, one size and three durations. `ThemeTokens.all` now has six themes. In the four earlier themes, each new color, radius and duration takes the value of an existing role and `blurPanel` is 0, so their look does not change. Existing calls need no changes. A `ThemeTokens` value saved as JSON by an earlier release lacks the new members and does not decode. Save the theme's ID instead.
+`ThemeTokens` adds two themes, `workshopDay` and `workshopNight`, and 40 members: 33 colors, three radii, one size and three durations. `ThemeTokens.all` now has six themes. In the four earlier themes, each new color, radius and duration takes the value of an existing role and `blurPanel` is 0, so their look does not change. Existing calls need no changes. A `ThemeTokens` value saved as JSON by an earlier release lacks the new members and does not decode. Save the theme's ID instead.
+
+Three of the colors, `request`, `requestFill` and `onRequest`, belong to cards that ask the person for approval or an answer. Apply `requestColors()` to such a card, and its primary button takes them. In the four earlier themes they equal the accent colors.
 
 The added members change the SDK-wide interface digest. Pin the verified 0.10.23 commit and use the interface digest from its signed `preview.json`. ABI epoch 2, the v2 manifest format and signed bindings are unchanged.
 

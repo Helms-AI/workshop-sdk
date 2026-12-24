@@ -1,7 +1,7 @@
 {
   "version": "0.10.23",
   "abiEpoch": 2,
-  "interfaceDigest": "bda0887f700228d1b98bfdb35dba26fda7b0153d60990e1096901bd3cd6451ea",
+  "interfaceDigest": "c844221f443407fc12892e99b79213887eaf324dcbc7ffb620495deb10422650",
   "swift": "6.0",
   "macOS": 14,
   "archive": "workshop-sdk-0.10.23.zip",
