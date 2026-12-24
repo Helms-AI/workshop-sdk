@@ -81,10 +81,14 @@ struct SnapshotTests {
     }
 
     @Test func themeGalleryStacksEveryTheme() throws {
-        let single = try Self.render(ThemedSample(theme: .helms) { ComponentGallery.tag.sample })
         let all = try Self.render(ThemeGallery { ComponentGallery.tag.sample })
-        #expect(all.pixelsHigh == single.pixelsHigh * ThemeTokens.all.count)
-        #expect(Self.matches(all.colorAt(x: 1, y: single.pixelsHigh * 2 + 1), ThemeTokens.helmsLight.colors.bg100))
+        // Themes differ in density, so each one has its own height.
+        var top = 0
+        for theme in ThemeTokens.all {
+            #expect(Self.matches(all.colorAt(x: 1, y: top + 1), theme.colors.bg100), "\(theme.name)")
+            top += try Self.render(ThemedSample(theme: theme) { ComponentGallery.tag.sample }).pixelsHigh
+        }
+        #expect(all.pixelsHigh == top)
     }
 
     @Test func emptyStateErrorFramesInRose() throws {
@@ -102,6 +106,14 @@ struct SnapshotTests {
         let bitmap = try Self.render(view.fixedSize(), width: 120)
         let center = bitmap.colorAt(x: bitmap.pixelsWide / 2, y: 2)
         #expect(Self.matches(center, theme.colors.accent))
+    }
+
+    /// Night and Day have request colors of their own. The older themes keep the accent.
+    @Test(arguments: ThemeTokens.all)
+    func primaryButtonOnARequestCardFillsWithTheRequestColor(theme: ThemeTokens) throws {
+        let view = Button("Allow once") {}.buttonStyle(.workshop(.primary)).requestColors().environment(\.workshopTheme, theme)
+        let bitmap = try Self.render(view.fixedSize(), width: 120)
+        #expect(Self.matches(bitmap.colorAt(x: bitmap.pixelsWide / 2, y: 2), theme.colors.requestFill))
     }
 
     @Test func streamingTextDrawsReleasedWordsOnly() throws {

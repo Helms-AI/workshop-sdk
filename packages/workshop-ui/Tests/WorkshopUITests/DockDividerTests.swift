@@ -78,7 +78,8 @@ struct DockDividerTests {
         let bitmap = NSBitmapImageRep(cgImage: try #require(renderer.cgImage))
         let strip = try #require(bitmap.colorAt(x: preferTrailing ? 12 : 1008, y: 20))
         let dock = try #require(bitmap.colorAt(x: preferTrailing ? 1008 : 12, y: 20))
-        let center = try #require(bitmap.colorAt(x: 510, y: 20))
+        // The middle of the main view, not of the window: a dense theme puts the divider there.
+        let center = try #require(bitmap.colorAt(x: preferTrailing ? 270 : 750, y: 20))
         #expect(strip != dock)
         #expect(strip != center)
         #expect(center != dock)

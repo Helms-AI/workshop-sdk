@@ -1089,6 +1089,12 @@ SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.Hashable
 SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.Identifiable
 SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.Sendable
 SPIKernel | SPIKernel.ProjectAccountPool conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectDraft conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.Decodable
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.Encodable
@@ -1099,6 +1105,109 @@ SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.Sendable
 SPIKernel | SPIKernel.ProjectOpenBehavior conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.ProjectRegistryPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.ProjectRegistryPort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceDescription conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceListing conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourcePort conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourcePort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceRequest conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectSourceResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplate conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplateFile conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplateFile.Encoding conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplateListing conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectTemplatePort conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectTemplatePort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardAnswer conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardCondition conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardControl conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardField conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardKind conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardOption conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardStep conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Decodable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Encodable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Equatable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Hashable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.Sendable
+SPIKernel | SPIKernel.ProjectWizardValue conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.ProjectsHubAccessMode conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.ProjectsHubAccessMode conformsTo Swift.Decodable
 SPIKernel | SPIKernel.ProjectsHubAccessMode conformsTo Swift.Encodable
@@ -1152,6 +1261,10 @@ SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.Encodable
 SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.Equatable
 SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.Sendable
 SPIKernel | SPIKernel.RulebookSyncResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMAccountListing conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMAccountSummary conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMAccountSummary conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMAccountSummary conformsTo Swift.Equatable
@@ -1169,6 +1282,29 @@ SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.Equatable
 SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMCloneResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMCreateRestriction conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Identifiable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMOrganization conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMOwnerKind conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.CaseIterable
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.Encodable
@@ -1179,11 +1315,29 @@ SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMProviderKind conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMProviderPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMProviderPort conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRemoteLinkRequest conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRemoteLinkResult conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Equatable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMRepositoryCollectionResult conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRepositoryCreateRequest conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SCMRepositoryDescriptor conformsTo Swift.Decodable
 SPIKernel | SPIKernel.SCMRepositoryDescriptor conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMRepositoryDescriptor conformsTo Swift.Equatable
@@ -1196,6 +1350,14 @@ SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Encodable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Equatable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SCMRepositoryQuery conformsTo Swift.SendableMetatype
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.CaseIterable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Decodable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Encodable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Equatable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Hashable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.RawRepresentable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.Sendable
+SPIKernel | SPIKernel.SCMRepositoryVisibility conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SandboxAttachPort conformsTo Swift.Sendable
 SPIKernel | SPIKernel.SandboxAttachPort conformsTo Swift.SendableMetatype
 SPIKernel | SPIKernel.SandboxConfinement conformsTo SPIKernel.SandboxOpenValue
@@ -3868,6 +4030,14 @@ SPIKernel.ProjectAccountPool.init(from:) | init(from decoder: any Decoder) throw
 SPIKernel.ProjectAccountPool.init(projectID:target:entries:continuationPolicy:) | init(projectID: String, target: String = "mac-local", entries: [AccountPoolEntry] = [], continuationPolicy: AccountContinuationPolicy = .default)
 SPIKernel.ProjectAccountPool.projectID | let projectID: String
 SPIKernel.ProjectAccountPool.target | let target: String
+SPIKernel.ProjectDraft | struct ProjectDraft
+SPIKernel.ProjectDraft.defaultBranch | let defaultBranch: String
+SPIKernel.ProjectDraft.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectDraft.init(name:localPath:defaultBranch:remoteURL:owner:) | init(name: String, localPath: String, defaultBranch: String, remoteURL: String? = nil, owner: String? = nil)
+SPIKernel.ProjectDraft.localPath | let localPath: String
+SPIKernel.ProjectDraft.name | let name: String
+SPIKernel.ProjectDraft.owner | let owner: String?
+SPIKernel.ProjectDraft.remoteURL | let remoteURL: String?
 SPIKernel.ProjectOpenBehavior | enum ProjectOpenBehavior
 SPIKernel.ProjectOpenBehavior.alwaysNewWindow | case alwaysNewWindow
 SPIKernel.ProjectOpenBehavior.focusOrNewWindow | case focusOrNewWindow
@@ -3887,6 +4057,126 @@ SPIKernel.ProjectRegistryPort.scanLocalRepositories(rootDirectory:) | func scanL
 SPIKernel.ProjectRegistryPort.setStorageConfig(_:) | func setStorageConfig(_ config: LocalStorageConfiguration) throws -> LocalStorageConfiguration
 SPIKernel.ProjectRootDeriver | enum ProjectRootDeriver
 SPIKernel.ProjectRootDeriver.derive(from:) | static func derive(from samplePaths: [String]) -> DerivedRootProposal
+SPIKernel.ProjectSourceDescription | struct ProjectSourceDescription
+SPIKernel.ProjectSourceDescription.displayName | let displayName: String
+SPIKernel.ProjectSourceDescription.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectSourceDescription.init(sourceID:displayName:kinds:requiresAccount:) | init(sourceID: String, displayName: String, kinds: [ProjectWizardKind], requiresAccount: Bool)
+SPIKernel.ProjectSourceDescription.kinds | let kinds: [ProjectWizardKind]
+SPIKernel.ProjectSourceDescription.requiresAccount | let requiresAccount: Bool
+SPIKernel.ProjectSourceDescription.sourceID | let sourceID: String
+SPIKernel.ProjectSourceListing | struct ProjectSourceListing
+SPIKernel.ProjectSourceListing.id | var id: String { get }
+SPIKernel.ProjectSourceListing.init(providerID:source:) | init(providerID: String, source: ProjectSourceDescription)
+SPIKernel.ProjectSourceListing.providerID | let providerID: String
+SPIKernel.ProjectSourceListing.source | let source: ProjectSourceDescription
+SPIKernel.ProjectSourcePort | struct ProjectSourcePort
+SPIKernel.ProjectSourcePort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String] = []) -> SpiSelectionPlan
+SPIKernel.ProjectSourcePort.adopt(_:providerID:) | func adopt(_ request: ProjectSourceRequest, providerID: String) throws -> ProjectSourceResult
+SPIKernel.ProjectSourcePort.builtIn | static let builtIn: ProjectSourceListing
+SPIKernel.ProjectSourcePort.builtInSteps | static let builtInSteps: [ProjectWizardStep]
+SPIKernel.ProjectSourcePort.contract | static let contract: String
+SPIKernel.ProjectSourcePort.create(_:providerID:) | func create(_ request: ProjectSourceRequest, providerID: String) throws -> ProjectSourceResult
+SPIKernel.ProjectSourcePort.defaultRange | static let defaultRange: String
+SPIKernel.ProjectSourcePort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = ProjectSourcePort.defaultRange)
+SPIKernel.ProjectSourcePort.sources() | func sources() -> [ProjectSourceListing]
+SPIKernel.ProjectSourcePort.wizardSteps(_:providerID:) | func wizardSteps(_ kind: ProjectWizardKind, providerID: String) throws -> [ProjectWizardStep]
+SPIKernel.ProjectSourceRequest | struct ProjectSourceRequest
+SPIKernel.ProjectSourceRequest.answers | let answers: [ProjectWizardAnswer]
+SPIKernel.ProjectSourceRequest.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectSourceRequest.init(requestID:answers:) | init(requestID: String, answers: [ProjectWizardAnswer])
+SPIKernel.ProjectSourceRequest.requestID | let requestID: String
+SPIKernel.ProjectSourceResult | struct ProjectSourceResult
+SPIKernel.ProjectSourceResult.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectSourceResult.init(project:warnings:) | init(project: ProjectDraft, warnings: [String] = [])
+SPIKernel.ProjectSourceResult.project | let project: ProjectDraft
+SPIKernel.ProjectSourceResult.warnings | let warnings: [String]
+SPIKernel.ProjectTemplate | struct ProjectTemplate
+SPIKernel.ProjectTemplate.iconSystemName | let iconSystemName: String?
+SPIKernel.ProjectTemplate.id | let id: String
+SPIKernel.ProjectTemplate.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectTemplate.init(id:name:summary:iconSystemName:) | init(id: String, name: String, summary: String, iconSystemName: String? = nil)
+SPIKernel.ProjectTemplate.name | let name: String
+SPIKernel.ProjectTemplate.summary | let summary: String
+SPIKernel.ProjectTemplateFile | struct ProjectTemplateFile
+SPIKernel.ProjectTemplateFile.Encoding | enum Encoding
+SPIKernel.ProjectTemplateFile.Encoding.base64 | case base64
+SPIKernel.ProjectTemplateFile.Encoding.init(rawValue:) | init?(rawValue: String)
+SPIKernel.ProjectTemplateFile.Encoding.utf8 | case utf8
+SPIKernel.ProjectTemplateFile.content | let content: String
+SPIKernel.ProjectTemplateFile.data | var data: Data? { get }
+SPIKernel.ProjectTemplateFile.encoding | let encoding: ProjectTemplateFile.Encoding
+SPIKernel.ProjectTemplateFile.executable | let executable: Bool?
+SPIKernel.ProjectTemplateFile.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectTemplateFile.init(path:content:encoding:executable:) | init(path: String, content: String, encoding: ProjectTemplateFile.Encoding = .utf8, executable: Bool? = nil)
+SPIKernel.ProjectTemplateFile.isExecutable | var isExecutable: Bool { get }
+SPIKernel.ProjectTemplateFile.path | let path: String
+SPIKernel.ProjectTemplateListing | struct ProjectTemplateListing
+SPIKernel.ProjectTemplateListing.init(providerID:template:) | init(providerID: String, template: ProjectTemplate)
+SPIKernel.ProjectTemplateListing.providerID | let providerID: String
+SPIKernel.ProjectTemplateListing.template | let template: ProjectTemplate
+SPIKernel.ProjectTemplatePort | struct ProjectTemplatePort
+SPIKernel.ProjectTemplatePort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String] = []) -> SpiSelectionPlan
+SPIKernel.ProjectTemplatePort.contract | static let contract: String
+SPIKernel.ProjectTemplatePort.defaultRange | static let defaultRange: String
+SPIKernel.ProjectTemplatePort.empty | static let empty: ProjectTemplateListing
+SPIKernel.ProjectTemplatePort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = ProjectTemplatePort.defaultRange)
+SPIKernel.ProjectTemplatePort.maximumContentLength | static let maximumContentLength: Int
+SPIKernel.ProjectTemplatePort.maximumFiles | static let maximumFiles: Int
+SPIKernel.ProjectTemplatePort.render(_:projectName:) | func render(_ listing: ProjectTemplateListing, projectName: String) throws -> [ProjectTemplateFile]
+SPIKernel.ProjectTemplatePort.templates() | func templates() -> [ProjectTemplateListing]
+SPIKernel.ProjectWizardAnswer | struct ProjectWizardAnswer
+SPIKernel.ProjectWizardAnswer.fieldID | let fieldID: String
+SPIKernel.ProjectWizardAnswer.init(fieldID:value:) | init(fieldID: String, value: ProjectWizardValue)
+SPIKernel.ProjectWizardAnswer.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardAnswer.value | let value: ProjectWizardValue
+SPIKernel.ProjectWizardCondition | struct ProjectWizardCondition
+SPIKernel.ProjectWizardCondition.equals | let equals: ProjectWizardValue
+SPIKernel.ProjectWizardCondition.fieldID | let fieldID: String
+SPIKernel.ProjectWizardCondition.init(fieldID:equals:) | init(fieldID: String, equals: ProjectWizardValue)
+SPIKernel.ProjectWizardCondition.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardControl | enum ProjectWizardControl
+SPIKernel.ProjectWizardControl.choice(options:defaultValue:) | case choice(options: [ProjectWizardOption], defaultValue: String? = nil)
+SPIKernel.ProjectWizardControl.folder(mustExist:defaultValue:) | case folder(mustExist: Bool, defaultValue: String? = nil)
+SPIKernel.ProjectWizardControl.projectTemplate | case projectTemplate
+SPIKernel.ProjectWizardControl.scmAccount | case scmAccount
+SPIKernel.ProjectWizardControl.scmOrganization(accountField:) | case scmOrganization(accountField: String)
+SPIKernel.ProjectWizardControl.scmRepository(accountField:) | case scmRepository(accountField: String)
+SPIKernel.ProjectWizardControl.text(placeholder:defaultValue:maxLength:) | case text(placeholder: String? = nil, defaultValue: String? = nil, maxLength: Int? = nil)
+SPIKernel.ProjectWizardControl.toggle(defaultValue:) | case toggle(defaultValue: Bool)
+SPIKernel.ProjectWizardField | struct ProjectWizardField
+SPIKernel.ProjectWizardField.control | let control: ProjectWizardControl
+SPIKernel.ProjectWizardField.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.ProjectWizardField.help | let help: String?
+SPIKernel.ProjectWizardField.id | let id: String
+SPIKernel.ProjectWizardField.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardField.init(id:label:isRequired:help:visibleWhen:control:) | init(id: String, label: String, isRequired: Bool, help: String? = nil, visibleWhen: ProjectWizardCondition? = nil, control: ProjectWizardControl)
+SPIKernel.ProjectWizardField.isRequired | let isRequired: Bool
+SPIKernel.ProjectWizardField.label | let label: String
+SPIKernel.ProjectWizardField.visibleWhen | let visibleWhen: ProjectWizardCondition?
+SPIKernel.ProjectWizardKind | enum ProjectWizardKind
+SPIKernel.ProjectWizardKind.existing | case existing
+SPIKernel.ProjectWizardKind.init(rawValue:) | init?(rawValue: String)
+SPIKernel.ProjectWizardKind.new | case new
+SPIKernel.ProjectWizardOption | struct ProjectWizardOption
+SPIKernel.ProjectWizardOption.detail | let detail: String?
+SPIKernel.ProjectWizardOption.disabledReason | let disabledReason: String?
+SPIKernel.ProjectWizardOption.id | var id: String { get }
+SPIKernel.ProjectWizardOption.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardOption.init(value:label:detail:disabledReason:) | init(value: String, label: String, detail: String? = nil, disabledReason: String? = nil)
+SPIKernel.ProjectWizardOption.label | let label: String
+SPIKernel.ProjectWizardOption.value | let value: String
+SPIKernel.ProjectWizardStep | struct ProjectWizardStep
+SPIKernel.ProjectWizardStep.fields | let fields: [ProjectWizardField]
+SPIKernel.ProjectWizardStep.id | let id: String
+SPIKernel.ProjectWizardStep.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardStep.init(id:title:summary:fields:) | init(id: String, title: String, summary: String? = nil, fields: [ProjectWizardField])
+SPIKernel.ProjectWizardStep.summary | let summary: String?
+SPIKernel.ProjectWizardStep.title | let title: String
+SPIKernel.ProjectWizardValue | enum ProjectWizardValue
+SPIKernel.ProjectWizardValue.encode(to:) | func encode(to encoder: any Encoder) throws
+SPIKernel.ProjectWizardValue.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.ProjectWizardValue.text(_:) | case text(String)
+SPIKernel.ProjectWizardValue.toggle(_:) | case toggle(Bool)
 SPIKernel.ProjectsHubAccessMode | enum ProjectsHubAccessMode
 SPIKernel.ProjectsHubAccessMode.floatingPaletteOnly | case floatingPaletteOnly
 SPIKernel.ProjectsHubAccessMode.init(rawValue:) | init?(rawValue: String)
@@ -3970,6 +4260,10 @@ SPIKernel.RulebookSyncResult.init(from:) | init(from decoder: any Decoder) throw
 SPIKernel.RulebookSyncResult.init(synced:changedFiles:checkOnly:providerId:) | init(synced: Bool, changedFiles: [String] = [], checkOnly: Bool = false, providerId: String? = nil)
 SPIKernel.RulebookSyncResult.providerId | let providerId: String?
 SPIKernel.RulebookSyncResult.synced | let synced: Bool
+SPIKernel.SCMAccountListing | struct SCMAccountListing
+SPIKernel.SCMAccountListing.account | let account: SCMAccountSummary
+SPIKernel.SCMAccountListing.init(providerID:account:) | init(providerID: String, account: SCMAccountSummary)
+SPIKernel.SCMAccountListing.providerID | let providerID: String
 SPIKernel.SCMAccountSummary | struct SCMAccountSummary
 SPIKernel.SCMAccountSummary.active | let active: Bool
 SPIKernel.SCMAccountSummary.avatarURL | let avatarURL: String?
@@ -3995,6 +4289,30 @@ SPIKernel.SCMCloneResult.localPath | let localPath: String
 SPIKernel.SCMCloneResult.message | let message: String
 SPIKernel.SCMCloneResult.ok | let ok: Bool
 SPIKernel.SCMCloneResult.repository | let repository: SCMRepositoryDescriptor?
+SPIKernel.SCMCreateRestriction | enum SCMCreateRestriction
+SPIKernel.SCMCreateRestriction.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMCreateRestriction.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SCMCreateRestriction.memberPolicy | case memberPolicy
+SPIKernel.SCMCreateRestriction.notPermitted | case notPermitted
+SPIKernel.SCMCreateRestriction.ssoRequired | case ssoRequired
+SPIKernel.SCMCreateRestriction.unknown | case unknown
+SPIKernel.SCMOrganization | struct SCMOrganization
+SPIKernel.SCMOrganization.allowedVisibilities | let allowedVisibilities: [SCMRepositoryVisibility]?
+SPIKernel.SCMOrganization.avatarURL | let avatarURL: String?
+SPIKernel.SCMOrganization.canCreateRepository | let canCreateRepository: Bool
+SPIKernel.SCMOrganization.createRestriction | let createRestriction: SCMCreateRestriction?
+SPIKernel.SCMOrganization.displayName | let displayName: String?
+SPIKernel.SCMOrganization.id | let id: String
+SPIKernel.SCMOrganization.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMOrganization.init(id:login:displayName:avatarURL:kind:canCreateRepository:createRestriction:allowedVisibilities:) | init(id: String, login: String, displayName: String? = nil, avatarURL: String? = nil, kind: SCMOwnerKind, canCreateRepository: Bool, createRestriction: SCMCreateRestriction? = nil, allowedVisibilities: [SCMRepositoryVisibility]? = nil)
+SPIKernel.SCMOrganization.kind | let kind: SCMOwnerKind
+SPIKernel.SCMOrganization.login | let login: String
+SPIKernel.SCMOwnerKind | enum SCMOwnerKind
+SPIKernel.SCMOwnerKind.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMOwnerKind.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SCMOwnerKind.organization | case organization
+SPIKernel.SCMOwnerKind.unknown | case unknown
+SPIKernel.SCMOwnerKind.user | case user
 SPIKernel.SCMProviderKind | enum SCMProviderKind
 SPIKernel.SCMProviderKind.bitbucket | case bitbucket
 SPIKernel.SCMProviderKind.gitCLI | case gitCLI
@@ -4002,20 +4320,50 @@ SPIKernel.SCMProviderKind.github | case github
 SPIKernel.SCMProviderKind.gitlab | case gitlab
 SPIKernel.SCMProviderKind.init(rawValue:) | init?(rawValue: String)
 SPIKernel.SCMProviderPort | struct SCMProviderPort
+SPIKernel.SCMProviderPort.accountListings() | func accountListings() -> [SCMAccountListing]
 SPIKernel.SCMProviderPort.accounts() | func accounts() -> [SCMAccountSummary]
 SPIKernel.SCMProviderPort.activePlan(requiredFeatures:) | func activePlan(requiredFeatures: [String] = []) -> SpiSelectionPlan
 SPIKernel.SCMProviderPort.cloneRepository(_:) | func cloneRepository(_ request: SCMCloneRequest) throws -> SCMCloneResult
 SPIKernel.SCMProviderPort.contract | static let contract: String
+SPIKernel.SCMProviderPort.createRepository(_:providerID:) | func createRepository(_ request: SCMRepositoryCreateRequest, providerID: String) throws -> SCMRepositoryDescriptor
 SPIKernel.SCMProviderPort.defaultRange | static let defaultRange: String
 SPIKernel.SCMProviderPort.init(container:injectedProviders:explicitProvider:range:) | init(container: SpiContainer, injectedProviders: [SpiProviderDescriptor]? = nil, explicitProvider: String? = nil, range: String = SCMProviderPort.defaultRange)
 SPIKernel.SCMProviderPort.inspectRepository(path:) | func inspectRepository(path: String) throws -> SCMRepositoryDescriptor?
+SPIKernel.SCMProviderPort.linkRemote(_:providerID:) | func linkRemote(_ request: SCMRemoteLinkRequest, providerID: String) throws -> SCMRemoteLinkResult
 SPIKernel.SCMProviderPort.listRepositories(query:) | func listRepositories(query: SCMRepositoryQuery = SCMRepositoryQuery()) -> SCMRepositoryCollectionResult
+SPIKernel.SCMProviderPort.organizations(accountID:providerID:) | func organizations(accountID: String, providerID: String) throws -> [SCMOrganization]
+SPIKernel.SCMRemoteLinkRequest | struct SCMRemoteLinkRequest
+SPIKernel.SCMRemoteLinkRequest.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMRemoteLinkRequest.init(path:remoteURL:remoteName:replaceExisting:) | init(path: String, remoteURL: String, remoteName: String? = nil, replaceExisting: Bool? = nil)
+SPIKernel.SCMRemoteLinkRequest.isValidRemoteURL(_:) | static func isValidRemoteURL(_ url: String) -> Bool
+SPIKernel.SCMRemoteLinkRequest.path | let path: String
+SPIKernel.SCMRemoteLinkRequest.remoteName | let remoteName: String?
+SPIKernel.SCMRemoteLinkRequest.remoteURL | let remoteURL: String
+SPIKernel.SCMRemoteLinkRequest.replaceExisting | let replaceExisting: Bool?
+SPIKernel.SCMRemoteLinkResult | struct SCMRemoteLinkResult
+SPIKernel.SCMRemoteLinkResult.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMRemoteLinkResult.init(path:remoteName:remoteURL:previousRemoteURL:) | init(path: String, remoteName: String, remoteURL: String, previousRemoteURL: String? = nil)
+SPIKernel.SCMRemoteLinkResult.path | let path: String
+SPIKernel.SCMRemoteLinkResult.previousRemoteURL | let previousRemoteURL: String?
+SPIKernel.SCMRemoteLinkResult.remoteName | let remoteName: String
+SPIKernel.SCMRemoteLinkResult.remoteURL | let remoteURL: String
 SPIKernel.SCMRepositoryCollectionResult | struct SCMRepositoryCollectionResult
 SPIKernel.SCMRepositoryCollectionResult.failedProviders | let failedProviders: [String]
 SPIKernel.SCMRepositoryCollectionResult.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SCMRepositoryCollectionResult.init(repositories:succeededProviders:failedProviders:) | init(repositories: [SCMRepositoryDescriptor], succeededProviders: [String], failedProviders: [String])
 SPIKernel.SCMRepositoryCollectionResult.repositories | let repositories: [SCMRepositoryDescriptor]
 SPIKernel.SCMRepositoryCollectionResult.succeededProviders | let succeededProviders: [String]
+SPIKernel.SCMRepositoryCreateRequest | struct SCMRepositoryCreateRequest
+SPIKernel.SCMRepositoryCreateRequest.accountID | let accountID: String
+SPIKernel.SCMRepositoryCreateRequest.description | let description: String?
+SPIKernel.SCMRepositoryCreateRequest.init(from:) | init(from decoder: any Decoder) throws
+SPIKernel.SCMRepositoryCreateRequest.init(requestID:accountID:owner:name:visibility:description:) | init(requestID: String, accountID: String, owner: String, name: String, visibility: SCMRepositoryVisibility = .private, description: String? = nil)
+SPIKernel.SCMRepositoryCreateRequest.isValidName(_:) | static func isValidName(_ name: String) -> Bool
+SPIKernel.SCMRepositoryCreateRequest.maximumDescriptionLength | static let maximumDescriptionLength: Int
+SPIKernel.SCMRepositoryCreateRequest.name | let name: String
+SPIKernel.SCMRepositoryCreateRequest.owner | let owner: String
+SPIKernel.SCMRepositoryCreateRequest.requestID | let requestID: String
+SPIKernel.SCMRepositoryCreateRequest.visibility | let visibility: SCMRepositoryVisibility
 SPIKernel.SCMRepositoryDescriptor | struct SCMRepositoryDescriptor
 SPIKernel.SCMRepositoryDescriptor.cloneURL | let cloneURL: String
 SPIKernel.SCMRepositoryDescriptor.currentBranch | let currentBranch: String?
@@ -4040,6 +4388,11 @@ SPIKernel.SCMRepositoryQuery.init(accountID:search:includePrivate:limit:) | init
 SPIKernel.SCMRepositoryQuery.init(from:) | init(from decoder: any Decoder) throws
 SPIKernel.SCMRepositoryQuery.limit | let limit: Int?
 SPIKernel.SCMRepositoryQuery.search | let search: String?
+SPIKernel.SCMRepositoryVisibility | enum SCMRepositoryVisibility
+SPIKernel.SCMRepositoryVisibility.init(rawValue:) | init?(rawValue: String)
+SPIKernel.SCMRepositoryVisibility.internal | case `internal`
+SPIKernel.SCMRepositoryVisibility.private | case `private`
+SPIKernel.SCMRepositoryVisibility.public | case `public`
 SPIKernel.SandboxAttachPort | struct SandboxAttachPort
 SPIKernel.SandboxAttachPort.contract | static let contract: String
 SPIKernel.SandboxAttachPort.defaultRange | static let defaultRange: String
@@ -6956,6 +7309,17 @@ WorkshopContracts | WorkshopContracts.PublishedData.Icon conformsTo Swift.Sendab
 WorkshopContracts | WorkshopContracts.PublishedData.Icon conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.PublishedResultSPI conformsTo WorkshopContracts.CachedResultSPI
 WorkshopContracts | WorkshopContracts.PublishedResultSPI.requestRefresh() async throws -> WorkshopContracts.CacheStorage.Snapshot<A.Value> requirementOf WorkshopContracts.PublishedResultSPI
+WorkshopContracts | WorkshopContracts.RecoveryOffer conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.RecoveryOffer conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.RecoveryOffer conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.RecoveryReason conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.Registration.Action conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.Registration.Action conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.Registration.Action conformsTo Swift.Equatable
@@ -7023,6 +7387,19 @@ WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.Deco
 WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.Registration.Receipt conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.ReplyResuming.appIsClosing(stoppingReplies: Swift.Bool) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.backgroundWorkEnded(in: WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.claim(in: WorkshopContracts.ResumableChat) -> WorkshopContracts.RecoveryOffer? requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.forget(WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.recoveryRefused(in: WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.recoverySettled(in: WorkshopContracts.ResumableChat) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyBegan(in: WorkshopContracts.ResumableChat, projectID: Swift.String, turnID: Swift.String, route: WorkshopContracts.ResumableRoute, at: Foundation.Date) -> Swift.Bool requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyEnded(in: WorkshopContracts.ResumableChat, turnID: Swift.String, hasOpenWork: Swift.Bool) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyMoved(in: WorkshopContracts.ResumableChat, turnID: Swift.String, to: WorkshopContracts.ResumableRoute) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.replyWasUnreachable(in: WorkshopContracts.ResumableChat, turnID: Swift.String) -> () requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.settlingTime : Swift.Duration requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResuming.waiting(in: WorkshopContracts.ResumableChat) -> WorkshopContracts.RecoveryOffer? requirementOf WorkshopContracts.ReplyResuming
+WorkshopContracts | WorkshopContracts.ReplyResumingProvider.open(fileURL: Foundation.URL, isEnabled: @Swift.MainActor @Sendable () -> Swift.Bool) -> WorkshopContracts.ReplyResuming requirementOf WorkshopContracts.ReplyResumingProvider
 WorkshopContracts | WorkshopContracts.Request conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.Request conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.Request conformsTo Swift.Sendable
@@ -7032,6 +7409,18 @@ WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.Enco
 WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.Equatable
 WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.ResolvedSettingValue conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.ResumableChat conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.ResumableRoute conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.ReviewBrief conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.ReviewBrief conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.ReviewBrief conformsTo Swift.Equatable
@@ -7148,6 +7537,13 @@ WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.Identif
 WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.RawRepresentable
 WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.SlotDraftPhase conformsTo Swift.CaseIterable
 WorkshopContracts | WorkshopContracts.SlotDraftPhase conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.SlotDraftPhase conformsTo Swift.Encodable
@@ -7213,6 +7609,76 @@ WorkshopContracts | WorkshopContracts.TypographyProvider.priority : Swift.Int re
 WorkshopContracts | WorkshopContracts.TypographyProvider.providerID : Swift.String requirementOf WorkshopContracts.TypographyProvider
 WorkshopContracts | WorkshopContracts.TypographyProvider.resetToDefaults() async -> WorkshopTheme.ADETypographyTokens requirementOf WorkshopContracts.TypographyProvider
 WorkshopContracts | WorkshopContracts.TypographyProvider.updateTokens(WorkshopTheme.ADETypographyTokens) async -> () requirementOf WorkshopContracts.TypographyProvider
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Identifiable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Identifiable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Equatable
@@ -8104,6 +8570,16 @@ WorkshopContracts.PublishedData.Icon.sha256 | let sha256: String
 WorkshopContracts.PublishedData.contract | static let contract: String
 WorkshopContracts.PublishedResultSPI | @MainActor protocol PublishedResultSPI<Value> : CachedResultSPI
 WorkshopContracts.PublishedResultSPI.requestRefresh() | @MainActor func requestRefresh() async throws -> CacheStorage.Snapshot<Self.Value>
+WorkshopContracts.RecoveryOffer | struct RecoveryOffer
+WorkshopContracts.RecoveryOffer.init(reason:turnID:route:) | init(reason: RecoveryReason, turnID: String, route: ResumableRoute)
+WorkshopContracts.RecoveryOffer.reason | let reason: RecoveryReason
+WorkshopContracts.RecoveryOffer.route | let route: ResumableRoute
+WorkshopContracts.RecoveryOffer.turnID | let turnID: String
+WorkshopContracts.RecoveryReason | enum RecoveryReason
+WorkshopContracts.RecoveryReason.backgroundWorkLost | case backgroundWorkLost
+WorkshopContracts.RecoveryReason.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.RecoveryReason.message | var message: String { get }
+WorkshopContracts.RecoveryReason.replyCutOff | case replyCutOff
 WorkshopContracts.Registration | enum Registration
 WorkshopContracts.Registration.Action | enum Action
 WorkshopContracts.Registration.Action.create(name:fields:using:) | case create(name: String, fields: [Registration.Field], using: Registration.ExternalID?)
@@ -8192,6 +8668,21 @@ WorkshopContracts.Registration.Receipt.profile | let profile: Registration.Profi
 WorkshopContracts.Registration.Receipt.revision | let revision: Int
 WorkshopContracts.Registration.connector | static let connector: String
 WorkshopContracts.Registration.contract | static let contract: String
+WorkshopContracts.ReplyResuming | @MainActor protocol ReplyResuming : AnyObject
+WorkshopContracts.ReplyResuming.appIsClosing(stoppingReplies:) | @MainActor func appIsClosing(stoppingReplies: Bool)
+WorkshopContracts.ReplyResuming.backgroundWorkEnded(in:) | @MainActor func backgroundWorkEnded(in chat: ResumableChat)
+WorkshopContracts.ReplyResuming.claim(in:) | @MainActor func claim(in chat: ResumableChat) -> RecoveryOffer?
+WorkshopContracts.ReplyResuming.forget(_:) | @MainActor func forget(_ chat: ResumableChat)
+WorkshopContracts.ReplyResuming.recoveryRefused(in:) | @MainActor func recoveryRefused(in chat: ResumableChat)
+WorkshopContracts.ReplyResuming.recoverySettled(in:) | @MainActor func recoverySettled(in chat: ResumableChat)
+WorkshopContracts.ReplyResuming.replyBegan(in:projectID:turnID:route:at:) | @discardableResult @MainActor func replyBegan(in chat: ResumableChat, projectID: String, turnID: String, route: ResumableRoute, at date: Date) -> Bool
+WorkshopContracts.ReplyResuming.replyEnded(in:turnID:hasOpenWork:) | @MainActor func replyEnded(in chat: ResumableChat, turnID: String, hasOpenWork: Bool)
+WorkshopContracts.ReplyResuming.replyMoved(in:turnID:to:) | @MainActor func replyMoved(in chat: ResumableChat, turnID: String, to route: ResumableRoute)
+WorkshopContracts.ReplyResuming.replyWasUnreachable(in:turnID:) | @MainActor func replyWasUnreachable(in chat: ResumableChat, turnID: String)
+WorkshopContracts.ReplyResuming.settlingTime | @MainActor var settlingTime: Duration { get }
+WorkshopContracts.ReplyResuming.waiting(in:) | @MainActor func waiting(in chat: ResumableChat) -> RecoveryOffer?
+WorkshopContracts.ReplyResumingProvider | @MainActor protocol ReplyResumingProvider
+WorkshopContracts.ReplyResumingProvider.open(fileURL:isEnabled:) | @MainActor func open(fileURL: URL, isEnabled: @escaping @MainActor @Sendable () -> Bool) -> any ReplyResuming
 WorkshopContracts.Request | struct Request<Params> where Params : Decodable, Params : Encodable, Params : Sendable
 WorkshopContracts.Request.contract | let contract: String
 WorkshopContracts.Request.id | let id: String
@@ -8209,6 +8700,16 @@ WorkshopContracts.ResolvedSettingValue.revision | let revision: Int
 WorkshopContracts.ResolvedSettingValue.settingID | let settingID: String
 WorkshopContracts.ResolvedSettingValue.source | let source: SettingsScopeID?
 WorkshopContracts.ResolvedSettingValue.value | let value: SettingValue
+WorkshopContracts.ResumableChat | struct ResumableChat
+WorkshopContracts.ResumableChat.archive | let archive: String
+WorkshopContracts.ResumableChat.init(archive:threadID:) | init(archive: String, threadID: String)
+WorkshopContracts.ResumableChat.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.ResumableChat.threadID | let threadID: String
+WorkshopContracts.ResumableRoute | struct ResumableRoute
+WorkshopContracts.ResumableRoute.accountID | let accountID: String?
+WorkshopContracts.ResumableRoute.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.ResumableRoute.init(modelID:accountID:) | init(modelID: String, accountID: String?)
+WorkshopContracts.ResumableRoute.modelID | let modelID: String
 WorkshopContracts.ReviewBrief | struct ReviewBrief
 WorkshopContracts.ReviewBrief.Field | struct Field
 WorkshopContracts.ReviewBrief.Field.control | var control: String { get }
@@ -8378,6 +8879,12 @@ WorkshopContracts.SettingsSectionID.repositories | case repositories
 WorkshopContracts.SettingsSectionID.routing | case routing
 WorkshopContracts.SettingsSectionID.typography | case typography
 WorkshopContracts.SettingsSectionID.voice | case voice
+WorkshopContracts.SharedViewRole | struct SharedViewRole
+WorkshopContracts.SharedViewRole.changes | static let changes: SharedViewRole
+WorkshopContracts.SharedViewRole.init(rawValue:) | init(rawValue: String)
+WorkshopContracts.SharedViewRole.office | static let office: SharedViewRole
+WorkshopContracts.SharedViewRole.rawValue | let rawValue: String
+WorkshopContracts.SharedViewRole.review | static let review: SharedViewRole
 WorkshopContracts.SlotDraftPhase | enum SlotDraftPhase
 WorkshopContracts.SlotDraftPhase.badgeLabel | var badgeLabel: String { get }
 WorkshopContracts.SlotDraftPhase.init(rawValue:) | init?(rawValue: String)
@@ -8461,9 +8968,78 @@ WorkshopContracts.TypographyProvider.priority | var priority: Int { get }
 WorkshopContracts.TypographyProvider.providerID | var providerID: String { get }
 WorkshopContracts.TypographyProvider.resetToDefaults() | func resetToDefaults() async -> ADETypographyTokens
 WorkshopContracts.TypographyProvider.updateTokens(_:) | func updateTokens(_ tokens: ADETypographyTokens) async
+WorkshopContracts.WorkFeed | struct WorkFeed
+WorkshopContracts.WorkFeed.health | let health: WorkFeedHealth
+WorkshopContracts.WorkFeed.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkFeed.init(revision:health:items:) | init(revision: Int, health: WorkFeedHealth, items: [WorkFeedItem])
+WorkshopContracts.WorkFeed.items | let items: [WorkFeedItem]
+WorkshopContracts.WorkFeed.needsPerson | var needsPerson: [WorkFeedItem] { get }
+WorkshopContracts.WorkFeed.revision | let revision: Int
+WorkshopContracts.WorkFeed.unavailable | static let unavailable: WorkFeed
+WorkshopContracts.WorkFeed.underWay | var underWay: [WorkFeedItem] { get }
+WorkshopContracts.WorkFeedHealth | enum WorkFeedHealth
+WorkshopContracts.WorkFeedHealth.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkFeedHealth.live | case live
+WorkshopContracts.WorkFeedHealth.stale | case stale
+WorkshopContracts.WorkFeedHealth.unavailable | case unavailable
+WorkshopContracts.WorkFeedItem | struct WorkFeedItem
+WorkshopContracts.WorkFeedItem.detail | let detail: String
+WorkshopContracts.WorkFeedItem.harnessID | let harnessID: String?
+WorkshopContracts.WorkFeedItem.id | let id: WorkItemID
+WorkshopContracts.WorkFeedItem.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkFeedItem.init(id:kind:state:title:detail:projectID:harnessID:updatedAt:) | init(id: WorkItemID, kind: WorkFeedKind, state: WorkFeedState, title: String, detail: String = "", projectID: String, harnessID: String? = nil, updatedAt: Date)
+WorkshopContracts.WorkFeedItem.kind | let kind: WorkFeedKind
+WorkshopContracts.WorkFeedItem.projectID | let projectID: String
+WorkshopContracts.WorkFeedItem.state | let state: WorkFeedState
+WorkshopContracts.WorkFeedItem.title | let title: String
+WorkshopContracts.WorkFeedItem.updatedAt | let updatedAt: Date
+WorkshopContracts.WorkFeedKind | enum WorkFeedKind
+WorkshopContracts.WorkFeedKind.approval | case approval
+WorkshopContracts.WorkFeedKind.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkFeedKind.process | case process
+WorkshopContracts.WorkFeedKind.question | case question
+WorkshopContracts.WorkFeedKind.review | case review
+WorkshopContracts.WorkFeedKind.thread | case thread
+WorkshopContracts.WorkFeedState | enum WorkFeedState
+WorkshopContracts.WorkFeedState.done | case done
+WorkshopContracts.WorkFeedState.failed | case failed
+WorkshopContracts.WorkFeedState.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkFeedState.needsPerson | case needsPerson
+WorkshopContracts.WorkFeedState.queued | case queued
+WorkshopContracts.WorkFeedState.working | case working
+WorkshopContracts.WorkItemID | struct WorkItemID
+WorkshopContracts.WorkItemID.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkItemID.init(source:value:) | init(source: String, value: String)
+WorkshopContracts.WorkItemID.source | let source: String
+WorkshopContracts.WorkItemID.value | let value: String
+WorkshopContracts.WorkbenchEdge | enum WorkbenchEdge
+WorkshopContracts.WorkbenchEdge.bottom | case bottom
+WorkshopContracts.WorkbenchEdge.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkbenchEdge.leading | case leading
+WorkshopContracts.WorkbenchEdge.trailing | case trailing
 WorkshopContracts.WorkbenchInspectorBaseContract | enum WorkbenchInspectorBaseContract
 WorkshopContracts.WorkbenchInspectorBaseContract.contractID | static let contractID: String
 WorkshopContracts.WorkbenchInspectorBaseContract.sharedFeatures | static let sharedFeatures: Set<InspectorCapabilityFeature>
+WorkshopContracts.WorkbenchLayout | struct WorkbenchLayout
+WorkshopContracts.WorkbenchLayout.arranged(_:) | func arranged(_ places: [WorkbenchPlace]) -> [WorkbenchPlace]
+WorkshopContracts.WorkbenchLayout.assistant | let assistant: WorkbenchEdge?
+WorkshopContracts.WorkbenchLayout.hiddenPlaces | let hiddenPlaces: [String]
+WorkshopContracts.WorkbenchLayout.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkbenchLayout.init(titleBar:placeOrder:hiddenPlaces:assistant:) | init(titleBar: WorkbenchTitleBar = .full, placeOrder: [String] = [], hiddenPlaces: [String] = [], assistant: WorkbenchEdge? = nil)
+WorkshopContracts.WorkbenchLayout.placeOrder | let placeOrder: [String]
+WorkshopContracts.WorkbenchLayout.titleBar | let titleBar: WorkbenchTitleBar
+WorkshopContracts.WorkbenchPlace | struct WorkbenchPlace
+WorkshopContracts.WorkbenchPlace.id | let id: String
+WorkshopContracts.WorkbenchPlace.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkbenchPlace.init(id:title:symbol:isCurrent:isAvailable:) | init(id: String, title: String, symbol: String, isCurrent: Bool = false, isAvailable: Bool = true)
+WorkshopContracts.WorkbenchPlace.isAvailable | let isAvailable: Bool
+WorkshopContracts.WorkbenchPlace.isCurrent | let isCurrent: Bool
+WorkshopContracts.WorkbenchPlace.symbol | let symbol: String
+WorkshopContracts.WorkbenchPlace.title | let title: String
+WorkshopContracts.WorkbenchTitleBar | enum WorkbenchTitleBar
+WorkshopContracts.WorkbenchTitleBar.full | case full
+WorkshopContracts.WorkbenchTitleBar.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkbenchTitleBar.short | case short
 WorkshopContracts.WorkshopCompatibilitySolver | enum WorkshopCompatibilitySolver
 WorkshopContracts.WorkshopCompatibilitySolver.evaluate(candidate:host:activeSiblingManifests:) | static func evaluate(candidate: WorkshopPluginPackageManifest, host: HostContractCatalog, activeSiblingManifests: [WorkshopPluginPackageManifest] = []) -> PluginUpgradeResolution
 WorkshopContracts.WorkshopCompatibilitySolver.isValidVersion(_:) | static func isValidVersion(_ version: String) -> Bool
@@ -9589,10 +10165,22 @@ WorkshopManifest.Theme.id | let id: String
 WorkshopManifest.Theme.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.Theme.init(id:path:) | init(id: String, path: String)
 WorkshopManifest.Theme.path | let path: String
+WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.LayoutPluginHost.places : [WorkshopContracts.WorkbenchPlace] requirementOf WorkshopPanels.LayoutPluginHost
+WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces conformsTo WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces.layout : WorkshopContracts.WorkbenchLayout requirementOf WorkshopPanels.LayoutPluginSurfaces
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.Sendable
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.SendableMetatype
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo SwiftUI.View
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo UIBase.InspectableComponent
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost conformsTo WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.offers(WorkshopContracts.SharedViewRole) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.openWork(WorkshopContracts.WorkItemID) -> () requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.saveState(_: Foundation.Data?, as: Swift.String) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.savedState(Swift.String) -> Foundation.Data? requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.workFeed : WorkshopContracts.WorkFeed requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Equatable
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Hashable
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.RawRepresentable
@@ -9612,11 +10200,25 @@ WorkshopPanels | WorkshopPanels.PluginSurfaces.dockPolicy : UIBase.DockablePanel
 WorkshopPanels | WorkshopPanels.PluginSurfaces.retire() -> () requirementOf WorkshopPanels.PluginSurfaces
 WorkshopPanels | WorkshopPanels.PluginSurfaces.settings : SwiftUI.AnyView? requirementOf WorkshopPanels.PluginSurfaces
 WorkshopPanels | WorkshopPanels.PluginSurfaces.stage(in: WorkshopPanels.PluginStagePlacement) -> SwiftUI.AnyView requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.SharedPluginSurfaces conformsTo WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedRoles : Swift.Set<WorkshopContracts.SharedViewRole> requirementOf WorkshopPanels.SharedPluginSurfaces
+WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
+WorkshopPanels.LayoutPluginHost | @MainActor protocol LayoutPluginHost : PluginConnectionsHost
+WorkshopPanels.LayoutPluginHost.places | @MainActor var places: [WorkbenchPlace] { get }
+WorkshopPanels.LayoutPluginSurfaces | @MainActor protocol LayoutPluginSurfaces : PluginSurfaces
+WorkshopPanels.LayoutPluginSurfaces.layout | @MainActor var layout: WorkbenchLayout { get }
 WorkshopPanels.PanelLeaf | @MainActor struct PanelLeaf
 WorkshopPanels.PanelLeaf.componentBody | @MainActor var componentBody: some View { get }
 WorkshopPanels.PanelLeaf.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
 WorkshopPanels.PanelLeaf.init(_:send:) | @MainActor init(_ content: PluginPanel.Content, send: @escaping (PluginPanel.Input) -> Void)
+WorkshopPanels.PluginConnectionsHost | @MainActor protocol PluginConnectionsHost : PluginSurfaceHost
+WorkshopPanels.PluginConnectionsHost.offers(_:) | @MainActor func offers(_ role: SharedViewRole) -> Bool
+WorkshopPanels.PluginConnectionsHost.openWork(_:) | @MainActor func openWork(_ id: WorkItemID)
+WorkshopPanels.PluginConnectionsHost.saveState(_:as:) | @discardableResult @MainActor func saveState(_ state: Data?, as name: String) -> Bool
+WorkshopPanels.PluginConnectionsHost.savedState(_:) | @MainActor func savedState(_ name: String) -> Data?
+WorkshopPanels.PluginConnectionsHost.sharedView(_:for:) | @MainActor func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
+WorkshopPanels.PluginConnectionsHost.workFeed | @MainActor var workFeed: WorkFeed { get }
 WorkshopPanels.PluginPanel.Light.state | var state: StatusLightState { get }
 WorkshopPanels.PluginPanel.Tone.color(in:) | func color(in theme: ThemeTokens) -> ThemeColor
 WorkshopPanels.PluginStagePlacement | enum PluginStagePlacement
@@ -9640,6 +10242,9 @@ WorkshopPanels.PluginSurfaces.settings | @MainActor var settings: AnyView? { get
 WorkshopPanels.PluginSurfaces.stage(in:) | @MainActor func stage(in placement: PluginStagePlacement) -> AnyView
 WorkshopPanels.PluginSurfacesEntry | @MainActor protocol PluginSurfacesEntry : AnyObject
 WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host:) | @MainActor static func makeSurfaces(host: any PluginSurfaceHost) -> any PluginSurfaces
+WorkshopPanels.SharedPluginSurfaces | @MainActor protocol SharedPluginSurfaces : PluginSurfaces
+WorkshopPanels.SharedPluginSurfaces.sharedRoles | @MainActor var sharedRoles: Set<SharedViewRole> { get }
+WorkshopPanels.SharedPluginSurfaces.sharedView(_:for:) | @MainActor func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Decodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Encodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Equatable
@@ -9809,16 +10414,20 @@ WorkshopTheme.ThemeTokens.Colors.agentCodex | let agentCodex: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentGemini | let agentGemini: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentGrok | let agentGrok: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentPi | let agentPi: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.agentPilot | let agentPilot: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg000 | let bg000: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg100 | let bg100: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg200 | let bg200: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg300 | let bg300: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg400 | let bg400: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bgGlass | let bgGlass: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.bgInset | let bgInset: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.danger | let danger: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.dangerLine | let dangerLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.dangerSoft | let dangerSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.focusRing | let focusRing: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.info | let info: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.infoLine | let infoLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.infoSoft | let infoSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Colors.line100 | let line100: ThemeColor
@@ -9838,29 +10447,61 @@ WorkshopTheme.ThemeTokens.Colors.macZoom | let macZoom: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.nodeRing | let nodeRing: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAccent | let onAccent: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAgent | let onAgent: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.onRequest | let onRequest: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.onSignal | let onSignal: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelGlass | let panelGlass: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelLine | let panelLine: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelSolid | let panelSolid: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelWell | let panelWell: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prClosed | let prClosed: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prMerged | let prMerged: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.request | let request: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.requestFill | let requestFill: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.rose | let rose: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.roseSoft | let roseSoft: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneBuilding | let sceneBuilding: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneFloor | let sceneFloor: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneGround | let sceneGround: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.scenePark | let scenePark: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneRoad | let sceneRoad: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneSky | let sceneSky: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneTrim | let sceneTrim: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWindowDark | let sceneWindowDark: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWindowLit | let sceneWindowLit: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWood | let sceneWood: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.scrim | let scrim: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.select | let select: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.selectFill | let selectFill: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.selectSoft | let selectSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.sheen | let sheen: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signQuiet | let signQuiet: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signSetup | let signSetup: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signUnreachable | let signUnreachable: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signWorking | let signWorking: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signal | let signal: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signalFill | let signalFill: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signalNode | let signalNode: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signalSoft | let signalSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.success | let success: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.successLine | let successLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.successSoft | let successSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text100 | let text100: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text200 | let text200: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text300 | let text300: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.textDisabled | let textDisabled: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.warning | let warning: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.warningLine | let warningLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.warningSoft | let warningSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Duration | struct Duration
 WorkshopTheme.ThemeTokens.Duration.base | let base: Double
 WorkshopTheme.ThemeTokens.Duration.blink | let blink: Double
+WorkshopTheme.ThemeTokens.Duration.camera | let camera: Double
 WorkshopTheme.ThemeTokens.Duration.char | let char: Double
+WorkshopTheme.ThemeTokens.Duration.enter | let enter: Double
 WorkshopTheme.ThemeTokens.Duration.fast | let fast: Double
 WorkshopTheme.ThemeTokens.Duration.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Duration.micro | let micro: Double
+WorkshopTheme.ThemeTokens.Duration.panel | let panel: Double
 WorkshopTheme.ThemeTokens.Duration.pulse | let pulse: Double
 WorkshopTheme.ThemeTokens.Duration.reveal | let reveal: Double
 WorkshopTheme.ThemeTokens.Duration.route | let route: Double
@@ -9882,18 +10523,22 @@ WorkshopTheme.ThemeTokens.FontSize.titleLg | let titleLg: Double
 WorkshopTheme.ThemeTokens.FontSize.titleSm | let titleSm: Double
 WorkshopTheme.ThemeTokens.FontSize.ui | let ui: Double
 WorkshopTheme.ThemeTokens.Radius | struct Radius
+WorkshopTheme.ThemeTokens.Radius.control | let control: Double
 WorkshopTheme.ThemeTokens.Radius.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Radius.lg | let lg: Double
 WorkshopTheme.ThemeTokens.Radius.mac | let mac: Double
 WorkshopTheme.ThemeTokens.Radius.md | let md: Double
+WorkshopTheme.ThemeTokens.Radius.panel | let panel: Double
 WorkshopTheme.ThemeTokens.Radius.sm | let sm: Double
 WorkshopTheme.ThemeTokens.Radius.square | let square: Double
+WorkshopTheme.ThemeTokens.Radius.window | let window: Double
 WorkshopTheme.ThemeTokens.Radius.xl | let xl: Double
 WorkshopTheme.ThemeTokens.Radius.xs | let xs: Double
 WorkshopTheme.ThemeTokens.Size | struct Size
 WorkshopTheme.ThemeTokens.Size.avatar | let avatar: Double
 WorkshopTheme.ThemeTokens.Size.avatarSm | let avatarSm: Double
 WorkshopTheme.ThemeTokens.Size.bar | let bar: Double
+WorkshopTheme.ThemeTokens.Size.blurPanel | let blurPanel: Double
 WorkshopTheme.ThemeTokens.Size.control | let control: Double
 WorkshopTheme.ThemeTokens.Size.controlLg | let controlLg: Double
 WorkshopTheme.ThemeTokens.Size.controlSm | let controlSm: Double
@@ -9947,6 +10592,8 @@ WorkshopTheme.ThemeTokens.scheme | let scheme: ThemeScheme
 WorkshopTheme.ThemeTokens.size | let size: ThemeTokens.Size
 WorkshopTheme.ThemeTokens.space | let space: ThemeTokens.Space
 WorkshopTheme.ThemeTokens.theme | let theme: String
+WorkshopTheme.ThemeTokens.workshopDay | static let workshopDay: ThemeTokens
+WorkshopTheme.ThemeTokens.workshopNight | static let workshopNight: ThemeTokens
 WorkshopTheme.TypographyArea | typealias TypographyArea = ADETypographyArea
 WorkshopTheme.TypographyFamily | typealias TypographyFamily = ADETypographyFamily
 WorkshopTheme.TypographyTokens | typealias TypographyTokens = ADETypographyTokens
@@ -11428,6 +12075,8 @@ WorkshopUI.VerticalTabStyle.makeBody(configuration:) | @MainActor func makeBody(
 WorkshopUI.View.focusRing(isFocused:) | @MainActor func focusRing(isFocused: Bool) -> some View
 
 WorkshopUI.View.onStayedOnScreen(for:perform:) | @MainActor func onStayedOnScreen(for duration: Duration = .milliseconds(300), perform action: @escaping @MainActor @Sendable () -> Void) -> some View
+
+WorkshopUI.View.requestColors() | @MainActor func requestColors() -> some View
 
 WorkshopUI.View.reveal(index:) | @MainActor func reveal(index: Int = 0) -> some View
 

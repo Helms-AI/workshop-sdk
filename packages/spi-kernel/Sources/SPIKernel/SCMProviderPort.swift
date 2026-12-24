@@ -162,6 +162,137 @@ public struct SCMRepositoryCollectionResult: Codable, Equatable, Sendable {
     }
 }
 
+public enum SCMRepositoryVisibility: String, Codable, CaseIterable, Sendable {
+    case `private`, `internal`, `public`
+}
+
+/// A newer provider may add values. An unfamiliar one reads as `unknown`.
+public enum SCMOwnerKind: String, Codable, CaseIterable, Sendable {
+    case user, organization, unknown
+
+    public init(from decoder: any Decoder) throws {
+        self = Self(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .unknown
+    }
+}
+
+/// Why an account can't create repositories for an owner. An unfamiliar value reads as `unknown`.
+public enum SCMCreateRestriction: String, Codable, CaseIterable, Sendable {
+    case memberPolicy = "member-policy"
+    case notPermitted = "not-permitted"
+    case ssoRequired = "sso-required"
+    case unknown
+
+    public init(from decoder: any Decoder) throws {
+        self = Self(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .unknown
+    }
+}
+
+/// An owner that an account can use: the account itself or one of its organizations.
+public struct SCMOrganization: Codable, Equatable, Hashable, Identifiable, Sendable {
+    public let id: String
+    public let login: String
+    public let displayName: String?
+    public let avatarURL: String?
+    public let kind: SCMOwnerKind
+    public let canCreateRepository: Bool
+    public let createRestriction: SCMCreateRestriction?
+    public let allowedVisibilities: [SCMRepositoryVisibility]?
+
+    public init(
+        id: String, login: String, displayName: String? = nil, avatarURL: String? = nil, kind: SCMOwnerKind,
+        canCreateRepository: Bool, createRestriction: SCMCreateRestriction? = nil,
+        allowedVisibilities: [SCMRepositoryVisibility]? = nil
+    ) {
+        self.id = id
+        self.login = login
+        self.displayName = displayName
+        self.avatarURL = avatarURL
+        self.kind = kind
+        self.canCreateRepository = canCreateRepository
+        self.createRestriction = createRestriction
+        self.allowedVisibilities = allowedVisibilities
+    }
+}
+
+/// An account and the provider that owns it. Send every request for the account to that provider.
+public struct SCMAccountListing: Equatable, Hashable, Sendable {
+    public let providerID: String
+    public let account: SCMAccountSummary
+
+    public init(providerID: String, account: SCMAccountSummary) {
+        self.providerID = providerID
+        self.account = account
+    }
+}
+
+/// Creates one empty repository. The host asks the person to confirm before it sends this.
+public struct SCMRepositoryCreateRequest: Codable, Equatable, Hashable, Sendable {
+    public static let maximumDescriptionLength = 350
+
+    /// Repeat it only to retry the same request. The provider then returns the first result.
+    public let requestID: String
+    public let accountID: String
+    public let owner: String
+    public let name: String
+    public let visibility: SCMRepositoryVisibility
+    public let description: String?
+
+    public init(
+        requestID: String, accountID: String, owner: String, name: String,
+        visibility: SCMRepositoryVisibility = .private, description: String? = nil
+    ) {
+        self.requestID = requestID
+        self.accountID = accountID
+        self.owner = owner
+        self.name = name
+        self.visibility = visibility
+        self.description = description
+    }
+
+    public static func isValidName(_ name: String) -> Bool {
+        name != "." && name != ".." && name.wholeMatch(of: /[A-Za-z0-9._\-]{1,100}/) != nil
+    }
+}
+
+/// Points a remote of a local repository at a URL. It fetches and pushes nothing.
+public struct SCMRemoteLinkRequest: Codable, Equatable, Hashable, Sendable {
+    public let path: String
+    public let remoteURL: String
+    public let remoteName: String?
+    /// Without this, a provider refuses to change a remote that already has another URL.
+    public let replaceExisting: Bool?
+
+    public init(path: String, remoteURL: String, remoteName: String? = nil, replaceExisting: Bool? = nil) {
+        self.path = path
+        self.remoteURL = remoteURL
+        self.remoteName = remoteName
+        self.replaceExisting = replaceExisting
+    }
+
+    /// False for a URL that contains a login, such as `https://name:key@host/app`.
+    public static func isValidRemoteURL(_ url: String) -> Bool {
+        let https = /https:\/\/[A-Za-z0-9][^\/@\s]*\/\S+/
+        let ssh = /ssh:\/\/([A-Za-z0-9][^\/:@\s]*@)?[A-Za-z0-9][^\/@\s]*\/\S+/
+        let short = /[A-Za-z0-9][^\/:@\s]*@[A-Za-z0-9][^\/:@\s]*:\S+/
+        return url.unicodeScalars.count <= 2048
+            && (url.wholeMatch(of: https) != nil || url.wholeMatch(of: ssh) != nil || url.wholeMatch(of: short) != nil)
+    }
+}
+
+public struct SCMRemoteLinkResult: Codable, Equatable, Hashable, Sendable {
+    public let path: String
+    public let remoteName: String
+    public let remoteURL: String
+    public let previousRemoteURL: String?
+
+    public init(path: String, remoteName: String, remoteURL: String, previousRemoteURL: String? = nil) {
+        self.path = path
+        self.remoteName = remoteName
+        self.remoteURL = remoteURL
+        self.previousRemoteURL = previousRemoteURL
+    }
+}
+
 // MARK: - Collection Port (@helms-ai/scm-provider@1)
 
 /// Fail-open collection port over `@helms-ai/scm-provider@1` supporting multiple connected SCM providers.
@@ -292,5 +423,58 @@ public struct SCMProviderPort: Sendable {
             branch: request.branch ?? "main",
             message: "No @helms-ai/scm-provider@1 provider supports cloneRepository."
         )
+    }
+}
+
+// MARK: - Requests for one provider (1.1)
+
+extension SCMProviderPort {
+    private struct OrganizationsWire: Decodable { let organizations: [SCMOrganization] }
+    private struct RepositoryWire: Decodable { let repository: SCMRepositoryDescriptor }
+
+    private var client: ProjectProviderClient {
+        ProjectProviderClient(
+            contract: Self.contract, container: container, injectedProviders: injectedProviders,
+            explicitProvider: explicitProvider, range: range
+        )
+    }
+
+    /// Every account with the provider that owns it. Leaves out a provider that fails.
+    public func accountListings() -> [SCMAccountListing] {
+        activePlan(requiredFeatures: ["accounts"]).selected.flatMap { provider -> [SCMAccountListing] in
+            guard let reply: AccountsWire = try? client.invoke("accounts", on: provider.id) else { return [] }
+            return reply.accounts.map { SCMAccountListing(providerID: provider.id, account: $0) }
+        }
+    }
+
+    public func organizations(accountID: String, providerID: String) throws -> [SCMOrganization] {
+        let reply: OrganizationsWire = try client.invoke("organizations", on: providerID, ["accountID": .string(accountID)])
+        return reply.organizations
+    }
+
+    public func createRepository(_ request: SCMRepositoryCreateRequest, providerID: String) throws -> SCMRepositoryDescriptor {
+        guard ProjectProviderClient.isRequestID(request.requestID), !request.accountID.isBlank, !request.owner.isBlank,
+              SCMRepositoryCreateRequest.isValidName(request.name),
+              (request.description ?? "").count <= SCMRepositoryCreateRequest.maximumDescriptionLength else {
+            throw ProjectProviderClient.invalidRequest("Check the account, owner, name and description of the new repository.")
+        }
+        let reply: RepositoryWire = try client.invoke(
+            "createRepository", on: providerID, SpiContractPlanHelper.encodeParams(request)
+        )
+        let repository = reply.repository
+        guard repository.owner.lowercased() == request.owner.lowercased(),
+              repository.name.lowercased() == request.name.lowercased(),
+              repository.isPrivate == (request.visibility != .public) else {
+            throw client.invalidReply("\(repository.fullName) was created, but it isn't the repository you asked for. Check it on its host.")
+        }
+        return repository
+    }
+
+    public func linkRemote(_ request: SCMRemoteLinkRequest, providerID: String) throws -> SCMRemoteLinkResult {
+        guard request.path.hasPrefix("/"), SCMRemoteLinkRequest.isValidRemoteURL(request.remoteURL),
+              (request.remoteName ?? "origin").wholeMatch(of: /[A-Za-z0-9][A-Za-z0-9._\-]{0,99}/) != nil else {
+            throw ProjectProviderClient.invalidRequest("Use a folder path, a remote name and an HTTPS or SSH URL without a login.")
+        }
+        return try client.invoke("linkRemote", on: providerID, SpiContractPlanHelper.encodeParams(request))
     }
 }
