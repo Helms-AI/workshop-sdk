@@ -8,7 +8,7 @@ public enum WorkshopSDKRelease {
         WorkshopPluginBuildStamp(
             sdkVersion: "0.10.23",
             sdkAbiEpoch: 2,
-            sdkInterfaceSHA256: "629a1fff4a8f0a65d12be50c7f8b2b6a2f76a53add7449091519521cb14ef03f"
+            sdkInterfaceSHA256: "86e4fc06247d354907bc2d735e09aa8e6a8d468e2e6a38a3dbd8942fd6c8705e"
         )
     }()
 }

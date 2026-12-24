@@ -10166,6 +10166,7 @@ WorkshopManifest.Theme.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.Theme.init(id:path:) | init(id: String, path: String)
 WorkshopManifest.Theme.path | let path: String
 WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginSurfaceHost
 WorkshopPanels | WorkshopPanels.LayoutPluginHost.places : [WorkshopContracts.WorkbenchPlace] requirementOf WorkshopPanels.LayoutPluginHost
 WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces conformsTo WorkshopPanels.PluginSurfaces
 WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces.layout : WorkshopContracts.WorkbenchLayout requirementOf WorkshopPanels.LayoutPluginSurfaces
@@ -10176,9 +10177,9 @@ WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo UIBase.InspectableComponent
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost conformsTo WorkshopPanels.PluginSurfaceHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.offers(WorkshopContracts.SharedViewRole) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.openWork(WorkshopContracts.WorkItemID) -> () requirementOf WorkshopPanels.PluginConnectionsHost
-WorkshopPanels | WorkshopPanels.PluginConnectionsHost.saveState(Foundation.Data?, as: Swift.String) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.saveState(_: Foundation.Data?, as: Swift.String) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.savedState(Swift.String) -> Foundation.Data? requirementOf WorkshopPanels.PluginConnectionsHost
-WorkshopPanels | WorkshopPanels.PluginConnectionsHost.sharedView(WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.workFeed : WorkshopContracts.WorkFeed requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Equatable
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Hashable
@@ -10201,7 +10202,7 @@ WorkshopPanels | WorkshopPanels.PluginSurfaces.settings : SwiftUI.AnyView? requi
 WorkshopPanels | WorkshopPanels.PluginSurfaces.stage(in: WorkshopPanels.PluginStagePlacement) -> SwiftUI.AnyView requirementOf WorkshopPanels.PluginSurfaces
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces conformsTo WorkshopPanels.PluginSurfaces
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedRoles : Swift.Set<WorkshopContracts.SharedViewRole> requirementOf WorkshopPanels.SharedPluginSurfaces
-WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedView(WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.SharedPluginSurfaces
+WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
 WorkshopPanels.LayoutPluginHost | @MainActor protocol LayoutPluginHost : PluginConnectionsHost
 WorkshopPanels.LayoutPluginHost.places | @MainActor var places: [WorkbenchPlace] { get }
