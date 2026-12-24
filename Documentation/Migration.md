@@ -12,7 +12,7 @@
 
 `ThemeTokens` adds two themes, `workshopDay` and `workshopNight`, and 37 members: 30 colors, three radii, one size and three durations. `ThemeTokens.all` now has six themes. In the four earlier themes, each new color, radius and duration takes the value of an existing role and `blurPanel` is 0, so their look does not change. Existing calls need no changes. A `ThemeTokens` value saved as JSON by an earlier release lacks the new members and does not decode. Save the theme's ID instead.
 
-The release also adds plugin connections: the data types `WorkFeed`, `WorkFeedItem`, `WorkItemID` and `SharedViewRole`, and the protocols `PluginConnectionsHost` and `SharedPluginSurfaces`. Both protocols are optional. Existing hosts and plugins compile and run unchanged.
+The release also adds plugin connections: the data types `WorkFeed`, `WorkFeedItem`, `WorkItemID` and `SharedViewRole`, and the protocols `PluginConnectionsHost` and `SharedPluginSurfaces`. The layout connection adds `WorkbenchLayout`, `WorkbenchPlace`, `WorkbenchTitleBar`, `WorkbenchEdge`, `LayoutPluginHost` and `LayoutPluginSurfaces`. All of these protocols are optional. Existing hosts and plugins compile and run unchanged.
 
 The added members change the SDK-wide interface digest. Pin the verified 0.10.23 commit and use the interface digest from its signed `preview.json`. ABI epoch 2, the v2 manifest format and signed bindings are unchanged.
 

@@ -7651,6 +7651,34 @@ WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Equatable
 WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Hashable
 WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Identifiable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Equatable
@@ -8984,9 +9012,34 @@ WorkshopContracts.WorkItemID.init(from:) | init(from decoder: any Decoder) throw
 WorkshopContracts.WorkItemID.init(source:value:) | init(source: String, value: String)
 WorkshopContracts.WorkItemID.source | let source: String
 WorkshopContracts.WorkItemID.value | let value: String
+WorkshopContracts.WorkbenchEdge | enum WorkbenchEdge
+WorkshopContracts.WorkbenchEdge.bottom | case bottom
+WorkshopContracts.WorkbenchEdge.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkbenchEdge.leading | case leading
+WorkshopContracts.WorkbenchEdge.trailing | case trailing
 WorkshopContracts.WorkbenchInspectorBaseContract | enum WorkbenchInspectorBaseContract
 WorkshopContracts.WorkbenchInspectorBaseContract.contractID | static let contractID: String
 WorkshopContracts.WorkbenchInspectorBaseContract.sharedFeatures | static let sharedFeatures: Set<InspectorCapabilityFeature>
+WorkshopContracts.WorkbenchLayout | struct WorkbenchLayout
+WorkshopContracts.WorkbenchLayout.arranged(_:) | func arranged(_ places: [WorkbenchPlace]) -> [WorkbenchPlace]
+WorkshopContracts.WorkbenchLayout.assistant | let assistant: WorkbenchEdge?
+WorkshopContracts.WorkbenchLayout.hiddenPlaces | let hiddenPlaces: [String]
+WorkshopContracts.WorkbenchLayout.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkbenchLayout.init(titleBar:placeOrder:hiddenPlaces:assistant:) | init(titleBar: WorkbenchTitleBar = .full, placeOrder: [String] = [], hiddenPlaces: [String] = [], assistant: WorkbenchEdge? = nil)
+WorkshopContracts.WorkbenchLayout.placeOrder | let placeOrder: [String]
+WorkshopContracts.WorkbenchLayout.titleBar | let titleBar: WorkbenchTitleBar
+WorkshopContracts.WorkbenchPlace | struct WorkbenchPlace
+WorkshopContracts.WorkbenchPlace.id | let id: String
+WorkshopContracts.WorkbenchPlace.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkbenchPlace.init(id:title:symbol:isCurrent:isAvailable:) | init(id: String, title: String, symbol: String, isCurrent: Bool = false, isAvailable: Bool = true)
+WorkshopContracts.WorkbenchPlace.isAvailable | let isAvailable: Bool
+WorkshopContracts.WorkbenchPlace.isCurrent | let isCurrent: Bool
+WorkshopContracts.WorkbenchPlace.symbol | let symbol: String
+WorkshopContracts.WorkbenchPlace.title | let title: String
+WorkshopContracts.WorkbenchTitleBar | enum WorkbenchTitleBar
+WorkshopContracts.WorkbenchTitleBar.full | case full
+WorkshopContracts.WorkbenchTitleBar.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkbenchTitleBar.short | case short
 WorkshopContracts.WorkshopCompatibilitySolver | enum WorkshopCompatibilitySolver
 WorkshopContracts.WorkshopCompatibilitySolver.evaluate(candidate:host:activeSiblingManifests:) | static func evaluate(candidate: WorkshopPluginPackageManifest, host: HostContractCatalog, activeSiblingManifests: [WorkshopPluginPackageManifest] = []) -> PluginUpgradeResolution
 WorkshopContracts.WorkshopCompatibilitySolver.isValidVersion(_:) | static func isValidVersion(_ version: String) -> Bool
@@ -10112,6 +10165,10 @@ WorkshopManifest.Theme.id | let id: String
 WorkshopManifest.Theme.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.Theme.init(id:path:) | init(id: String, path: String)
 WorkshopManifest.Theme.path | let path: String
+WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.LayoutPluginHost.places : [WorkshopContracts.WorkbenchPlace] requirementOf WorkshopPanels.LayoutPluginHost
+WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces conformsTo WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces.layout : WorkshopContracts.WorkbenchLayout requirementOf WorkshopPanels.LayoutPluginSurfaces
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.Sendable
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.SendableMetatype
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo SwiftUI.View
@@ -10146,6 +10203,10 @@ WorkshopPanels | WorkshopPanels.SharedPluginSurfaces conformsTo WorkshopPanels.P
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedRoles : Swift.Set<WorkshopContracts.SharedViewRole> requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedView(WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
+WorkshopPanels.LayoutPluginHost | @MainActor protocol LayoutPluginHost : PluginConnectionsHost
+WorkshopPanels.LayoutPluginHost.places | @MainActor var places: [WorkbenchPlace] { get }
+WorkshopPanels.LayoutPluginSurfaces | @MainActor protocol LayoutPluginSurfaces : PluginSurfaces
+WorkshopPanels.LayoutPluginSurfaces.layout | @MainActor var layout: WorkbenchLayout { get }
 WorkshopPanels.PanelLeaf | @MainActor struct PanelLeaf
 WorkshopPanels.PanelLeaf.componentBody | @MainActor var componentBody: some View { get }
 WorkshopPanels.PanelLeaf.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }

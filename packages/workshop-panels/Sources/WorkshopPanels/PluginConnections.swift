@@ -30,3 +30,19 @@ public protocol SharedPluginSurfaces: PluginSurfaces {
     /// The view for a role in `sharedRoles`, or `nil` when there is nothing to show for the item.
     func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
 }
+
+/// A host that also lets a plugin describe the layout of the window.
+///
+/// Cast the host to this protocol. Reading `places` in a view's body keeps the view up to date.
+@MainActor
+public protocol LayoutPluginHost: PluginConnectionsHost {
+    /// The places that the person can go to, in the host's order.
+    var places: [WorkbenchPlace] { get }
+}
+
+/// Surfaces that describe the layout of the window. The host draws it, and only while the plugin is on.
+@MainActor
+public protocol LayoutPluginSurfaces: PluginSurfaces {
+    /// Make the surfaces observable, so the host sees each change.
+    var layout: WorkbenchLayout { get }
+}

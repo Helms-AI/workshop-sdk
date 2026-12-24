@@ -35,6 +35,28 @@ private final class ConnectedHost: PluginConnectionsHost {
 }
 
 @MainActor
+private final class LayoutHost: LayoutPluginHost {
+    let mode = PluginSurfaceMode.demo
+    let workFeed = WorkFeed.unavailable
+    let places = [WorkbenchPlace(id: "code", title: "Code", symbol: "chevron.left.forwardslash.chevron.right", isCurrent: true)]
+    func showStage() {}
+    func popOutStage() {}
+    func open(_ link: URL) {}
+    func openWork(_ id: WorkItemID) {}
+    func offers(_ role: SharedViewRole) -> Bool { false }
+    func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView? { nil }
+    func savedState(_ name: String) -> Data? { nil }
+    func saveState(_ state: Data?, as name: String) -> Bool { false }
+}
+
+@MainActor
+private final class LayoutSurfaces: LayoutPluginSurfaces {
+    let layout = WorkbenchLayout(titleBar: .short, assistant: .trailing)
+    func stage(in placement: PluginStagePlacement) -> AnyView { AnyView(EmptyView()) }
+    func retire() {}
+}
+
+@MainActor
 private final class ReviewSurfaces: SharedPluginSurfaces {
     let sharedRoles: Set<SharedViewRole> = [.review]
     func stage(in placement: PluginStagePlacement) -> AnyView { AnyView(EmptyView()) }
@@ -77,6 +99,18 @@ struct PluginConnectionsTests {
         #expect(host.savedState("view") == Data("dense".utf8))
         host.saveState(nil, as: "view")
         #expect(host.savedState("view") == nil)
+    }
+
+    /// A host can share work without handing over the window, and only layout surfaces describe one.
+    @Test func layoutIsASeparateConnection() {
+        let connected: any PluginSurfaceHost = ConnectedHost()
+        let layout: any PluginSurfaceHost = LayoutHost()
+        let review: any PluginSurfaces = ReviewSurfaces()
+        let workbench: any PluginSurfaces = LayoutSurfaces()
+        #expect(connected as? any LayoutPluginHost == nil)
+        #expect((layout as? any LayoutPluginHost)?.places.map(\.id) == ["code"])
+        #expect(review as? any LayoutPluginSurfaces == nil)
+        #expect((workbench as? any LayoutPluginSurfaces)?.layout.assistant == .trailing)
     }
 
     @Test func openingWorkGoesThroughTheHost() {

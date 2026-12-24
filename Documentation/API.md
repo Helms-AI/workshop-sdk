@@ -38,6 +38,8 @@ A host can also conform to `PluginConnectionsHost`. Cast the host to find out. I
 
 To lend a view, conform the surfaces to `SharedPluginSurfaces` and name its roles. A plugin must still work when the host has no connections and when no other plugin is on.
 
+A host that conforms to `LayoutPluginHost` also lets a plugin describe the window. `places` lists where the person can go. Conform the surfaces to `LayoutPluginSurfaces` and return a `WorkbenchLayout` with the title bar, the order of the places and the Assistant's edge. Workshop draws the result. It keeps the current place in view, and brings its own layout back when the plugin is turned off.
+
 Workshop loads only bundles that ship inside the app and are signed with it. Every other plugin contributes a declarative panel and runs outside the app. Link such a bundle against the app, so both use the same copy of the SDK.
 
 ## Publish a contract
