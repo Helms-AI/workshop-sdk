@@ -7,14 +7,16 @@ import WorkshopTheme
 struct WorkshopThemeTests {
     // MARK: - Shipped Themes & Lookup
 
-    @Test("All four shipped themes are present in canonical order")
+    @Test("All shipped themes are present in canonical order")
     func shippedThemesOrder() {
-        #expect(ThemeTokens.all.count == 4)
-        #expect(ThemeTokens.all.map(\.id) == ["helms", "helms-dark", "helms-light", "ink"])
+        #expect(ThemeTokens.all.count == 6)
+        #expect(ThemeTokens.all.map(\.id) == ["helms", "helms-dark", "helms-light", "ink", "workshop-day", "workshop-night"])
         #expect(ThemeTokens.all[0] == .helms)
         #expect(ThemeTokens.all[1] == .helmsDark)
         #expect(ThemeTokens.all[2] == .helmsLight)
         #expect(ThemeTokens.all[3] == .ink)
+        #expect(ThemeTokens.all[4] == .workshopDay)
+        #expect(ThemeTokens.all[5] == .workshopNight)
     }
 
     @Test(
@@ -24,6 +26,8 @@ struct WorkshopThemeTests {
             ("helms-dark", "Helms Dark", "dark", ThemeScheme.dark, ColorScheme.dark),
             ("helms-light", "Helms Light", "light", ThemeScheme.light, ColorScheme.light),
             ("ink", "Ink Studio", "ink", ThemeScheme.light, ColorScheme.light),
+            ("workshop-day", "Workshop Day", "workshop-day", ThemeScheme.light, ColorScheme.light),
+            ("workshop-night", "Workshop Night", "workshop-night", ThemeScheme.dark, ColorScheme.dark),
         ]
     )
     func shippedThemeLookupAndMetadata(
@@ -41,6 +45,23 @@ struct WorkshopThemeTests {
         #expect(resolved.scheme.colorScheme == expectedColorScheme)
         #expect(resolved.contract == ThemeTokens.contractVersion)
         #expect(resolved.contract == "ade/theme-tokens@0.1")
+    }
+
+    @Test("Workshop themes are square and dense. Earlier themes keep their look through the role defaults")
+    func designRoles() {
+        for theme in [ThemeTokens.workshopDay, .workshopNight] {
+            let radius = theme.radius
+            let corners = [radius.xs, radius.sm, radius.md, radius.lg, radius.xl, radius.control, radius.panel, radius.window]
+            #expect(corners.allSatisfy { $0 == 0 })
+            #expect(theme.size.row == 24)
+            #expect(theme.colors.signalFill != theme.colors.selectFill)
+        }
+        for theme in [ThemeTokens.helms, .helmsDark, .helmsLight, .ink] {
+            #expect(theme.colors.select == theme.colors.accentText)
+            #expect(theme.colors.signalFill == theme.colors.signal)
+            #expect(theme.colors.panelSolid == theme.colors.bg200)
+            #expect(theme.duration.panel == theme.duration.base)
+        }
     }
 
     @Test("Unknown theme id resolves to nil")

@@ -10233,16 +10233,20 @@ WorkshopTheme.ThemeTokens.Colors.agentCodex | let agentCodex: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentGemini | let agentGemini: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentGrok | let agentGrok: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentPi | let agentPi: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.agentPilot | let agentPilot: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg000 | let bg000: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg100 | let bg100: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg200 | let bg200: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg300 | let bg300: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg400 | let bg400: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bgGlass | let bgGlass: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.bgInset | let bgInset: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.danger | let danger: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.dangerLine | let dangerLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.dangerSoft | let dangerSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.focusRing | let focusRing: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.info | let info: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.infoLine | let infoLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.infoSoft | let infoSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Colors.line100 | let line100: ThemeColor
@@ -10262,29 +10266,58 @@ WorkshopTheme.ThemeTokens.Colors.macZoom | let macZoom: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.nodeRing | let nodeRing: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAccent | let onAccent: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAgent | let onAgent: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.onSignal | let onSignal: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelGlass | let panelGlass: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelLine | let panelLine: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelSolid | let panelSolid: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelWell | let panelWell: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prClosed | let prClosed: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prMerged | let prMerged: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.rose | let rose: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.roseSoft | let roseSoft: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneBuilding | let sceneBuilding: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneFloor | let sceneFloor: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneGround | let sceneGround: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.scenePark | let scenePark: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneRoad | let sceneRoad: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneSky | let sceneSky: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneTrim | let sceneTrim: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWindowDark | let sceneWindowDark: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWindowLit | let sceneWindowLit: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWood | let sceneWood: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.scrim | let scrim: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.select | let select: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.selectFill | let selectFill: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.selectSoft | let selectSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.sheen | let sheen: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signQuiet | let signQuiet: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signSetup | let signSetup: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signUnreachable | let signUnreachable: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signWorking | let signWorking: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signal | let signal: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signalFill | let signalFill: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signalNode | let signalNode: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signalSoft | let signalSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.success | let success: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.successLine | let successLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.successSoft | let successSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text100 | let text100: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text200 | let text200: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text300 | let text300: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.textDisabled | let textDisabled: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.warning | let warning: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.warningLine | let warningLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.warningSoft | let warningSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Duration | struct Duration
 WorkshopTheme.ThemeTokens.Duration.base | let base: Double
 WorkshopTheme.ThemeTokens.Duration.blink | let blink: Double
+WorkshopTheme.ThemeTokens.Duration.camera | let camera: Double
 WorkshopTheme.ThemeTokens.Duration.char | let char: Double
+WorkshopTheme.ThemeTokens.Duration.enter | let enter: Double
 WorkshopTheme.ThemeTokens.Duration.fast | let fast: Double
 WorkshopTheme.ThemeTokens.Duration.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Duration.micro | let micro: Double
+WorkshopTheme.ThemeTokens.Duration.panel | let panel: Double
 WorkshopTheme.ThemeTokens.Duration.pulse | let pulse: Double
 WorkshopTheme.ThemeTokens.Duration.reveal | let reveal: Double
 WorkshopTheme.ThemeTokens.Duration.route | let route: Double
@@ -10306,18 +10339,22 @@ WorkshopTheme.ThemeTokens.FontSize.titleLg | let titleLg: Double
 WorkshopTheme.ThemeTokens.FontSize.titleSm | let titleSm: Double
 WorkshopTheme.ThemeTokens.FontSize.ui | let ui: Double
 WorkshopTheme.ThemeTokens.Radius | struct Radius
+WorkshopTheme.ThemeTokens.Radius.control | let control: Double
 WorkshopTheme.ThemeTokens.Radius.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Radius.lg | let lg: Double
 WorkshopTheme.ThemeTokens.Radius.mac | let mac: Double
 WorkshopTheme.ThemeTokens.Radius.md | let md: Double
+WorkshopTheme.ThemeTokens.Radius.panel | let panel: Double
 WorkshopTheme.ThemeTokens.Radius.sm | let sm: Double
 WorkshopTheme.ThemeTokens.Radius.square | let square: Double
+WorkshopTheme.ThemeTokens.Radius.window | let window: Double
 WorkshopTheme.ThemeTokens.Radius.xl | let xl: Double
 WorkshopTheme.ThemeTokens.Radius.xs | let xs: Double
 WorkshopTheme.ThemeTokens.Size | struct Size
 WorkshopTheme.ThemeTokens.Size.avatar | let avatar: Double
 WorkshopTheme.ThemeTokens.Size.avatarSm | let avatarSm: Double
 WorkshopTheme.ThemeTokens.Size.bar | let bar: Double
+WorkshopTheme.ThemeTokens.Size.blurPanel | let blurPanel: Double
 WorkshopTheme.ThemeTokens.Size.control | let control: Double
 WorkshopTheme.ThemeTokens.Size.controlLg | let controlLg: Double
 WorkshopTheme.ThemeTokens.Size.controlSm | let controlSm: Double
@@ -10371,6 +10408,8 @@ WorkshopTheme.ThemeTokens.scheme | let scheme: ThemeScheme
 WorkshopTheme.ThemeTokens.size | let size: ThemeTokens.Size
 WorkshopTheme.ThemeTokens.space | let space: ThemeTokens.Space
 WorkshopTheme.ThemeTokens.theme | let theme: String
+WorkshopTheme.ThemeTokens.workshopDay | static let workshopDay: ThemeTokens
+WorkshopTheme.ThemeTokens.workshopNight | static let workshopNight: ThemeTokens
 WorkshopTheme.TypographyArea | typealias TypographyArea = ADETypographyArea
 WorkshopTheme.TypographyFamily | typealias TypographyFamily = ADETypographyFamily
 WorkshopTheme.TypographyTokens | typealias TypographyTokens = ADETypographyTokens
