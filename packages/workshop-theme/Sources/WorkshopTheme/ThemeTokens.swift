@@ -77,6 +77,9 @@ public struct ThemeTokens: Sendable, Codable, Equatable {
         public let onAgent: ThemeColor
         public let onSignal: ThemeColor
         public let signalFill: ThemeColor
+        public let request: ThemeColor
+        public let requestFill: ThemeColor
+        public let onRequest: ThemeColor
         public let select: ThemeColor
         public let selectFill: ThemeColor
         public let selectSoft: ThemeColor
@@ -270,6 +273,9 @@ public struct ThemeTokens: Sendable, Codable, Equatable {
             onAgent: ThemeColor(red: 0.031373, green: 0.058824, blue: 0.12549, alpha: 1),
             onSignal: ThemeColor(red: 0.031373, green: 0.058824, blue: 0.12549, alpha: 1),
             signalFill: ThemeColor(red: 1, green: 0.419608, blue: 0.086275, alpha: 1),
+            request: ThemeColor(red: 0.498039, green: 0.682353, blue: 1, alpha: 1),
+            requestFill: ThemeColor(red: 0.203922, green: 0.486275, blue: 1, alpha: 1),
+            onRequest: ThemeColor(red: 0.031373, green: 0.058824, blue: 0.12549, alpha: 1),
             select: ThemeColor(red: 0.498039, green: 0.682353, blue: 1, alpha: 1),
             selectFill: ThemeColor(red: 0.203922, green: 0.486275, blue: 1, alpha: 1),
             selectSoft: ThemeColor(red: 0.054902, green: 0.141176, blue: 0.321569, alpha: 1),
@@ -365,6 +371,9 @@ public struct ThemeTokens: Sendable, Codable, Equatable {
             onAgent: ThemeColor(red: 0.031373, green: 0.058824, blue: 0.12549, alpha: 1),
             onSignal: ThemeColor(red: 0.054902, green: 0.090196, blue: 0.145098, alpha: 1),
             signalFill: ThemeColor(red: 1, green: 0.592157, blue: 0.368627, alpha: 1),
+            request: ThemeColor(red: 0.623529, green: 0.772549, blue: 1, alpha: 1),
+            requestFill: ThemeColor(red: 0.54902, green: 0.729412, blue: 1, alpha: 1),
+            onRequest: ThemeColor(red: 0.054902, green: 0.090196, blue: 0.145098, alpha: 1),
             select: ThemeColor(red: 0.623529, green: 0.772549, blue: 1, alpha: 1),
             selectFill: ThemeColor(red: 0.54902, green: 0.729412, blue: 1, alpha: 1),
             selectSoft: ThemeColor(red: 0.12549, green: 0.219608, blue: 0.341176, alpha: 1),
@@ -460,6 +469,9 @@ public struct ThemeTokens: Sendable, Codable, Equatable {
             onAgent: ThemeColor(red: 0.031373, green: 0.058824, blue: 0.12549, alpha: 1),
             onSignal: ThemeColor(red: 1, green: 1, blue: 1, alpha: 1),
             signalFill: ThemeColor(red: 0.690196, green: 0.243137, blue: 0.031373, alpha: 1),
+            request: ThemeColor(red: 0.086275, green: 0.278431, blue: 0.67451, alpha: 1),
+            requestFill: ThemeColor(red: 0.086275, green: 0.278431, blue: 0.67451, alpha: 1),
+            onRequest: ThemeColor(red: 1, green: 1, blue: 1, alpha: 1),
             select: ThemeColor(red: 0.086275, green: 0.278431, blue: 0.67451, alpha: 1),
             selectFill: ThemeColor(red: 0.086275, green: 0.278431, blue: 0.67451, alpha: 1),
             selectSoft: ThemeColor(red: 0.878431, green: 0.917647, blue: 1, alpha: 1),
@@ -555,6 +567,9 @@ public struct ThemeTokens: Sendable, Codable, Equatable {
             onAgent: ThemeColor(red: 0.031373, green: 0.058824, blue: 0.12549, alpha: 1),
             onSignal: ThemeColor(red: 1, green: 1, blue: 1, alpha: 1),
             signalFill: ThemeColor(red: 0.662745, green: 0.270588, blue: 0.07451, alpha: 1),
+            request: ThemeColor(red: 0.137255, green: 0.352941, blue: 0.258824, alpha: 1),
+            requestFill: ThemeColor(red: 0.145098, green: 0.396078, blue: 0.298039, alpha: 1),
+            onRequest: ThemeColor(red: 1, green: 1, blue: 1, alpha: 1),
             select: ThemeColor(red: 0.137255, green: 0.352941, blue: 0.258824, alpha: 1),
             selectFill: ThemeColor(red: 0.145098, green: 0.396078, blue: 0.298039, alpha: 1),
             selectSoft: ThemeColor(red: 0.87451, green: 0.921569, blue: 0.858824, alpha: 1),
@@ -650,6 +665,9 @@ public struct ThemeTokens: Sendable, Codable, Equatable {
             onAgent: ThemeColor(red: 1, green: 1, blue: 1, alpha: 1),
             onSignal: ThemeColor(red: 0.062745, green: 0.07451, blue: 0.086275, alpha: 1),
             signalFill: ThemeColor(red: 0.905882, green: 0.360784, blue: 0, alpha: 1),
+            request: ThemeColor(red: 0.690196, green: 0.298039, blue: 0.043137, alpha: 1),
+            requestFill: ThemeColor(red: 0.905882, green: 0.360784, blue: 0, alpha: 1),
+            onRequest: ThemeColor(red: 0.062745, green: 0.07451, blue: 0.086275, alpha: 1),
             select: ThemeColor(red: 0.023529, green: 0.368627, blue: 0.827451, alpha: 1),
             selectFill: ThemeColor(red: 0.384314, green: 0.67451, blue: 1, alpha: 1),
             selectSoft: ThemeColor(red: 0.023529, green: 0.368627, blue: 0.827451, alpha: 0.101961),
@@ -745,6 +763,9 @@ public struct ThemeTokens: Sendable, Codable, Equatable {
             onAgent: ThemeColor(red: 0.062745, green: 0.07451, blue: 0.086275, alpha: 1),
             onSignal: ThemeColor(red: 0.062745, green: 0.07451, blue: 0.086275, alpha: 1),
             signalFill: ThemeColor(red: 1, green: 0.407843, blue: 0, alpha: 1),
+            request: ThemeColor(red: 1, green: 0.407843, blue: 0, alpha: 1),
+            requestFill: ThemeColor(red: 1, green: 0.407843, blue: 0, alpha: 1),
+            onRequest: ThemeColor(red: 0.062745, green: 0.07451, blue: 0.086275, alpha: 1),
             select: ThemeColor(red: 0.384314, green: 0.67451, blue: 1, alpha: 1),
             selectFill: ThemeColor(red: 0.384314, green: 0.67451, blue: 1, alpha: 1),
             selectSoft: ThemeColor(red: 0.384314, green: 0.67451, blue: 1, alpha: 0.160784),

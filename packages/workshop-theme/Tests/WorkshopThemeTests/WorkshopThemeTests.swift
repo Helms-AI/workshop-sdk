@@ -55,10 +55,14 @@ struct WorkshopThemeTests {
             #expect(corners.allSatisfy { $0 == 0 })
             #expect(theme.size.row == 24)
             #expect(theme.colors.signalFill != theme.colors.selectFill)
+            #expect(theme.colors.requestFill == theme.colors.signalFill)
         }
         for theme in [ThemeTokens.helms, .helmsDark, .helmsLight, .ink] {
             #expect(theme.colors.select == theme.colors.accentText)
             #expect(theme.colors.signalFill == theme.colors.signal)
+            #expect(theme.colors.request == theme.colors.accentText)
+            #expect(theme.colors.requestFill == theme.colors.accent)
+            #expect(theme.colors.onRequest == theme.colors.onAccent)
             #expect(theme.colors.panelSolid == theme.colors.bg200)
             #expect(theme.duration.panel == theme.duration.base)
         }

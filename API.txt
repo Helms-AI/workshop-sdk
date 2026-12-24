@@ -10446,6 +10446,7 @@ WorkshopTheme.ThemeTokens.Colors.macZoom | let macZoom: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.nodeRing | let nodeRing: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAccent | let onAccent: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAgent | let onAgent: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.onRequest | let onRequest: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onSignal | let onSignal: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.panelGlass | let panelGlass: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.panelLine | let panelLine: ThemeColor
@@ -10453,6 +10454,8 @@ WorkshopTheme.ThemeTokens.Colors.panelSolid | let panelSolid: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.panelWell | let panelWell: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prClosed | let prClosed: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prMerged | let prMerged: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.request | let request: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.requestFill | let requestFill: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.rose | let rose: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.roseSoft | let roseSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.sceneBuilding | let sceneBuilding: ThemeColor
@@ -11951,6 +11954,8 @@ WorkshopUI.VerticalTabStyle.makeBody(configuration:) | @MainActor func makeBody(
 WorkshopUI.View.focusRing(isFocused:) | @MainActor func focusRing(isFocused: Bool) -> some View
 
 WorkshopUI.View.onStayedOnScreen(for:perform:) | @MainActor func onStayedOnScreen(for duration: Duration = .milliseconds(300), perform action: @escaping @MainActor @Sendable () -> Void) -> some View
+
+WorkshopUI.View.requestColors() | @MainActor func requestColors() -> some View
 
 WorkshopUI.View.reveal(index:) | @MainActor func reveal(index: Int = 0) -> some View
 

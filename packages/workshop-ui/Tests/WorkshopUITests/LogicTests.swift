@@ -104,6 +104,22 @@ struct ToneTests {
         #expect(WorkshopButtonStyle.helms(.primary, size: .small).variant == .primary)
     }
 
+    @Test func requestColorsChangeOnlyAPrimaryButtonInAThemeThatHasThem() {
+        func look(_ variant: ButtonVariant, _ theme: ThemeTokens, hover: Bool = false) -> (plain: ButtonAppearance, request: ButtonAppearance) {
+            let plain = ButtonAppearance.resolve(variant, theme: theme, isHovered: hover, isPressed: false, isEnabled: true)
+            return (plain, plain.forRequest(variant, theme: theme, isHovered: hover, isEnabled: true))
+        }
+        for theme in [ThemeTokens.workshopDay, .workshopNight] {
+            #expect(look(.primary, theme).request.fill == theme.colors.requestFill)
+            #expect(look(.primary, theme).request.text == theme.colors.onRequest)
+            #expect(look(.primary, theme, hover: true).request.border == theme.colors.text100)
+            #expect(look(.quiet, theme).request == look(.quiet, theme).plain)
+        }
+        for theme in [ThemeTokens.helms, .helmsDark, .helmsLight, .ink] {
+            #expect(look(.primary, theme, hover: true).request == look(.primary, theme, hover: true).plain)
+        }
+    }
+
     @Test func inputAndSelectAppearancesHighlightFocusHoverAndValidation() {
         let theme = ThemeTokens.helms
         let c = theme.colors
