@@ -29,6 +29,14 @@ Use `Panel.text` for text that is too long for a label. It holds up to 4,000 cha
 
 `PluginSurfaces` lets a plugin supply a main view, a dock panel and a Settings page that share one lifetime. A bundle names a class that conforms to `PluginSurfacesEntry` as its principal class. The host passes a `PluginSurfaceHost`, which can bring the main view forward, move it into a window and ask to open a link. It grants no permission.
 
+A host can also conform to `PluginConnectionsHost`. Cast the host to find out. It then shares three things:
+
+- `workFeed` is a read-only copy of the project's work, with what waits for the person first in `needsPerson`. Check its `health`: a stale copy shows the last known work.
+- `openWork(_:)` asks Workshop to show a piece of work. Workshop keeps its own approval card, so a plugin never answers for the person.
+- `offers(_:)` and `sharedView(_:for:)` find a view that another enabled plugin lends, such as a review page. The answer is `nil` when no plugin lends it.
+
+To lend a view, conform the surfaces to `SharedPluginSurfaces` and name its roles. A plugin must still work when the host has no connections and when no other plugin is on.
+
 Workshop loads only bundles that ship inside the app and are signed with it. Every other plugin contributes a declarative panel and runs outside the app. Link such a bundle against the app, so both use the same copy of the SDK.
 
 ## Publish a contract
