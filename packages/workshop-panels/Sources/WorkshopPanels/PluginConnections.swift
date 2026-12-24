@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import WorkshopContracts
 
@@ -15,6 +16,11 @@ public protocol PluginConnectionsHost: PluginSurfaceHost {
     func offers(_ role: SharedViewRole) -> Bool
     /// The view another enabled plugin lends, or `nil`. It goes away when that plugin is turned off.
     func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
+    /// What the plugin saved under this name, or `nil`. No other plugin can read it.
+    func savedState(_ name: String) -> Data?
+    /// Saves a small choice, such as a setting, for the next launch. `nil` removes it.
+    /// - Returns: Whether the host took it. It can refuse a state that is too large.
+    @discardableResult func saveState(_ state: Data?, as name: String) -> Bool
 }
 
 /// Surfaces that lend views to other plugins through the host.

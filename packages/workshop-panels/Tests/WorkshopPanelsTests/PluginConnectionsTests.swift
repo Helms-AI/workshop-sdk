@@ -17,6 +17,7 @@ private final class ConnectedHost: PluginConnectionsHost {
     let workFeed = WorkFeed.unavailable
     var lender: (any SharedPluginSurfaces)?
     private(set) var opened: [WorkItemID] = []
+    private var states: [String: Data] = [:]
 
     func showStage() {}
     func popOutStage() {}
@@ -25,6 +26,11 @@ private final class ConnectedHost: PluginConnectionsHost {
     func offers(_ role: SharedViewRole) -> Bool { lender?.sharedRoles.contains(role) == true }
     func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView? {
         offers(role) ? lender?.sharedView(role, for: item) : nil
+    }
+    func savedState(_ name: String) -> Data? { states[name] }
+    func saveState(_ state: Data?, as name: String) -> Bool {
+        states[name] = state
+        return true
     }
 }
 
@@ -63,6 +69,14 @@ struct PluginConnectionsTests {
         #expect(host.sharedView(.office, for: item) == nil)
         host.lender = nil
         #expect(host.sharedView(.review, for: item) == nil)
+    }
+
+    @Test func aSavedChoiceComesBackUntilItIsRemoved() {
+        let host = ConnectedHost()
+        host.saveState(Data("dense".utf8), as: "view")
+        #expect(host.savedState("view") == Data("dense".utf8))
+        host.saveState(nil, as: "view")
+        #expect(host.savedState("view") == nil)
     }
 
     @Test func openingWorkGoesThroughTheHost() {

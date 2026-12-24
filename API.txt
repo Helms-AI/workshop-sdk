@@ -10119,6 +10119,8 @@ WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo UIBase.InspectableComponent
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost conformsTo WorkshopPanels.PluginSurfaceHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.offers(WorkshopContracts.SharedViewRole) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.openWork(WorkshopContracts.WorkItemID) -> () requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.saveState(Foundation.Data?, as: Swift.String) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.savedState(Swift.String) -> Foundation.Data? requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.sharedView(WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginConnectionsHost.workFeed : WorkshopContracts.WorkFeed requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Equatable
@@ -10151,6 +10153,8 @@ WorkshopPanels.PanelLeaf.init(_:send:) | @MainActor init(_ content: PluginPanel.
 WorkshopPanels.PluginConnectionsHost | @MainActor protocol PluginConnectionsHost : PluginSurfaceHost
 WorkshopPanels.PluginConnectionsHost.offers(_:) | @MainActor func offers(_ role: SharedViewRole) -> Bool
 WorkshopPanels.PluginConnectionsHost.openWork(_:) | @MainActor func openWork(_ id: WorkItemID)
+WorkshopPanels.PluginConnectionsHost.saveState(_:as:) | @discardableResult @MainActor func saveState(_ state: Data?, as name: String) -> Bool
+WorkshopPanels.PluginConnectionsHost.savedState(_:) | @MainActor func savedState(_ name: String) -> Data?
 WorkshopPanels.PluginConnectionsHost.sharedView(_:for:) | @MainActor func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
 WorkshopPanels.PluginConnectionsHost.workFeed | @MainActor var workFeed: WorkFeed { get }
 WorkshopPanels.PluginPanel.Light.state | var state: StatusLightState { get }
