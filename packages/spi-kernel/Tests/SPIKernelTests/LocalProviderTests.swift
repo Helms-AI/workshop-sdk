@@ -127,6 +127,27 @@ struct LocalProviderTests {
         for await _ in stream { Issue.record("An absent provider cannot emit events") }
     }
 
+    @Test func detachedRunnersFollowPriorityAndReplaceTheirOwnEntry() async throws {
+        let port = DetachedTurnRunnerPort(providers: [
+            DetachedRunnerFixture(providerID: "low", priority: 1), DetachedRunnerFixture(providerID: "high", priority: 5),
+        ])
+        #expect(await port.activeProvider?.providerID == "high")
+        await port.register(DetachedRunnerFixture(providerID: "middle", priority: 3))
+        #expect(await port.activeProvider?.providerID == "high")
+        // The same provider again, now with a lower priority, must not keep its old place.
+        await port.register(DetachedRunnerFixture(providerID: "high", priority: 0))
+        #expect(await port.activeProvider?.providerID == "middle")
+        #expect(await port.isWorkerAlive(pid: 3))
+        #expect(await port.requestCancel(pid: 3))
+        try await port.appendEvent(Wire.detachedTurnEvent, to: "sample")
+        #expect(await port.readEvents(from: "sample", afterSeq: 0) == [Wire.detachedTurnEvent])
+        var tailed: [DetachedTurnEvent] = []
+        for await event in await port.tailEvents(turnID: "sample", journalPath: "sample", workerPID: 3, afterSeq: 0) {
+            tailed.append(event)
+        }
+        #expect(tailed == [Wire.detachedTurnEvent])
+    }
+
     @Test func modelRanking() {
         typealias Selector = CompanionLowCostModelRanker
         let models = ["standard", "other", "pro-max", "fast", "mini", "flash", "flash-lite", "haiku", "terra", "local"].map {
@@ -199,4 +220,23 @@ extension LocalProviderTests {
         #expect(score("task.finished") == score("finish"))
         #expect(score("task.finished") > score("task.started"))
     }
+}
+
+/// A runner whose worker has the process ID of its priority.
+private struct DetachedRunnerFixture: DetachedTurnRunnerProvider {
+    let providerID: String
+    let priority: Int
+
+    func isWorkerAlive(pid: Int32) -> Bool { Int(pid) == priority }
+    func appendEvent(_ event: DetachedTurnEvent, to journalPath: String) async throws {}
+    func readEvents(from journalPath: String, afterSeq: Int64) async -> [DetachedTurnEvent] { [Wire.detachedTurnEvent] }
+    func tailEvents(
+        turnID: String, journalPath: String, workerPID: Int32, afterSeq: Int64
+    ) -> AsyncStream<DetachedTurnEvent> {
+        AsyncStream {
+            $0.yield(Wire.detachedTurnEvent)
+            $0.finish()
+        }
+    }
+    func requestCancel(pid: Int32) async -> Bool { Int(pid) == priority }
 }

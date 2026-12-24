@@ -7537,6 +7537,13 @@ WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.Identif
 WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.RawRepresentable
 WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.SettingsSectionID conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.SharedViewRole conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.SlotDraftPhase conformsTo Swift.CaseIterable
 WorkshopContracts | WorkshopContracts.SlotDraftPhase conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.SlotDraftPhase conformsTo Swift.Encodable
@@ -7602,6 +7609,76 @@ WorkshopContracts | WorkshopContracts.TypographyProvider.priority : Swift.Int re
 WorkshopContracts | WorkshopContracts.TypographyProvider.providerID : Swift.String requirementOf WorkshopContracts.TypographyProvider
 WorkshopContracts | WorkshopContracts.TypographyProvider.resetToDefaults() async -> WorkshopTheme.ADETypographyTokens requirementOf WorkshopContracts.TypographyProvider
 WorkshopContracts | WorkshopContracts.TypographyProvider.updateTokens(WorkshopTheme.ADETypographyTokens) async -> () requirementOf WorkshopContracts.TypographyProvider
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeed conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedHealth conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Identifiable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedItem conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedKind conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkFeedState conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkItemID conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchEdge conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchLayout conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Identifiable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchPlace conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.WorkbenchTitleBar conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.WorkshopPluginBuildStamp conformsTo Swift.Equatable
@@ -8802,6 +8879,12 @@ WorkshopContracts.SettingsSectionID.repositories | case repositories
 WorkshopContracts.SettingsSectionID.routing | case routing
 WorkshopContracts.SettingsSectionID.typography | case typography
 WorkshopContracts.SettingsSectionID.voice | case voice
+WorkshopContracts.SharedViewRole | struct SharedViewRole
+WorkshopContracts.SharedViewRole.changes | static let changes: SharedViewRole
+WorkshopContracts.SharedViewRole.init(rawValue:) | init(rawValue: String)
+WorkshopContracts.SharedViewRole.office | static let office: SharedViewRole
+WorkshopContracts.SharedViewRole.rawValue | let rawValue: String
+WorkshopContracts.SharedViewRole.review | static let review: SharedViewRole
 WorkshopContracts.SlotDraftPhase | enum SlotDraftPhase
 WorkshopContracts.SlotDraftPhase.badgeLabel | var badgeLabel: String { get }
 WorkshopContracts.SlotDraftPhase.init(rawValue:) | init?(rawValue: String)
@@ -8885,9 +8968,78 @@ WorkshopContracts.TypographyProvider.priority | var priority: Int { get }
 WorkshopContracts.TypographyProvider.providerID | var providerID: String { get }
 WorkshopContracts.TypographyProvider.resetToDefaults() | func resetToDefaults() async -> ADETypographyTokens
 WorkshopContracts.TypographyProvider.updateTokens(_:) | func updateTokens(_ tokens: ADETypographyTokens) async
+WorkshopContracts.WorkFeed | struct WorkFeed
+WorkshopContracts.WorkFeed.health | let health: WorkFeedHealth
+WorkshopContracts.WorkFeed.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkFeed.init(revision:health:items:) | init(revision: Int, health: WorkFeedHealth, items: [WorkFeedItem])
+WorkshopContracts.WorkFeed.items | let items: [WorkFeedItem]
+WorkshopContracts.WorkFeed.needsPerson | var needsPerson: [WorkFeedItem] { get }
+WorkshopContracts.WorkFeed.revision | let revision: Int
+WorkshopContracts.WorkFeed.unavailable | static let unavailable: WorkFeed
+WorkshopContracts.WorkFeed.underWay | var underWay: [WorkFeedItem] { get }
+WorkshopContracts.WorkFeedHealth | enum WorkFeedHealth
+WorkshopContracts.WorkFeedHealth.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkFeedHealth.live | case live
+WorkshopContracts.WorkFeedHealth.stale | case stale
+WorkshopContracts.WorkFeedHealth.unavailable | case unavailable
+WorkshopContracts.WorkFeedItem | struct WorkFeedItem
+WorkshopContracts.WorkFeedItem.detail | let detail: String
+WorkshopContracts.WorkFeedItem.harnessID | let harnessID: String?
+WorkshopContracts.WorkFeedItem.id | let id: WorkItemID
+WorkshopContracts.WorkFeedItem.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkFeedItem.init(id:kind:state:title:detail:projectID:harnessID:updatedAt:) | init(id: WorkItemID, kind: WorkFeedKind, state: WorkFeedState, title: String, detail: String = "", projectID: String, harnessID: String? = nil, updatedAt: Date)
+WorkshopContracts.WorkFeedItem.kind | let kind: WorkFeedKind
+WorkshopContracts.WorkFeedItem.projectID | let projectID: String
+WorkshopContracts.WorkFeedItem.state | let state: WorkFeedState
+WorkshopContracts.WorkFeedItem.title | let title: String
+WorkshopContracts.WorkFeedItem.updatedAt | let updatedAt: Date
+WorkshopContracts.WorkFeedKind | enum WorkFeedKind
+WorkshopContracts.WorkFeedKind.approval | case approval
+WorkshopContracts.WorkFeedKind.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkFeedKind.process | case process
+WorkshopContracts.WorkFeedKind.question | case question
+WorkshopContracts.WorkFeedKind.review | case review
+WorkshopContracts.WorkFeedKind.thread | case thread
+WorkshopContracts.WorkFeedState | enum WorkFeedState
+WorkshopContracts.WorkFeedState.done | case done
+WorkshopContracts.WorkFeedState.failed | case failed
+WorkshopContracts.WorkFeedState.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkFeedState.needsPerson | case needsPerson
+WorkshopContracts.WorkFeedState.queued | case queued
+WorkshopContracts.WorkFeedState.working | case working
+WorkshopContracts.WorkItemID | struct WorkItemID
+WorkshopContracts.WorkItemID.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkItemID.init(source:value:) | init(source: String, value: String)
+WorkshopContracts.WorkItemID.source | let source: String
+WorkshopContracts.WorkItemID.value | let value: String
+WorkshopContracts.WorkbenchEdge | enum WorkbenchEdge
+WorkshopContracts.WorkbenchEdge.bottom | case bottom
+WorkshopContracts.WorkbenchEdge.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkbenchEdge.leading | case leading
+WorkshopContracts.WorkbenchEdge.trailing | case trailing
 WorkshopContracts.WorkbenchInspectorBaseContract | enum WorkbenchInspectorBaseContract
 WorkshopContracts.WorkbenchInspectorBaseContract.contractID | static let contractID: String
 WorkshopContracts.WorkbenchInspectorBaseContract.sharedFeatures | static let sharedFeatures: Set<InspectorCapabilityFeature>
+WorkshopContracts.WorkbenchLayout | struct WorkbenchLayout
+WorkshopContracts.WorkbenchLayout.arranged(_:) | func arranged(_ places: [WorkbenchPlace]) -> [WorkbenchPlace]
+WorkshopContracts.WorkbenchLayout.assistant | let assistant: WorkbenchEdge?
+WorkshopContracts.WorkbenchLayout.hiddenPlaces | let hiddenPlaces: [String]
+WorkshopContracts.WorkbenchLayout.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkbenchLayout.init(titleBar:placeOrder:hiddenPlaces:assistant:) | init(titleBar: WorkbenchTitleBar = .full, placeOrder: [String] = [], hiddenPlaces: [String] = [], assistant: WorkbenchEdge? = nil)
+WorkshopContracts.WorkbenchLayout.placeOrder | let placeOrder: [String]
+WorkshopContracts.WorkbenchLayout.titleBar | let titleBar: WorkbenchTitleBar
+WorkshopContracts.WorkbenchPlace | struct WorkbenchPlace
+WorkshopContracts.WorkbenchPlace.id | let id: String
+WorkshopContracts.WorkbenchPlace.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.WorkbenchPlace.init(id:title:symbol:isCurrent:isAvailable:) | init(id: String, title: String, symbol: String, isCurrent: Bool = false, isAvailable: Bool = true)
+WorkshopContracts.WorkbenchPlace.isAvailable | let isAvailable: Bool
+WorkshopContracts.WorkbenchPlace.isCurrent | let isCurrent: Bool
+WorkshopContracts.WorkbenchPlace.symbol | let symbol: String
+WorkshopContracts.WorkbenchPlace.title | let title: String
+WorkshopContracts.WorkbenchTitleBar | enum WorkbenchTitleBar
+WorkshopContracts.WorkbenchTitleBar.full | case full
+WorkshopContracts.WorkbenchTitleBar.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.WorkbenchTitleBar.short | case short
 WorkshopContracts.WorkshopCompatibilitySolver | enum WorkshopCompatibilitySolver
 WorkshopContracts.WorkshopCompatibilitySolver.evaluate(candidate:host:activeSiblingManifests:) | static func evaluate(candidate: WorkshopPluginPackageManifest, host: HostContractCatalog, activeSiblingManifests: [WorkshopPluginPackageManifest] = []) -> PluginUpgradeResolution
 WorkshopContracts.WorkshopCompatibilitySolver.isValidVersion(_:) | static func isValidVersion(_ version: String) -> Bool
@@ -10013,10 +10165,22 @@ WorkshopManifest.Theme.id | let id: String
 WorkshopManifest.Theme.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.Theme.init(id:path:) | init(id: String, path: String)
 WorkshopManifest.Theme.path | let path: String
+WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.LayoutPluginHost.places : [WorkshopContracts.WorkbenchPlace] requirementOf WorkshopPanels.LayoutPluginHost
+WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces conformsTo WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.LayoutPluginSurfaces.layout : WorkshopContracts.WorkbenchLayout requirementOf WorkshopPanels.LayoutPluginSurfaces
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.Sendable
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo Swift.SendableMetatype
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo SwiftUI.View
 WorkshopPanels | WorkshopPanels.PanelLeaf conformsTo UIBase.InspectableComponent
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost conformsTo WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.offers(WorkshopContracts.SharedViewRole) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.openWork(WorkshopContracts.WorkItemID) -> () requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.saveState(_: Foundation.Data?, as: Swift.String) -> Swift.Bool requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.savedState(Swift.String) -> Foundation.Data? requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.PluginConnectionsHost.workFeed : WorkshopContracts.WorkFeed requirementOf WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Equatable
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.Hashable
 WorkshopPanels | WorkshopPanels.PluginStagePlacement conformsTo Swift.RawRepresentable
@@ -10036,11 +10200,25 @@ WorkshopPanels | WorkshopPanels.PluginSurfaces.dockPolicy : UIBase.DockablePanel
 WorkshopPanels | WorkshopPanels.PluginSurfaces.retire() -> () requirementOf WorkshopPanels.PluginSurfaces
 WorkshopPanels | WorkshopPanels.PluginSurfaces.settings : SwiftUI.AnyView? requirementOf WorkshopPanels.PluginSurfaces
 WorkshopPanels | WorkshopPanels.PluginSurfaces.stage(in: WorkshopPanels.PluginStagePlacement) -> SwiftUI.AnyView requirementOf WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.SharedPluginSurfaces conformsTo WorkshopPanels.PluginSurfaces
+WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedRoles : Swift.Set<WorkshopContracts.SharedViewRole> requirementOf WorkshopPanels.SharedPluginSurfaces
+WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
+WorkshopPanels.LayoutPluginHost | @MainActor protocol LayoutPluginHost : PluginConnectionsHost
+WorkshopPanels.LayoutPluginHost.places | @MainActor var places: [WorkbenchPlace] { get }
+WorkshopPanels.LayoutPluginSurfaces | @MainActor protocol LayoutPluginSurfaces : PluginSurfaces
+WorkshopPanels.LayoutPluginSurfaces.layout | @MainActor var layout: WorkbenchLayout { get }
 WorkshopPanels.PanelLeaf | @MainActor struct PanelLeaf
 WorkshopPanels.PanelLeaf.componentBody | @MainActor var componentBody: some View { get }
 WorkshopPanels.PanelLeaf.componentDescriptor | @MainActor var componentDescriptor: ComponentDescriptor { get }
 WorkshopPanels.PanelLeaf.init(_:send:) | @MainActor init(_ content: PluginPanel.Content, send: @escaping (PluginPanel.Input) -> Void)
+WorkshopPanels.PluginConnectionsHost | @MainActor protocol PluginConnectionsHost : PluginSurfaceHost
+WorkshopPanels.PluginConnectionsHost.offers(_:) | @MainActor func offers(_ role: SharedViewRole) -> Bool
+WorkshopPanels.PluginConnectionsHost.openWork(_:) | @MainActor func openWork(_ id: WorkItemID)
+WorkshopPanels.PluginConnectionsHost.saveState(_:as:) | @discardableResult @MainActor func saveState(_ state: Data?, as name: String) -> Bool
+WorkshopPanels.PluginConnectionsHost.savedState(_:) | @MainActor func savedState(_ name: String) -> Data?
+WorkshopPanels.PluginConnectionsHost.sharedView(_:for:) | @MainActor func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
+WorkshopPanels.PluginConnectionsHost.workFeed | @MainActor var workFeed: WorkFeed { get }
 WorkshopPanels.PluginPanel.Light.state | var state: StatusLightState { get }
 WorkshopPanels.PluginPanel.Tone.color(in:) | func color(in theme: ThemeTokens) -> ThemeColor
 WorkshopPanels.PluginStagePlacement | enum PluginStagePlacement
@@ -10064,6 +10242,9 @@ WorkshopPanels.PluginSurfaces.settings | @MainActor var settings: AnyView? { get
 WorkshopPanels.PluginSurfaces.stage(in:) | @MainActor func stage(in placement: PluginStagePlacement) -> AnyView
 WorkshopPanels.PluginSurfacesEntry | @MainActor protocol PluginSurfacesEntry : AnyObject
 WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host:) | @MainActor static func makeSurfaces(host: any PluginSurfaceHost) -> any PluginSurfaces
+WorkshopPanels.SharedPluginSurfaces | @MainActor protocol SharedPluginSurfaces : PluginSurfaces
+WorkshopPanels.SharedPluginSurfaces.sharedRoles | @MainActor var sharedRoles: Set<SharedViewRole> { get }
+WorkshopPanels.SharedPluginSurfaces.sharedView(_:for:) | @MainActor func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Decodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Encodable
 WorkshopTheme | WorkshopTheme.ADEAreaTypography conformsTo Swift.Equatable
@@ -10233,16 +10414,20 @@ WorkshopTheme.ThemeTokens.Colors.agentCodex | let agentCodex: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentGemini | let agentGemini: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentGrok | let agentGrok: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.agentPi | let agentPi: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.agentPilot | let agentPilot: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg000 | let bg000: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg100 | let bg100: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg200 | let bg200: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg300 | let bg300: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bg400 | let bg400: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.bgGlass | let bgGlass: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.bgInset | let bgInset: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.danger | let danger: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.dangerLine | let dangerLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.dangerSoft | let dangerSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.focusRing | let focusRing: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.info | let info: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.infoLine | let infoLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.infoSoft | let infoSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Colors.line100 | let line100: ThemeColor
@@ -10262,29 +10447,61 @@ WorkshopTheme.ThemeTokens.Colors.macZoom | let macZoom: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.nodeRing | let nodeRing: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAccent | let onAccent: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.onAgent | let onAgent: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.onRequest | let onRequest: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.onSignal | let onSignal: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelGlass | let panelGlass: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelLine | let panelLine: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelSolid | let panelSolid: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.panelWell | let panelWell: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prClosed | let prClosed: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.prMerged | let prMerged: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.request | let request: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.requestFill | let requestFill: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.rose | let rose: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.roseSoft | let roseSoft: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneBuilding | let sceneBuilding: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneFloor | let sceneFloor: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneGround | let sceneGround: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.scenePark | let scenePark: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneRoad | let sceneRoad: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneSky | let sceneSky: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneTrim | let sceneTrim: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWindowDark | let sceneWindowDark: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWindowLit | let sceneWindowLit: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.sceneWood | let sceneWood: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.scrim | let scrim: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.select | let select: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.selectFill | let selectFill: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.selectSoft | let selectSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.sheen | let sheen: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signQuiet | let signQuiet: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signSetup | let signSetup: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signUnreachable | let signUnreachable: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signWorking | let signWorking: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signal | let signal: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.signalFill | let signalFill: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signalNode | let signalNode: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.signalSoft | let signalSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.success | let success: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.successLine | let successLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.successSoft | let successSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text100 | let text100: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text200 | let text200: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.text300 | let text300: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.textDisabled | let textDisabled: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.warning | let warning: ThemeColor
+WorkshopTheme.ThemeTokens.Colors.warningLine | let warningLine: ThemeColor
 WorkshopTheme.ThemeTokens.Colors.warningSoft | let warningSoft: ThemeColor
 WorkshopTheme.ThemeTokens.Duration | struct Duration
 WorkshopTheme.ThemeTokens.Duration.base | let base: Double
 WorkshopTheme.ThemeTokens.Duration.blink | let blink: Double
+WorkshopTheme.ThemeTokens.Duration.camera | let camera: Double
 WorkshopTheme.ThemeTokens.Duration.char | let char: Double
+WorkshopTheme.ThemeTokens.Duration.enter | let enter: Double
 WorkshopTheme.ThemeTokens.Duration.fast | let fast: Double
 WorkshopTheme.ThemeTokens.Duration.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Duration.micro | let micro: Double
+WorkshopTheme.ThemeTokens.Duration.panel | let panel: Double
 WorkshopTheme.ThemeTokens.Duration.pulse | let pulse: Double
 WorkshopTheme.ThemeTokens.Duration.reveal | let reveal: Double
 WorkshopTheme.ThemeTokens.Duration.route | let route: Double
@@ -10306,18 +10523,22 @@ WorkshopTheme.ThemeTokens.FontSize.titleLg | let titleLg: Double
 WorkshopTheme.ThemeTokens.FontSize.titleSm | let titleSm: Double
 WorkshopTheme.ThemeTokens.FontSize.ui | let ui: Double
 WorkshopTheme.ThemeTokens.Radius | struct Radius
+WorkshopTheme.ThemeTokens.Radius.control | let control: Double
 WorkshopTheme.ThemeTokens.Radius.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.Radius.lg | let lg: Double
 WorkshopTheme.ThemeTokens.Radius.mac | let mac: Double
 WorkshopTheme.ThemeTokens.Radius.md | let md: Double
+WorkshopTheme.ThemeTokens.Radius.panel | let panel: Double
 WorkshopTheme.ThemeTokens.Radius.sm | let sm: Double
 WorkshopTheme.ThemeTokens.Radius.square | let square: Double
+WorkshopTheme.ThemeTokens.Radius.window | let window: Double
 WorkshopTheme.ThemeTokens.Radius.xl | let xl: Double
 WorkshopTheme.ThemeTokens.Radius.xs | let xs: Double
 WorkshopTheme.ThemeTokens.Size | struct Size
 WorkshopTheme.ThemeTokens.Size.avatar | let avatar: Double
 WorkshopTheme.ThemeTokens.Size.avatarSm | let avatarSm: Double
 WorkshopTheme.ThemeTokens.Size.bar | let bar: Double
+WorkshopTheme.ThemeTokens.Size.blurPanel | let blurPanel: Double
 WorkshopTheme.ThemeTokens.Size.control | let control: Double
 WorkshopTheme.ThemeTokens.Size.controlLg | let controlLg: Double
 WorkshopTheme.ThemeTokens.Size.controlSm | let controlSm: Double
@@ -10371,6 +10592,8 @@ WorkshopTheme.ThemeTokens.scheme | let scheme: ThemeScheme
 WorkshopTheme.ThemeTokens.size | let size: ThemeTokens.Size
 WorkshopTheme.ThemeTokens.space | let space: ThemeTokens.Space
 WorkshopTheme.ThemeTokens.theme | let theme: String
+WorkshopTheme.ThemeTokens.workshopDay | static let workshopDay: ThemeTokens
+WorkshopTheme.ThemeTokens.workshopNight | static let workshopNight: ThemeTokens
 WorkshopTheme.TypographyArea | typealias TypographyArea = ADETypographyArea
 WorkshopTheme.TypographyFamily | typealias TypographyFamily = ADETypographyFamily
 WorkshopTheme.TypographyTokens | typealias TypographyTokens = ADETypographyTokens
@@ -11732,6 +11955,8 @@ WorkshopUI.VerticalTabStyle.makeBody(configuration:) | @MainActor func makeBody(
 WorkshopUI.View.focusRing(isFocused:) | @MainActor func focusRing(isFocused: Bool) -> some View
 
 WorkshopUI.View.onStayedOnScreen(for:perform:) | @MainActor func onStayedOnScreen(for duration: Duration = .milliseconds(300), perform action: @escaping @MainActor @Sendable () -> Void) -> some View
+
+WorkshopUI.View.requestColors() | @MainActor func requestColors() -> some View
 
 WorkshopUI.View.reveal(index:) | @MainActor func reveal(index: Int = 0) -> some View
 

@@ -159,6 +159,35 @@ extension ButtonStyle where Self == WorkshopButtonStyle {
     }
 }
 
+private struct RequestColorsKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var usesRequestColors: Bool {
+        get { self[RequestColorsKey.self] }
+        set { self[RequestColorsKey.self] = newValue }
+    }
+}
+
+@available(macOS 14, *)
+extension View {
+    /// Gives the primary buttons inside a card that asks for approval or an answer the theme's request colors.
+    /// In a theme without its own request colors, nothing changes.
+    public func requestColors() -> some View { environment(\.usesRequestColors, true) }
+}
+
+@available(macOS 14, *)
+extension ButtonAppearance {
+    /// The same button on a request card.
+    func forRequest(_ variant: ButtonVariant, theme: ThemeTokens, isHovered: Bool, isEnabled: Bool) -> ButtonAppearance {
+        let c = theme.colors
+        guard variant == .primary, c.requestFill != c.accent else { return self }
+        let border = isEnabled && isHovered ? c.text100 : c.requestFill
+        return ButtonAppearance(fill: c.requestFill, text: c.onRequest, border: border, opacity: opacity, offset: offset)
+    }
+}
+
 @available(macOS 14, *)
 struct WorkshopButtonBody<Label: View>: View {
     let label: Label
@@ -169,11 +198,12 @@ struct WorkshopButtonBody<Label: View>: View {
     var isHoveredInitially = false
     @Environment(\.workshopTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.usesRequestColors) private var usesRequestColors
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isHovered = false
 
     var body: some View {
-        let look = ButtonAppearance.resolve(
+        let plain = ButtonAppearance.resolve(
             variant,
             theme: theme,
             isHovered: isHovered || isHoveredInitially,
@@ -181,6 +211,8 @@ struct WorkshopButtonBody<Label: View>: View {
             isEnabled: isEnabled,
             isSelected: isSelected
         )
+        let look = usesRequestColors
+            ? plain.forRequest(variant, theme: theme, isHovered: isHovered || isHoveredInitially, isEnabled: isEnabled) : plain
         label
             .font(size == .small ? theme.font(\.small, weight: .medium) : theme.font(\.ui, weight: .medium))
             .lineLimit(1)
