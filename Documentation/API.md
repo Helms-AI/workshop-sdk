@@ -42,6 +42,10 @@ A host that conforms to `LayoutPluginHost` also lets a plugin describe the windo
 
 Workshop loads only bundles that ship inside the app and are signed with it. Every other plugin contributes a declarative panel and runs outside the app. Link such a bundle against the app, so both use the same copy of the SDK.
 
+## Show a conversation
+
+`WorkshopUI` draws conversation data that you have already worded. `ToolRunView` folds a run of `ToolStep` values into one line and opens to its steps. `ToolStepRow` draws one step. `TranscriptMarker` marks a change such as a new mode. `RequestCard` shows a waiting question and reports the id of the chosen action. The card grants nothing and does not prove who asks. Check each answer in your own product before you act on it.
+
 ## Publish a contract
 
 [ProviderExample](../Examples/Sources/ProviderExample/main.swift) pairs an `ExtensionPoint<String, Int>` with a main-actor handler. The publication checks the operation, contract and request ID before calling the handler. It echoes the ID in the reply. The sample rejects a delete request. See the [request fixture](../Fixtures/request.json) and [wire schema](../Schemas/request.schema.json).

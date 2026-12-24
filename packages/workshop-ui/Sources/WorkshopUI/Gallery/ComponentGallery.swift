@@ -12,6 +12,7 @@ enum ComponentGallery: String, CaseIterable, Sendable {
     case detailsList, identity, tagChips, segmentedControl, select, reveal
     case streamingText, thinkingLabel, workedSteps
     case streamCode, streamCodeSkeleton, streamTable
+    case toolRun, requestCard
     case textInputs, toggles, iconButtons, progressIndicators, keycapAndDisclosure
     case formField, tokenInput, searchBar, breadcrumbAndSteps, toastCard
     case dataTable, templates
@@ -178,6 +179,22 @@ enum ComponentGallery: String, CaseIterable, Sendable {
                 WorkedSteps(steps: Self.steps.dropLast(1).map { $0 }, elapsedSeconds: 4, isExpanded: .constant(false))
             }
             .frame(width: ThemeTokens.helms.size.bar * 6)
+        case .toolRun:
+            VStack(alignment: .leading, spacing: ThemeTokens.helms.space.s4) {
+                ToolRunView(run: Self.finishedToolRun, isExpanded: .constant(false))
+                ToolRunView(run: Self.finishedToolRun, isExpanded: .constant(true))
+                TranscriptMarker("Plan mode ended · Accept edits mode")
+                ToolRunView(run: Self.liveToolRun, isExpanded: .constant(false))
+                ToolRunView(run: Self.explainedToolRun, isExpanded: .constant(true))
+            }
+        case .requestCard:
+            VStack(alignment: .leading, spacing: ThemeTokens.helms.space.s4) {
+                RequestCard(prompt: Self.commandRequest, onAction: Self.ignore)
+                RequestCard(prompt: Self.unansweredRequest, onAction: Self.ignore)
+                // In a narrow panel the actions stack, and a long title wraps.
+                RequestCard(prompt: Self.commandRequest, onAction: Self.ignore)
+                    .frame(width: ThemeTokens.helms.size.bar * 4)
+            }
         case .streamCode:
             VStack(alignment: .leading) {
                 // Wrapped, because an offscreen renderer leaves a scrolling block's code undrawn.
@@ -576,6 +593,43 @@ enum ComponentGallery: String, CaseIterable, Sendable {
             ),
         ]
     }()
+    static func ignore(_ action: RequestAction.ID) {}
+    static let finishedToolRun = ToolRun(
+        title: "Read 2 files, searched once, ran 1 command", note: ToolRunNote(text: "1 failed", isFailure: true),
+        steps: [
+            ToolStep(id: "read", label: "Read", subject: "Sources/Search/SearchField.swift", status: .done),
+            ToolStep(id: "helper", label: "Asked a helper", status: .done, progress: "Took 2 steps"),
+            ToolStep(id: "search", label: "Searched", subject: "filter", status: .done, isNested: true),
+            ToolStep(id: "write", label: "Changed", subject: "Package.swift", status: .declined, isNested: true),
+            ToolStep(
+                id: "test", label: "Ran", subject: "swift test", status: .failed, statusText: "Failed · exit 1",
+                output: ToolStepOutput(text: "Building…\nerror: no such module 'Tags'", omittedCharacters: 1200)),
+            ToolStep(id: "late", label: "Read", subject: "README.md", status: .done),
+        ])
+    static let liveToolRun = ToolRun(
+        title: "Ran 2 commands", runningText: "Running make check",
+        steps: [
+            ToolStep(id: "a", label: "Ran", subject: "make build", status: .done),
+            ToolStep(id: "b", label: "Running", subject: "make check", status: .running),
+        ])
+    static let explainedToolRun = ToolRun(
+        title: "Opened Settings",
+        steps: [ToolStep(id: "a", label: "Opened", subject: "Settings", status: .done, reason: "The panel is open.")])
+    static let commandRequest = RequestPrompt(
+        id: "command", title: "Run this command?", asker: "Assistant", message: "It writes to the build folder.",
+        preview: ToolStepOutput(text: "make check"),
+        actions: [
+            RequestAction(id: "once", title: "Allow once", role: .primary),
+            RequestAction(id: "always", title: "Allow every command in this folder"),
+            RequestAction(id: "no", title: "Decline", role: .quiet),
+        ])
+    static let unansweredRequest = RequestPrompt(
+        id: "question", title: "Which database should this use?", asker: "Assistant",
+        actions: [
+            RequestAction(
+                id: "send", title: "Send answer", role: .primary, unavailableReason: "Choose an answer, or skip."),
+            RequestAction(id: "skip", title: "Skip", role: .quiet),
+        ])
     static let sampleAuditFindings: [ElementAuditFinding] = [
         ElementAuditFinding(
             id: "audit.contrast",

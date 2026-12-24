@@ -8,6 +8,12 @@
 | Earlier bundled SDK snapshots | Migrate source using the table below. Binary compatibility is not assumed. |
 | Harness SPI 0.2 and panel channels 0.1–0.3 | Keep published IDs and operations as written. |
 
+## Transcript views in SDK 0.10.24
+
+`WorkshopUI` adds `ToolRunView`, `ToolStepRow`, `TranscriptMarker` and `RequestCard`, with the values they draw: `ToolRun`, `ToolStep` and `RequestPrompt`. Existing calls need no changes.
+
+The added members change the SDK-wide interface digest. Pin the verified 0.10.24 commit and use the interface digest from its signed `preview.json`. ABI epoch 2, the v2 manifest format and signed bindings are unchanged.
+
 ## Workshop themes in SDK 0.10.23
 
 `ThemeTokens` adds two themes, `workshopDay` and `workshopNight`, and 40 members: 33 colors, three radii, one size and three durations. `ThemeTokens.all` now has six themes. In the four earlier themes, each new color, radius and duration takes the value of an existing role and `blurPanel` is 0, so their look does not change. Existing calls need no changes. A `ThemeTokens` value saved as JSON by an earlier release lacks the new members and does not decode. Save the theme's ID instead.

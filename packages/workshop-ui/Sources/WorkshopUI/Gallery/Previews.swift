@@ -27,6 +27,9 @@ import WorkshopTheme
 #Preview("Reply code block") { ThemeGallery { ComponentGallery.streamCode.sample } }
 #Preview("Reply code skeleton") { ThemeGallery { ComponentGallery.streamCodeSkeleton.sample } }
 #Preview("Reply table") { ThemeGallery { ComponentGallery.streamTable.sample } }
+#Preview("Tool run, transcript marker and request card") {
+    ThemeGallery { ComponentGallery.toolRun.sample; ComponentGallery.requestCard.sample }
+}
 #Preview("Text inputs") { ThemeGallery { ComponentGallery.textInputs.sample } }
 #Preview("Toggle controls") { ThemeGallery { ComponentGallery.toggles.sample } }
 #Preview("Icon buttons") { ThemeGallery { ComponentGallery.iconButtons.sample } }
