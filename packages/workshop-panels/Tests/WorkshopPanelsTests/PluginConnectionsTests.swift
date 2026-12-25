@@ -50,6 +50,25 @@ private final class LayoutHost: LayoutPluginHost {
 }
 
 @MainActor
+private final class AgencyHost: AgencyPluginHost {
+    let mode = PluginSurfaceMode.demo
+    let workFeed = WorkFeed.unavailable
+    let agencyFeed = AgencyFeed(revision: 1, connection: .signedOut)
+    private(set) var connects = 0
+    private(set) var opened: [AgencyTicketID] = []
+    func showStage() {}
+    func popOutStage() {}
+    func open(_ link: URL) {}
+    func openWork(_ id: WorkItemID) {}
+    func offers(_ role: SharedViewRole) -> Bool { false }
+    func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView? { nil }
+    func savedState(_ name: String) -> Data? { nil }
+    func saveState(_ state: Data?, as name: String) -> Bool { false }
+    func connectAgency() { connects += 1 }
+    func openAgencyTicket(_ id: AgencyTicketID) { opened.append(id) }
+}
+
+@MainActor
 private final class LayoutSurfaces: LayoutPluginSurfaces {
     let layout = WorkbenchLayout(titleBar: .short, assistant: .trailing)
     func stage(in placement: PluginStagePlacement) -> AnyView { AnyView(EmptyView()) }
@@ -111,6 +130,18 @@ struct PluginConnectionsTests {
         #expect((layout as? any LayoutPluginHost)?.places.map(\.id) == ["code"])
         #expect(review as? any LayoutPluginSurfaces == nil)
         #expect((workbench as? any LayoutPluginSurfaces)?.layout.assistant == .trailing)
+    }
+
+    @Test func theAgencyIsASeparateConnection() throws {
+        let connected: any PluginSurfaceHost = ConnectedHost()
+        #expect(connected as? any AgencyPluginHost == nil)
+        let host = AgencyHost(), ticket = AgencyTicketID(clientID: "bakery", number: 4)
+        let agency = try #require((host as any PluginSurfaceHost) as? any AgencyPluginHost)
+        #expect(agency.agencyFeed.connection == .signedOut)
+        agency.connectAgency()
+        agency.openAgencyTicket(ticket)
+        #expect(host.connects == 1)
+        #expect(host.opened == [ticket])
     }
 
     @Test func openingWorkGoesThroughTheHost() {

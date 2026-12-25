@@ -14,7 +14,7 @@ let package = Package(
     name: "Reviews",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/Helms-AI/workshop-sdk.git", exact: "0.10.24")
+        .package(url: "https://github.com/Helms-AI/workshop-sdk.git", exact: "0.10.25")
     ],
     targets: [
         .executableTarget(name: "Reviews", dependencies: [
