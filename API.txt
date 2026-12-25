@@ -6860,6 +6860,55 @@ WorkshopContracts | WorkshopContracts.AccountSummary conformsTo Swift.Equatable
 WorkshopContracts | WorkshopContracts.AccountSummary conformsTo Swift.Identifiable
 WorkshopContracts | WorkshopContracts.AccountSummary conformsTo Swift.Sendable
 WorkshopContracts | WorkshopContracts.AccountSummary conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.AgencyClient conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.AgencyClient conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.AgencyClient conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.AgencyClient conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.AgencyClient conformsTo Swift.Identifiable
+WorkshopContracts | WorkshopContracts.AgencyClient conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.AgencyClient conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.AgencyConnection conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.AgencyFeed conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.AgencyFeed conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.AgencyFeed conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.AgencyFeed conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.AgencyFeed conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.AgencySignal conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.AgencyTicket conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.AgencyTicket conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.AgencyTicket conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.AgencyTicket conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.AgencyTicket conformsTo Swift.Identifiable
+WorkshopContracts | WorkshopContracts.AgencyTicket conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.AgencyTicket conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.AgencyTicketID conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.AgencyTicketID conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.AgencyTicketID conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.AgencyTicketID conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.AgencyTicketID conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.AgencyTicketID conformsTo Swift.SendableMetatype
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.CaseIterable
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.Decodable
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.Encodable
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.Equatable
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.Hashable
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.RawRepresentable
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.Sendable
+WorkshopContracts | WorkshopContracts.AgencyTurn conformsTo Swift.SendableMetatype
 WorkshopContracts | WorkshopContracts.Assignment conformsTo Swift.Decodable
 WorkshopContracts | WorkshopContracts.Assignment conformsTo Swift.Encodable
 WorkshopContracts | WorkshopContracts.Assignment conformsTo Swift.Equatable
@@ -7940,6 +7989,61 @@ WorkshopContracts.AccountSummary.limited | let limited: Bool
 WorkshopContracts.AccountSummary.name | let name: String
 WorkshopContracts.AccountSummary.provider | let provider: String
 WorkshopContracts.AccountSummary.target | let target: String
+WorkshopContracts.AgencyClient | struct AgencyClient
+WorkshopContracts.AgencyClient.id | let id: String
+WorkshopContracts.AgencyClient.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.AgencyClient.init(id:name:signal:notice:) | init(id: String, name: String, signal: AgencySignal, notice: String = "")
+WorkshopContracts.AgencyClient.name | let name: String
+WorkshopContracts.AgencyClient.notice | let notice: String
+WorkshopContracts.AgencyClient.signal | let signal: AgencySignal
+WorkshopContracts.AgencyConnection | enum AgencyConnection
+WorkshopContracts.AgencyConnection.connecting | case connecting
+WorkshopContracts.AgencyConnection.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.AgencyConnection.live | case live
+WorkshopContracts.AgencyConnection.refused | case refused
+WorkshopContracts.AgencyConnection.signedOut | case signedOut
+WorkshopContracts.AgencyConnection.stale | case stale
+WorkshopContracts.AgencyConnection.unavailable | case unavailable
+WorkshopContracts.AgencyFeed | struct AgencyFeed
+WorkshopContracts.AgencyFeed.checkedAt | let checkedAt: Date?
+WorkshopContracts.AgencyFeed.clients | let clients: [AgencyClient]
+WorkshopContracts.AgencyFeed.connection | let connection: AgencyConnection
+WorkshopContracts.AgencyFeed.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.AgencyFeed.init(revision:connection:name:checkedAt:clients:tickets:) | init(revision: Int, connection: AgencyConnection, name: String = "", checkedAt: Date? = nil, clients: [AgencyClient] = [], tickets: [AgencyTicket] = [])
+WorkshopContracts.AgencyFeed.name | let name: String
+WorkshopContracts.AgencyFeed.needsPerson | var needsPerson: [AgencyTicket] { get }
+WorkshopContracts.AgencyFeed.revision | let revision: Int
+WorkshopContracts.AgencyFeed.tickets | let tickets: [AgencyTicket]
+WorkshopContracts.AgencyFeed.unavailable | static let unavailable: AgencyFeed
+WorkshopContracts.AgencySignal | enum AgencySignal
+WorkshopContracts.AgencySignal.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.AgencySignal.needsPerson | case needsPerson
+WorkshopContracts.AgencySignal.quiet | case quiet
+WorkshopContracts.AgencySignal.unreachable | case unreachable
+WorkshopContracts.AgencySignal.working | case working
+WorkshopContracts.AgencyTicket | struct AgencyTicket
+WorkshopContracts.AgencyTicket.detail | let detail: String
+WorkshopContracts.AgencyTicket.id | let id: AgencyTicketID
+WorkshopContracts.AgencyTicket.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.AgencyTicket.init(id:title:status:turn:task:detail:isUrgent:since:page:) | init(id: AgencyTicketID, title: String, status: String, turn: AgencyTurn, task: String = "", detail: String = "", isUrgent: Bool = false, since: Date? = nil, page: URL? = nil)
+WorkshopContracts.AgencyTicket.isUrgent | let isUrgent: Bool
+WorkshopContracts.AgencyTicket.page | let page: URL?
+WorkshopContracts.AgencyTicket.since | let since: Date?
+WorkshopContracts.AgencyTicket.status | let status: String
+WorkshopContracts.AgencyTicket.task | let task: String
+WorkshopContracts.AgencyTicket.title | let title: String
+WorkshopContracts.AgencyTicket.turn | let turn: AgencyTurn
+WorkshopContracts.AgencyTicketID | struct AgencyTicketID
+WorkshopContracts.AgencyTicketID.clientID | let clientID: String
+WorkshopContracts.AgencyTicketID.init(clientID:number:) | init(clientID: String, number: Int)
+WorkshopContracts.AgencyTicketID.init(from:) | init(from decoder: any Decoder) throws
+WorkshopContracts.AgencyTicketID.number | let number: Int
+WorkshopContracts.AgencyTurn | enum AgencyTurn
+WorkshopContracts.AgencyTurn.agency | case agency
+WorkshopContracts.AgencyTurn.client | case client
+WorkshopContracts.AgencyTurn.done | case done
+WorkshopContracts.AgencyTurn.init(rawValue:) | init?(rawValue: String)
+WorkshopContracts.AgencyTurn.working | case working
 WorkshopContracts.Assignment | struct Assignment
 WorkshopContracts.Assignment.Role | enum Role
 WorkshopContracts.Assignment.Role.attached | case attached
@@ -10165,6 +10269,11 @@ WorkshopManifest.Theme.id | let id: String
 WorkshopManifest.Theme.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.Theme.init(id:path:) | init(id: String, path: String)
 WorkshopManifest.Theme.path | let path: String
+WorkshopPanels | WorkshopPanels.AgencyPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.AgencyPluginHost conformsTo WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.AgencyPluginHost.agencyFeed : WorkshopContracts.AgencyFeed requirementOf WorkshopPanels.AgencyPluginHost
+WorkshopPanels | WorkshopPanels.AgencyPluginHost.connectAgency() -> () requirementOf WorkshopPanels.AgencyPluginHost
+WorkshopPanels | WorkshopPanels.AgencyPluginHost.openAgencyTicket(WorkshopContracts.AgencyTicketID) -> () requirementOf WorkshopPanels.AgencyPluginHost
 WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.LayoutPluginHost conformsTo WorkshopPanels.PluginSurfaceHost
 WorkshopPanels | WorkshopPanels.LayoutPluginHost.places : [WorkshopContracts.WorkbenchPlace] requirementOf WorkshopPanels.LayoutPluginHost
@@ -10204,6 +10313,10 @@ WorkshopPanels | WorkshopPanels.SharedPluginSurfaces conformsTo WorkshopPanels.P
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedRoles : Swift.Set<WorkshopContracts.SharedViewRole> requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
+WorkshopPanels.AgencyPluginHost | @MainActor protocol AgencyPluginHost : PluginConnectionsHost
+WorkshopPanels.AgencyPluginHost.agencyFeed | @MainActor var agencyFeed: AgencyFeed { get }
+WorkshopPanels.AgencyPluginHost.connectAgency() | @MainActor func connectAgency()
+WorkshopPanels.AgencyPluginHost.openAgencyTicket(_:) | @MainActor func openAgencyTicket(_ id: AgencyTicketID)
 WorkshopPanels.LayoutPluginHost | @MainActor protocol LayoutPluginHost : PluginConnectionsHost
 WorkshopPanels.LayoutPluginHost.places | @MainActor var places: [WorkbenchPlace] { get }
 WorkshopPanels.LayoutPluginSurfaces | @MainActor protocol LayoutPluginSurfaces : PluginSurfaces

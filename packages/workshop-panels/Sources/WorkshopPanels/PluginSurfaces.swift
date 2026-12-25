@@ -90,6 +90,19 @@ public protocol SharedPluginSurfaces: PluginSurfaces {
     func sharedView(_ role: SharedViewRole, for item: WorkItemID?) -> AnyView?
 }
 
+/// A host that also shares what the person's agency knows.
+///
+/// Cast the host to this protocol. Reading `agencyFeed` in a view's body keeps the view up to date.
+@MainActor
+public protocol AgencyPluginHost: PluginConnectionsHost {
+    /// The host replaces the whole copy when something changes.
+    var agencyFeed: AgencyFeed { get }
+    /// Asks Workshop to start the sign-in. Workshop talks to the person, never the plugin.
+    func connectAgency()
+    /// Shows a ticket where the person can act on it. The agency checks and records each action.
+    func openAgencyTicket(_ id: AgencyTicketID)
+}
+
 /// A host that also lets a plugin describe the layout of the window.
 ///
 /// Cast the host to this protocol. Reading `places` in a view's body keeps the view up to date.

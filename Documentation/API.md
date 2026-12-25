@@ -40,6 +40,8 @@ To lend a view, conform the surfaces to `SharedPluginSurfaces` and name its role
 
 A host that conforms to `LayoutPluginHost` also lets a plugin describe the window. `places` lists where the person can go. Conform the surfaces to `LayoutPluginSurfaces` and return a `WorkbenchLayout` with the title bar, the order of the places and the Assistant's edge. Workshop draws the result. It keeps the current place in view, and brings its own layout back when the plugin is turned off.
 
+A host that conforms to `AgencyPluginHost` also shares what the person's agency knows. `agencyFeed` is a read-only copy of its clients and tickets, in the agency's own words. Check its `connection` first: a stale copy shows the last known facts. `connectAgency()` asks Workshop to start the sign-in, and `openAgencyTicket(_:)` shows a ticket where the person can act. A plugin never signs in and never answers for the person.
+
 Workshop loads only bundles that ship inside the app and are signed with it. Every other plugin contributes a declarative panel and runs outside the app. Link such a bundle against the app, so both use the same copy of the SDK.
 
 ## Show a conversation
