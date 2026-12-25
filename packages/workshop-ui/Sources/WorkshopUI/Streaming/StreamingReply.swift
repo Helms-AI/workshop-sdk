@@ -199,7 +199,7 @@ enum StreamCodeChrome {
     }
 }
 
-/// A complete code block: its language, wrap and copy buttons, and the code coloured by language.
+/// A complete code block: its language, wrap and copy buttons, the application's own action, and the code coloured by language.
 /// Long lines scroll sideways until the reader turns wrapping on.
 @available(macOS 14, *)
 struct StreamCodeBlock: InspectableComponent {
@@ -207,6 +207,7 @@ struct StreamCodeBlock: InspectableComponent {
     let code: String
     let clipboard: any ClipboardWriting
     @Environment(\.adeTheme) private var theme
+    @Environment(\.streamCodeAction) private var action
     @State private var wraps: Bool
 
     /// - Parameter wraps: Starts the block with long lines wrapped. Snapshots and tests use it.
@@ -245,6 +246,9 @@ struct StreamCodeBlock: InspectableComponent {
                     .accessibilityAddTraits(.isToggle)
                     .help(wraps ? "Scroll long lines sideways" : "Wrap long lines")
                 CopyButton(value: code, accessibilityName: "code", clipboard: clipboard)
+                if let action, action.applies(language: language, code: code) {
+                    StreamCodeActionButton(action: action, code: code)
+                }
             }
             .padding(.leading, theme.space.s3)
             .padding(.trailing, theme.space.s1)

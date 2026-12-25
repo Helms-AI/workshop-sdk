@@ -11112,6 +11112,8 @@ WorkshopUI | WorkshopUI.StreamBlock conformsTo Swift.SendableMetatype
 WorkshopUI | WorkshopUI.StreamBlockKind conformsTo Swift.Equatable
 WorkshopUI | WorkshopUI.StreamBlockKind conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.StreamBlockKind conformsTo Swift.SendableMetatype
+WorkshopUI | WorkshopUI.StreamCodeAction conformsTo Swift.Equatable
+WorkshopUI | WorkshopUI.StreamCodeAction conformsTo Swift.Identifiable
 WorkshopUI | WorkshopUI.StreamIngest conformsTo Swift.Equatable
 WorkshopUI | WorkshopUI.StreamIngest conformsTo Swift.Sendable
 WorkshopUI | WorkshopUI.StreamIngest conformsTo Swift.SendableMetatype
@@ -11946,6 +11948,13 @@ WorkshopUI.StreamBlockKind.prose | case prose
 WorkshopUI.StreamBlockKind.table | case table
 WorkshopUI.StreamBlocks | enum StreamBlocks
 WorkshopUI.StreamBlocks.parse(_:isFinal:) | static func parse(_ text: String, isFinal: Bool) -> [StreamBlock]
+WorkshopUI.StreamCodeAction | struct StreamCodeAction
+WorkshopUI.StreamCodeAction.==(_:_:) | nonisolated static func == (lhs: StreamCodeAction, rhs: StreamCodeAction) -> Bool
+WorkshopUI.StreamCodeAction.id | let id: String
+WorkshopUI.StreamCodeAction.init(id:systemName:label:unavailableReason:appliesTo:perform:) | init(id: String, systemName: String, label: String, unavailableReason: String? = nil, appliesTo: @escaping @MainActor @Sendable (String, String) -> Bool, perform: @escaping @MainActor @Sendable (String) -> Void)
+WorkshopUI.StreamCodeAction.label | let label: String
+WorkshopUI.StreamCodeAction.systemName | let systemName: String
+WorkshopUI.StreamCodeAction.unavailableReason | let unavailableReason: String?
 WorkshopUI.StreamIngest | enum StreamIngest
 WorkshopUI.StreamIngest.appended(_:) | case appended(String)
 WorkshopUI.StreamIngest.restarted | case restarted
@@ -12200,6 +12209,8 @@ WorkshopUI.View.requestColors() | @MainActor func requestColors() -> some View
 WorkshopUI.View.reveal(index:) | @MainActor func reveal(index: Int = 0) -> some View
 
 WorkshopUI.View.seamBoundary(_:) | @MainActor func seamBoundary(_ interaction: SeamInteraction) -> some View
+
+WorkshopUI.View.streamCodeAction(_:) | @MainActor func streamCodeAction(_ action: StreamCodeAction?) -> some View
 
 WorkshopUI.View.surface(_:border:radius:dashed:) | @MainActor func surface(_ role: KeyPath<ThemeTokens.Colors, ThemeColor> = \.bg200, border: KeyPath<ThemeTokens.Colors, ThemeColor>? = \.line200, radius: KeyPath<ThemeTokens.Radius, Double> = \.square, dashed: Bool = false) -> some View
 

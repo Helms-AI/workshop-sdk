@@ -8,6 +8,12 @@
 | Earlier bundled SDK snapshots | Migrate source using the table below. Binary compatibility is not assumed. |
 | Harness SPI 0.2 and panel channels 0.1–0.3 | Keep published IDs and operations as written. |
 
+## Code block action in SDK 0.10.27
+
+`WorkshopUI` adds `StreamCodeAction` and the view modifier `streamCodeAction(_:)`. An application uses them to add one button, such as Run, to the finished code blocks of a `StreamingReply`. Without the modifier, code blocks look and work as before. Existing calls need no changes.
+
+The added members change the SDK-wide interface digest. Pin the verified 0.10.27 commit and use the interface digest from its signed `preview.json`. ABI epoch 2, the v2 manifest format and signed bindings are unchanged.
+
 ## Agency pages in SDK 0.10.26
 
 `WorkshopPanels` adds the optional host protocol `AgencyPagesPluginHost`. Existing hosts and plugins need no changes.
