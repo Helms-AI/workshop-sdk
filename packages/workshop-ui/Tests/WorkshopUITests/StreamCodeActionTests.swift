@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import Testing
 import UIBase
@@ -28,6 +29,40 @@ struct StreamCodeActionTests {
         Self.action(recorder: recorder).run("  ls\n\nls -l")
         Self.action(unavailableReason: "Turned off", recorder: recorder).run("rm")
         #expect(recorder.codes == ["  ls\n\nls -l"])
+    }
+
+    /// Presses the button in the block's header, as a person or an assistive tool does.
+    @Test func aPressRunsTheBlockAndNothingRunsBefore() throws {
+        let recorder = Recorder()
+        try Self.withButton("Run", in: Self.block("sh", Self.action(recorder: recorder))) { button in
+            #expect(button.isAccessibilityEnabled?() == true)
+            #expect(recorder.codes.isEmpty)
+            #expect(button.accessibilityPerformPress?() == true)
+        }
+        #expect(recorder.codes == ["ls"])
+        try Self.withButton("Run. Off", in: Self.block("sh", Self.action(unavailableReason: "Off", recorder: recorder))) { button in
+            #expect(button.isAccessibilityEnabled?() == false)
+            _ = button.accessibilityPerformPress?()
+        }
+        #expect(recorder.codes == ["ls"])
+    }
+
+    private static func withButton(_ label: String, in view: some View, _ body: (AnyObject) throws -> Void) throws {
+        _ = NSApplication.shared
+        let host = NSHostingView(rootView: view.frame(width: 440).environment(\.adeTheme, .helms).environment(\.accessibilityEnabled, true))
+        host.frame = NSRect(origin: .zero, size: host.fittingSize)
+        let window = NSWindow(contentRect: host.frame, styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = host
+        defer { window.close() }
+        host.layoutSubtreeIfNeeded()
+        host.displayIfNeeded()
+        // SwiftUI exposes AppKit accessibility selectors without formal NSAccessibilityProtocol conformance.
+        func find(_ node: AnyObject) -> AnyObject? {
+            if node.accessibilityLabel?() == label { return node }
+            return (node.accessibilityChildren?() ?? []).lazy.compactMap { find($0 as AnyObject) }.first
+        }
+        try body(#require(find(host), "Missing button \(label)"))
     }
 
     @Test func saysWhyItIsUnavailable() {
