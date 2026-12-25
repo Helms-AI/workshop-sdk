@@ -10269,6 +10269,10 @@ WorkshopManifest.Theme.id | let id: String
 WorkshopManifest.Theme.init(from:) | init(from decoder: any Decoder) throws
 WorkshopManifest.Theme.init(id:path:) | init(id: String, path: String)
 WorkshopManifest.Theme.path | let path: String
+WorkshopPanels | WorkshopPanels.AgencyPagesPluginHost conformsTo WorkshopPanels.AgencyPluginHost
+WorkshopPanels | WorkshopPanels.AgencyPagesPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
+WorkshopPanels | WorkshopPanels.AgencyPagesPluginHost conformsTo WorkshopPanels.PluginSurfaceHost
+WorkshopPanels | WorkshopPanels.AgencyPagesPluginHost.agencyPages : SwiftUI.AnyView? requirementOf WorkshopPanels.AgencyPagesPluginHost
 WorkshopPanels | WorkshopPanels.AgencyPluginHost conformsTo WorkshopPanels.PluginConnectionsHost
 WorkshopPanels | WorkshopPanels.AgencyPluginHost conformsTo WorkshopPanels.PluginSurfaceHost
 WorkshopPanels | WorkshopPanels.AgencyPluginHost.agencyFeed : WorkshopContracts.AgencyFeed requirementOf WorkshopPanels.AgencyPluginHost
@@ -10313,6 +10317,8 @@ WorkshopPanels | WorkshopPanels.SharedPluginSurfaces conformsTo WorkshopPanels.P
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedRoles : Swift.Set<WorkshopContracts.SharedViewRole> requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | WorkshopPanels.SharedPluginSurfaces.sharedView(_: WorkshopContracts.SharedViewRole, for: WorkshopContracts.WorkItemID?) -> SwiftUI.AnyView? requirementOf WorkshopPanels.SharedPluginSurfaces
 WorkshopPanels | static WorkshopPanels.PluginSurfacesEntry.makeSurfaces(host: WorkshopPanels.PluginSurfaceHost) -> WorkshopPanels.PluginSurfaces requirementOf WorkshopPanels.PluginSurfacesEntry
+WorkshopPanels.AgencyPagesPluginHost | @MainActor protocol AgencyPagesPluginHost : AgencyPluginHost
+WorkshopPanels.AgencyPagesPluginHost.agencyPages | @MainActor var agencyPages: AnyView? { get }
 WorkshopPanels.AgencyPluginHost | @MainActor protocol AgencyPluginHost : PluginConnectionsHost
 WorkshopPanels.AgencyPluginHost.agencyFeed | @MainActor var agencyFeed: AgencyFeed { get }
 WorkshopPanels.AgencyPluginHost.connectAgency() | @MainActor func connectAgency()
