@@ -103,6 +103,18 @@ public protocol AgencyPluginHost: PluginConnectionsHost {
     func openAgencyTicket(_ id: AgencyTicketID)
 }
 
+/// A host that also shows the agency's own pages inside Workshop, signed in as the person.
+///
+/// Cast the host to this protocol. The person acts on the agency's page itself, so its rules and questions stay the same.
+/// The plugin only places the view. It can't read the pages, and it can't press anything on them.
+@MainActor
+public protocol AgencyPagesPluginHost: AgencyPluginHost {
+    /// The pages, or `nil` while there is nothing to show, such as before the sign-in. Use it at one place at a time.
+    ///
+    /// While the plugin shows this view, `openAgencyTicket(_:)` opens the ticket in it and not in the browser.
+    var agencyPages: AnyView? { get }
+}
+
 /// A host that also lets a plugin describe the layout of the window.
 ///
 /// Cast the host to this protocol. Reading `places` in a view's body keeps the view up to date.

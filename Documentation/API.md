@@ -42,6 +42,8 @@ A host that conforms to `LayoutPluginHost` also lets a plugin describe the windo
 
 A host that conforms to `AgencyPluginHost` also shares what the person's agency knows. `agencyFeed` is a read-only copy of its clients and tickets, in the agency's own words. Check its `connection` first: a stale copy shows the last known facts. `connectAgency()` asks Workshop to start the sign-in, and `openAgencyTicket(_:)` shows a ticket where the person can act. A plugin never signs in and never answers for the person.
 
+A host that conforms to `AgencyPagesPluginHost` also shows the agency's own pages. `agencyPages` is a view that Workshop signs in and draws in the person's theme, or `nil` before the sign-in. While a plugin shows it, `openAgencyTicket(_:)` opens the ticket there. The person acts on the agency's page itself. The plugin can't read the page or press anything on it.
+
 Workshop loads only bundles that ship inside the app and are signed with it. Every other plugin contributes a declarative panel and runs outside the app. Link such a bundle against the app, so both use the same copy of the SDK.
 
 ## Show a conversation

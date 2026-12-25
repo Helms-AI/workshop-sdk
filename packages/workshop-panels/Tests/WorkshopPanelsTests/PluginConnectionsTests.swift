@@ -50,10 +50,12 @@ private final class LayoutHost: LayoutPluginHost {
 }
 
 @MainActor
-private final class AgencyHost: AgencyPluginHost {
+private final class AgencyHost: AgencyPagesPluginHost {
     let mode = PluginSurfaceMode.demo
     let workFeed = WorkFeed.unavailable
     let agencyFeed = AgencyFeed(revision: 1, connection: .signedOut)
+    var isSignedIn = false
+    var agencyPages: AnyView? { isSignedIn ? AnyView(Text("Tickets")) : nil }
     private(set) var connects = 0
     private(set) var opened: [AgencyTicketID] = []
     func showStage() {}
@@ -142,6 +144,14 @@ struct PluginConnectionsTests {
         agency.openAgencyTicket(ticket)
         #expect(host.connects == 1)
         #expect(host.opened == [ticket])
+    }
+
+    @Test func theAgencysPagesAppearAfterTheSignIn() throws {
+        let host = AgencyHost()
+        let agency = try #require((host as any PluginSurfaceHost) as? any AgencyPagesPluginHost)
+        #expect(agency.agencyPages == nil)
+        host.isSignedIn = true
+        #expect(agency.agencyPages != nil)
     }
 
     @Test func openingWorkGoesThroughTheHost() {
