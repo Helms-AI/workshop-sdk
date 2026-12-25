@@ -5,13 +5,13 @@
   "stepUnits": 10,
   "baseline": {
     "lines": {
-      "covered": 32209,
-      "total": 32941
+      "covered": 32269,
+      "total": 33001
     },
     "statements": null,
     "functions": {
-      "covered": 4358,
-      "total": 4541
+      "covered": 4378,
+      "total": 4561
     },
     "branches": null
   }
