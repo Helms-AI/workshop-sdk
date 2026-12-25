@@ -50,6 +50,8 @@ Workshop loads only bundles that ship inside the app and are signed with it. Eve
 
 `WorkshopUI` draws conversation data that you have already worded. `ToolRunView` folds a run of `ToolStep` values into one line and opens to its steps. `ToolStepRow` draws one step. `TranscriptMarker` marks a change such as a new mode. `RequestCard` shows a waiting question and reports the id of the chosen action. The card grants nothing and does not prove who asks. Check each answer in your own product before you act on it.
 
+`StreamingReply` gives each finished code block Wrap and Copy buttons. Pass a `SystemClipboard(write:)` to turn Copy on. The default has no clipboard, so Copy stays off. To add one button of your own, such as Run, apply `streamCodeAction(_:)` with a `StreamCodeAction`. It gets the exact code of the block the person pressed. Give `unavailableReason` to turn the button off and say why.
+
 ## Publish a contract
 
 [ProviderExample](../Examples/Sources/ProviderExample/main.swift) pairs an `ExtensionPoint<String, Int>` with a main-actor handler. The publication checks the operation, contract and request ID before calling the handler. It echoes the ID in the reply. The sample rejects a delete request. See the [request fixture](../Fixtures/request.json) and [wire schema](../Schemas/request.schema.json).
