@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(AppKit)
+import AppKit
+#endif
 import SwiftUI
 import Testing
 import WorkshopTheme
@@ -301,4 +304,88 @@ struct WorkshopThemeTests {
         #expect(env.workshopTypography == .roundedStudio)
         #expect(env.adeTypography == .roundedStudio)
     }
+
+    // MARK: - Linear sRGB & Symbol Font Helpers
+
+    @Test("ThemeColor.linearSRGB converts linear channels into valid sRGB channels")
+    func linearSRGBConversion() {
+        let black = ThemeColor.linearSRGB(red: 0, green: 0, blue: 0)
+        #expect(black == ThemeColor(red: 0, green: 0, blue: 0, alpha: 1))
+
+        let white = ThemeColor.linearSRGB(red: 1, green: 1, blue: 1, alpha: 0.75)
+        #expect(abs(white.red - 1.0) < 0.0001)
+        #expect(abs(white.green - 1.0) < 0.0001)
+        #expect(abs(white.blue - 1.0) < 0.0001)
+        #expect(white.alpha == 0.75)
+
+        // Mid-grey linear 0.5 maps to ~0.73536 in sRGB.
+        let mid = ThemeColor.linearSRGB(red: 0.5, green: 0.5, blue: 0.5)
+        #expect(abs(mid.red - 0.73536) < 0.001)
+        #expect(abs(mid.green - 0.73536) < 0.001)
+        #expect(abs(mid.blue - 0.73536) < 0.001)
+    }
+
+    @Test("ThemeTokens.symbolFont resolves SwiftUI fonts from Size tokens and point sizes")
+    func symbolFontHelpers() {
+        let theme = ThemeTokens.helms
+        #expect(theme.symbolFont(\.avatar) == .system(size: theme.size.avatar, weight: .regular))
+        #expect(theme.symbolFont(\.icon, weight: .semibold) == .system(size: theme.size.icon, weight: .semibold))
+        #expect(ThemeTokens.symbolFont(points: 20, weight: .medium) == .system(size: 20, weight: .medium))
+    }
+
+    #if canImport(AppKit)
+    // MARK: - AppKit Bridges (NSColor & NSFont)
+
+    @Test("ThemeColor and ThemeTokens convert to sRGB NSColor with optional alpha override")
+    func appKitNSColorBridge() throws {
+        let token = ThemeColor(red: 0.2, green: 0.4, blue: 0.8, alpha: 0.9)
+        let ns = try #require(token.nsColor.usingColorSpace(.sRGB))
+        #expect(abs(Double(ns.redComponent) - 0.2) < 0.001)
+        #expect(abs(Double(ns.greenComponent) - 0.4) < 0.001)
+        #expect(abs(Double(ns.blueComponent) - 0.8) < 0.001)
+        #expect(abs(Double(ns.alphaComponent) - 0.9) < 0.001)
+
+        for theme in [ThemeTokens.helms, .helmsLight, .helmsDark, .ink] {
+            let accent = try #require(theme.nsColor(\.accent).usingColorSpace(.sRGB))
+            #expect(abs(Double(accent.redComponent) - theme.colors.accent.red) < 0.001)
+            #expect(abs(Double(accent.greenComponent) - theme.colors.accent.green) < 0.001)
+            #expect(abs(Double(accent.blueComponent) - theme.colors.accent.blue) < 0.001)
+
+            let tinted = try #require(theme.nsColor(\.accent, alpha: 0.35).usingColorSpace(.sRGB))
+            #expect(abs(Double(tinted.alphaComponent) - 0.35) < 0.001)
+        }
+    }
+
+    @Test("TypographyWeight and ThemeTokens resolve AppKit NSFont helpers")
+    func appKitNSFontBridge() {
+        #expect(TypographyWeight.regular.nsFontWeight == .regular)
+        #expect(TypographyWeight.medium.nsFontWeight == .medium)
+        #expect(TypographyWeight.semibold.nsFontWeight == .semibold)
+        #expect(TypographyWeight.bold.nsFontWeight == .bold)
+
+        let theme = ThemeTokens.helms
+        let smallFont = theme.nsFont(\.small, weight: .medium)
+        #expect(smallFont.pointSize == CGFloat(theme.fontSize.small))
+
+        let monoLabel = theme.monospacedNSFont(\.label, weight: .medium)
+        #expect(monoLabel.pointSize == CGFloat(theme.fontSize.label))
+        #expect(monoLabel.fontDescriptor.symbolicTraits.contains(.monoSpace))
+
+        let customSize = ThemeTokens.systemNSFont(size: 17, weight: .bold)
+        #expect(customSize.pointSize == 17)
+
+        let customMono = ThemeTokens.monospacedNSFont(size: 13, weight: .semibold)
+        #expect(customMono.pointSize == 13)
+        #expect(customMono.fontDescriptor.symbolicTraits.contains(.monoSpace))
+
+        let area = AreaTypography(family: .systemSans, weight: .medium, sizeDelta: 1.0)
+        let resolvedArea = area.resolvedNSFont(baseSize: 14)
+        #expect(resolvedArea.pointSize == 15)
+
+        let monoArea = AreaTypography(family: .systemMono, weight: .regular, sizeDelta: 0)
+        let resolvedMono = monoArea.resolvedNSFont(baseSize: 12)
+        #expect(resolvedMono.pointSize == 12)
+        #expect(resolvedMono.fontDescriptor.symbolicTraits.contains(.monoSpace))
+    }
+    #endif
 }
