@@ -10457,6 +10457,7 @@ WorkshopTheme.ADEAreaTypography.init(family:weight:sizeDelta:lineSpacing:) | ini
 WorkshopTheme.ADEAreaTypography.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ADEAreaTypography.lineSpacing | var lineSpacing: Double
 WorkshopTheme.ADEAreaTypography.resolvedFont(baseSize:overrideWeight:) | func resolvedFont(baseSize: Double, overrideWeight: Font.Weight? = nil) -> Font
+WorkshopTheme.ADEAreaTypography.resolvedNSFont(baseSize:overrideWeight:) | func resolvedNSFont(baseSize: Double, overrideWeight: NSFont.Weight? = nil) -> NSFont
 WorkshopTheme.ADEAreaTypography.sizeDelta | var sizeDelta: Double
 WorkshopTheme.ADEAreaTypography.weight | var weight: ADETypographyWeight
 WorkshopTheme.ADETypographyArea | enum ADETypographyArea
@@ -10501,6 +10502,7 @@ WorkshopTheme.ADETypographyWeight.id | var id: String { get }
 WorkshopTheme.ADETypographyWeight.init(rawValue:) | init?(rawValue: String)
 WorkshopTheme.ADETypographyWeight.label | var label: String { get }
 WorkshopTheme.ADETypographyWeight.medium | case medium
+WorkshopTheme.ADETypographyWeight.nsFontWeight | var nsFontWeight: NSFont.Weight { get }
 WorkshopTheme.ADETypographyWeight.regular | case regular
 WorkshopTheme.ADETypographyWeight.semibold | case semibold
 WorkshopTheme.ADETypographyWeight.swiftUIWeight | var swiftUIWeight: Font.Weight { get }
@@ -10516,6 +10518,9 @@ WorkshopTheme.ThemeColor.color | var color: Color { get }
 WorkshopTheme.ThemeColor.green | let green: Double
 WorkshopTheme.ThemeColor.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeColor.init(red:green:blue:alpha:) | init(red: Double, green: Double, blue: Double, alpha: Double = 1)
+WorkshopTheme.ThemeColor.linearSRGB(red:green:blue:alpha:) | static func linearSRGB(red: Double, green: Double, blue: Double, alpha: Double = 1) -> ThemeColor
+WorkshopTheme.ThemeColor.nsColor | var nsColor: NSColor { get }
+WorkshopTheme.ThemeColor.nsColor(alpha:) | func nsColor(alpha: Double) -> NSColor
 WorkshopTheme.ThemeColor.red | let red: Double
 WorkshopTheme.ThemeScheme | enum ThemeScheme
 WorkshopTheme.ThemeScheme.colorScheme | var colorScheme: ColorScheme { get }
@@ -10704,12 +10709,20 @@ WorkshopTheme.ThemeTokens.id | let id: String
 WorkshopTheme.ThemeTokens.init(from:) | init(from decoder: any Decoder) throws
 WorkshopTheme.ThemeTokens.ink | static let ink: ThemeTokens
 WorkshopTheme.ThemeTokens.monospaced(_:weight:) | func monospaced(_ size: KeyPath<ThemeTokens.FontSize, Double>, weight: Font.Weight = .regular) -> Font
+WorkshopTheme.ThemeTokens.monospacedNSFont(_:weight:) | func monospacedNSFont(_ size: KeyPath<ThemeTokens.FontSize, Double>, weight: NSFont.Weight = .regular) -> NSFont
+WorkshopTheme.ThemeTokens.monospacedNSFont(size:weight:) | static func monospacedNSFont(size: CGFloat, weight: NSFont.Weight = .regular) -> NSFont
 WorkshopTheme.ThemeTokens.name | let name: String
 WorkshopTheme.ThemeTokens.named(_:) | static func named(_ id: String) -> ThemeTokens?
+WorkshopTheme.ThemeTokens.nsColor(_:) | func nsColor(_ role: KeyPath<ThemeTokens.Colors, ThemeColor>) -> NSColor
+WorkshopTheme.ThemeTokens.nsColor(_:alpha:) | func nsColor(_ role: KeyPath<ThemeTokens.Colors, ThemeColor>, alpha: Double) -> NSColor
+WorkshopTheme.ThemeTokens.nsFont(_:weight:) | func nsFont(_ size: KeyPath<ThemeTokens.FontSize, Double>, weight: NSFont.Weight = .regular) -> NSFont
 WorkshopTheme.ThemeTokens.radius | let radius: ThemeTokens.Radius
 WorkshopTheme.ThemeTokens.scheme | let scheme: ThemeScheme
 WorkshopTheme.ThemeTokens.size | let size: ThemeTokens.Size
 WorkshopTheme.ThemeTokens.space | let space: ThemeTokens.Space
+WorkshopTheme.ThemeTokens.symbolFont(_:weight:) | func symbolFont(_ size: KeyPath<ThemeTokens.Size, Double>, weight: Font.Weight = .regular) -> Font
+WorkshopTheme.ThemeTokens.symbolFont(points:weight:) | static func symbolFont(points: CGFloat, weight: Font.Weight = .regular) -> Font
+WorkshopTheme.ThemeTokens.systemNSFont(size:weight:) | static func systemNSFont(size: CGFloat, weight: NSFont.Weight = .regular) -> NSFont
 WorkshopTheme.ThemeTokens.theme | let theme: String
 WorkshopTheme.ThemeTokens.workshopDay | static let workshopDay: ThemeTokens
 WorkshopTheme.ThemeTokens.workshopNight | static let workshopNight: ThemeTokens
