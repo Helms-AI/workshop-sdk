@@ -5,6 +5,15 @@ import SwiftUI
 import UIBase
 import WorkshopTheme
 
+@available(macOS 14, *)
+extension View {
+    /// Lets the pointer grab a splitter from a few points away, without a change to the layout.
+    /// The splitter needs a higher `zIndex` than its neighbors, which would take the pointer otherwise.
+    func splitterGrabArea(reach: CGFloat = 4) -> some View {
+        contentShape(Rectangle().inset(by: -reach))
+    }
+}
+
 /// A focusable vertical split divider with live drag preview, keyboard stepping,
 /// double-click reset, AppKit resize cursor, and accessibility adjustable actions.
 @available(macOS 14, *)
@@ -80,7 +89,7 @@ public struct ResizeDivider: InspectableComponent {
             .frame(width: isDragging ? 2.5 : (isActive ? 2 : Metrics.hairline))
             .frame(width: max(theme.space.s2, 9))
             .background(isDragging ? theme.color(\.accentSoft) : .clear)
-            .contentShape(Rectangle())
+            .splitterGrabArea()
         .animation(isDragging ? nil : theme.animation(\.fast, reduceMotion: reduceMotion), value: isActive)
         .onHover { isHovering = $0 }
         .workshopCursor(.resizeLeftRight)
@@ -217,6 +226,7 @@ public struct ResizableSplit<Primary: View, Secondary: View>: InspectableCompone
                         let clamped = resolvedSecondaryWidth(proposed: proposed, availableWidth: available)
                         onResize(clamped, available)
                     }
+                    .zIndex(1)
                     secondary
                         .frame(width: liveWidth, alignment: .topLeading)
                         .frame(maxHeight: .infinity)

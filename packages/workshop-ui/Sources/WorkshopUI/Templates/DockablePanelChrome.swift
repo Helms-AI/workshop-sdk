@@ -611,6 +611,7 @@ public struct DockableWorkspaceHost<
                             .clipped()
                         verticalDivider(
                             currentWidth: layout.leadingWidth,
+                            limit: Self.dragLimit(layout.leadingWidth, center: layout.centerWidth, minimumCenter: minCenterWidth),
                             isLeading: true,
                             onResize: onResizeLeading
                         )
@@ -652,6 +653,7 @@ public struct DockableWorkspaceHost<
                     } else if layout.showsTrailing {
                         verticalDivider(
                             currentWidth: layout.trailingWidth,
+                            limit: Self.dragLimit(layout.trailingWidth, center: layout.centerWidth, minimumCenter: minCenterWidth),
                             isLeading: false,
                             onResize: onResizeTrailing
                         )
@@ -937,9 +939,15 @@ public struct DockableWorkspaceHost<
         .background(theme.color(\.bg100))
     }
 
+    /// The widest that a drag can make a dock. It takes only the spare room of the center, so it never pushes the other dock away.
+    nonisolated static func dragLimit(_ width: Double, center: Double, minimumCenter: Double) -> Double {
+        width + max(0, center - minimumCenter)
+    }
+
     @ViewBuilder
     private func verticalDivider(
         currentWidth: Double,
+        limit: Double = .infinity,
         isLeading: Bool,
         onResize: ((Double) -> Void)?
     ) -> some View {
@@ -953,8 +961,8 @@ public struct DockableWorkspaceHost<
                 .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
                 .frame(width: theme.space.s1_5)
                 .background(isDragging ? theme.color(\.accentSoft) : .clear)
-                .contentShape(Rectangle())
                 .frame(maxHeight: .infinity)
+                .splitterGrabArea(reach: 5)
                 .onHover { hoveredDivider = $0 ? edge : (hoveredDivider == edge ? nil : hoveredDivider) }
                 .workshopCursor(.resizeLeftRight)
             .gesture(
@@ -969,7 +977,7 @@ public struct DockableWorkspaceHost<
                                 leadingDragStart = start
                                 updateHover(edge: .leading, dragging: true)
                             }
-                            onResize(max(0, start + Double(value.translation.width)))
+                            onResize(min(limit, max(0, start + Double(value.translation.width))))
                         } else {
                             if let existing = trailingDragStart {
                                 start = existing
@@ -978,7 +986,7 @@ public struct DockableWorkspaceHost<
                                 trailingDragStart = start
                                 updateHover(edge: .trailing, dragging: true)
                             }
-                            onResize(max(0, start - Double(value.translation.width)))
+                            onResize(min(limit, max(0, start - Double(value.translation.width))))
                         }
                     }
                     .onEnded { _ in
@@ -995,8 +1003,9 @@ public struct DockableWorkspaceHost<
             .accessibilityLabel(isLeading ? "Resize left dock" : "Resize right dock")
             .accessibilityValue("\(Int(currentWidth)) points")
             .accessibilityAdjustableAction { direction in
-                onResize(currentWidth + (direction == .increment ? theme.space.s4 : -theme.space.s4))
+                onResize(min(limit, currentWidth + (direction == .increment ? theme.space.s4 : -theme.space.s4)))
             }
+            .zIndex(1)
         } else {
             Hairline(.vertical)
         }
@@ -1016,8 +1025,8 @@ public struct DockableWorkspaceHost<
                 .frame(height: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
                 .frame(height: theme.space.s1_5)
                 .background(isDragging ? theme.color(\.accentSoft) : .clear)
-                .contentShape(Rectangle())
                 .frame(maxWidth: .infinity)
+                .splitterGrabArea(reach: 5)
                 .onHover { hoveredDivider = $0 ? .bottom : (hoveredDivider == .bottom ? nil : hoveredDivider) }
                 .workshopCursor(.resizeUpDown)
             .gesture(
@@ -1044,6 +1053,7 @@ public struct DockableWorkspaceHost<
             .accessibilityAdjustableAction { direction in
                 onResize(currentHeight + (direction == .increment ? theme.space.s4 : -theme.space.s4))
             }
+            .zIndex(1)
         } else {
             Hairline(.horizontal)
         }
