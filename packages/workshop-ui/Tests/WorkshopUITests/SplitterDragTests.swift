@@ -46,7 +46,8 @@ struct SplitterDragTests {
         }
     }
 
-    private func drag(_ view: some View, width: CGFloat = 1_400, from start: CGFloat, through stops: [CGFloat]) async throws {
+    /// Runs without a pause for other tests. The app has one mouse, so a click from another suite would end the drag, and the other way round.
+    private func drag(_ view: some View, width: CGFloat = 1_400, from start: CGFloat, through stops: [CGFloat]) throws {
         _ = NSApplication.shared
         let bounds = NSRect(x: 0, y: 0, width: width, height: 640)
         let window = NSWindow(contentRect: bounds.offsetBy(dx: -4_000, dy: -4_000), styleMask: .borderless, backing: .buffered, defer: false)
@@ -57,39 +58,39 @@ struct SplitterDragTests {
         window.contentView = root
         window.orderBack(nil)
         root.layoutSubtreeIfNeeded()
-        func send(_ type: NSEvent.EventType, _ x: CGFloat) async throws {
+        func send(_ type: NSEvent.EventType, _ x: CGFloat) throws {
             let event = try #require(NSEvent.mouseEvent(
                 with: type, location: NSPoint(x: x, y: 320), modifierFlags: [], timestamp: 0,
                 windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: type == .leftMouseUp ? 0 : 1))
             NSApp.sendEvent(event)
-            try await Task.sleep(for: .milliseconds(20))
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
             root.layoutSubtreeIfNeeded()
         }
-        try await send(.leftMouseDown, start)
-        for stop in stops { try await send(.leftMouseDragged, stop) }
-        try await send(.leftMouseUp, stops.last ?? start)
+        try send(.leftMouseDown, start)
+        for stop in stops { try send(.leftMouseDragged, stop) }
+        try send(.leftMouseUp, stops.last ?? start)
     }
 
     /// The handle is 8 points wide and starts at 300, so 311 is outside it.
-    @Test(arguments: [304.0, 297, 311]) func aRailFollowsThePointerWithoutShaking(start: Double) async throws {
+    @Test(arguments: [304.0, 297, 311]) func aRailFollowsThePointerWithoutShaking(start: Double) throws {
         let sizes = Sizes()
-        try await drag(Rails(sizes: sizes), from: start, through: stride(from: start + 10, through: start + 200, by: 10).map { $0 })
+        try drag(Rails(sizes: sizes), from: start, through: stride(from: start + 10, through: start + 200, by: 10).map { $0 })
         #expect(sizes.rails.leading.width == 500, "\(sizes.history)")
         #expect(sizes.history == sizes.history.sorted(), "It never jumps back: \(sizes.history)")
     }
 
-    @Test func aRailWiderThanItsRoomMovesAtOnce() async throws {
+    @Test func aRailWiderThanItsRoomMovesAtOnce() throws {
         let sizes = Sizes()
         sizes.rails.leading.resize(to: 3_000)
         sizes.rails.trailing = SideRailState(width: 200, minimumWidth: 200, maximumWidth: 200)
         // 1,400 less 300 for the main view and 200 for the other rail leaves 900 on screen.
-        try await drag(Rails(sizes: sizes), from: 904, through: [894, 804])
+        try drag(Rails(sizes: sizes), from: 904, through: [894, 804])
         #expect(sizes.rails.leading.width == 800, "\(sizes.history)")
     }
 
-    @Test func aWideDockDoesNotPushTheOtherOneAway() async throws {
+    @Test func aWideDockDoesNotPushTheOtherOneAway() throws {
         let sizes = Sizes()
-        try await drag(Docks(sizes: sizes), width: 1_500, from: 422, through: [600, 900, 1_300])
+        try drag(Docks(sizes: sizes), width: 1_500, from: 422, through: [600, 900, 1_300])
         let host = DockableWorkspaceHost(
             leadingWidth: sizes.dock, trailingWidth: 420, onRevealSide: { _ in }, onResizeLeading: { _ in }, onResizeTrailing: { _ in },
             main: { EmptyView() }, leading: { EmptyView() }, trailing: { EmptyView() }, bottom: { EmptyView() })
