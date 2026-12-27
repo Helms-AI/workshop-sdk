@@ -59,7 +59,7 @@ struct SplitterDragTests {
         root.layoutSubtreeIfNeeded()
         func send(_ type: NSEvent.EventType, _ x: CGFloat) async throws {
             let event = try #require(NSEvent.mouseEvent(
-                with: type, location: NSPoint(x: x, y: 320), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                with: type, location: NSPoint(x: x, y: 320), modifierFlags: [], timestamp: 0,
                 windowNumber: window.windowNumber, context: nil, eventNumber: 1, clickCount: 1, pressure: type == .leftMouseUp ? 0 : 1))
             NSApp.sendEvent(event)
             try await Task.sleep(for: .milliseconds(20))
