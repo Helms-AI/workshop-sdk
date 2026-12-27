@@ -89,7 +89,7 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
                             railPane(edge: .leading, title: leadingTitle, isOverlay: false, content: leading)
                                 .frame(width: docked.leading)
                                 .clipped()
-                            railResizeHandle(edge: .leading, title: leadingTitle)
+                            railResizeHandle(edge: .leading, title: leadingTitle, shownWidth: docked.leading)
                         }
 
                         main()
@@ -106,7 +106,7 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
                             )
 
                         if case .docked = layout.trailing.presentation, docked.trailing > 0 {
-                            railResizeHandle(edge: .trailing, title: trailingTitle)
+                            railResizeHandle(edge: .trailing, title: trailingTitle, shownWidth: docked.trailing)
                             railPane(edge: .trailing, title: trailingTitle, isOverlay: false, content: trailing)
                                 .frame(width: docked.trailing)
                                 .clipped()
@@ -119,7 +119,7 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
                             railPane(edge: .leading, title: leadingTitle, isOverlay: true, content: leading)
                                 .frame(width: min(width, overlayCapLeading))
                                 .clipped()
-                            railResizeHandle(edge: .leading, title: leadingTitle)
+                            railResizeHandle(edge: .leading, title: leadingTitle, shownWidth: min(width, overlayCapLeading))
                             Spacer(minLength: 0)
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -129,7 +129,7 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
                     if case .overlay(let width) = layout.trailing.presentation {
                         HStack(spacing: 0) {
                             Spacer(minLength: 0)
-                            railResizeHandle(edge: .trailing, title: trailingTitle)
+                            railResizeHandle(edge: .trailing, title: trailingTitle, shownWidth: min(width, overlayCapTrailing))
                             railPane(edge: .trailing, title: trailingTitle, isOverlay: true, content: trailing)
                                 .frame(width: min(width, overlayCapTrailing))
                                 .clipped()
@@ -260,7 +260,8 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
 
     // MARK: - Resize Handle
 
-    private func railResizeHandle(edge: SideRailEdge, title: String) -> some View {
+    /// - Parameter shownWidth: The width on screen. The saved width can be larger than the window allows.
+    private func railResizeHandle(edge: SideRailEdge, title: String, shownWidth: Double) -> some View {
         let isDragging = edge == .leading ? leadingDragStart != nil : trailingDragStart != nil
         let isHovered = edge == .leading ? hoveringLeadingResize : hoveringTrailingResize
 
@@ -270,10 +271,11 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
             .frame(width: isDragging ? 2.5 : (isHovered ? 2 : Metrics.hairline))
             .frame(width: max(theme.space.s2, 8))
             .background(isDragging ? theme.color(\.accentSoft) : .clear)
-            .contentShape(Rectangle())
         .frame(maxHeight: .infinity)
+        .splitterGrabArea()
         .gesture(
-            DragGesture(minimumDistance: 1)
+            // The handle moves with the drag, so its own coordinates would make the rail shake.
+            DragGesture(minimumDistance: 1, coordinateSpace: .global)
                 .onChanged { value in
                     let start: Double
                     switch edge {
@@ -281,14 +283,14 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
                         if let existing = leadingDragStart {
                             start = existing
                         } else {
-                            start = layout.leading.width
+                            start = shownWidth
                             leadingDragStart = start
                         }
                     case .trailing:
                         if let existing = trailingDragStart {
                             start = existing
                         } else {
-                            start = layout.trailing.width
+                            start = shownWidth
                             trailingDragStart = start
                         }
                     }
@@ -327,6 +329,7 @@ public struct SideRailShell<Leading: View, Main: View, Trailing: View>: Inspecta
             }
             layout[edge].step(by: delta)
         }
+        .zIndex(1)
     }
 }
 
