@@ -10719,6 +10719,9 @@ WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableColumnSpec conformsTo Swift.Eq
 WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableColumnSpec conformsTo Swift.Identifiable
 WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableColumnSpec conformsTo Swift.Sendable
 WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableColumnSpec conformsTo Swift.SendableMetatype
+WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableInlineSizing conformsTo Swift.Equatable
+WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableInlineSizing conformsTo Swift.Sendable
+WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableInlineSizing conformsTo Swift.SendableMetatype
 WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableModel conformsTo Swift.Decodable
 WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableModel conformsTo Swift.Encodable
 WorkshopPanelsV4 | WorkshopPanelsV4.PanelDataTableModel conformsTo Swift.Equatable
@@ -11135,6 +11138,7 @@ WorkshopPanelsV4.GenerativeCanvasPolicy.maxHeight | static let maxHeight: CGFloa
 WorkshopPanelsV4.GenerativeCanvasPolicy.messageHandlerName | static let messageHandlerName: String
 WorkshopPanelsV4.GenerativeCanvasPolicy.minHeight | static let minHeight: CGFloat
 WorkshopPanelsV4.GenerativeCanvasPolicy.parseCommandPayload(_:pluginID:surfaceID:ownerPluginID:enforceConfirmForThirdParty:) | static func parseCommandPayload(_ rawBody: Any, pluginID: String, surfaceID: String, ownerPluginID: String? = nil, enforceConfirmForThirdParty: Bool = false) -> (trigger: PanelCommandTrigger, arguments: [String : PolyglotJSONValue])?
+WorkshopPanelsV4.GenerativeCanvasPolicy.parseRawResizeHeight(_:) | static func parseRawResizeHeight(_ rawBody: Any) -> CGFloat?
 WorkshopPanelsV4.GenerativeCanvasPolicy.parseReplyPayload(_:surfaceID:blockID:sourceThreadID:) | static func parseReplyPayload(_ rawBody: Any, surfaceID: String, blockID: String? = nil, sourceThreadID: String? = nil) -> PanelStructuredReply?
 WorkshopPanelsV4.GenerativeCanvasPolicy.parseResizeHeight(_:) | static func parseResizeHeight(_ rawBody: Any) -> CGFloat?
 WorkshopPanelsV4.GenerativeCanvasPolicy.parseStatePatchPayload(_:) | static func parseStatePatchPayload(_ rawBody: Any) -> [String : PolyglotJSONValue]?
@@ -11160,6 +11164,8 @@ WorkshopPanelsV4.GenerativeCanvasSurfaceView.replyDispatcher | @MainActor let re
 WorkshopPanelsV4.GenerativeCanvasSurfaceView.sourceThreadID | @MainActor let sourceThreadID: String?
 WorkshopPanelsV4.GenerativeCanvasSurfaceView.surfaceID | @MainActor let surfaceID: String
 WorkshopPanelsV4.GenerativeCanvasSurfaceView.title | @MainActor let title: String?
+WorkshopPanelsV4.GenerativeCanvasWheelPolicy | enum GenerativeCanvasWheelPolicy
+WorkshopPanelsV4.GenerativeCanvasWheelPolicy.forwardsToTranscript(contentHeight:deltaX:deltaY:) | static func forwardsToTranscript(contentHeight: CGFloat, deltaX: CGFloat, deltaY: CGFloat) -> Bool
 WorkshopPanelsV4.GenerativeSurfaceChromeBar | @MainActor struct GenerativeSurfaceChromeBar<TrailingSlot> where TrailingSlot : View
 WorkshopPanelsV4.GenerativeSurfaceChromeBar.actions | @MainActor let actions: GenerativeSurfacePromotionCallbacks?
 WorkshopPanelsV4.GenerativeSurfaceChromeBar.componentBody | @MainActor var componentBody: some View { get }
@@ -11818,6 +11824,14 @@ WorkshopPanelsV4.PanelDataTableColumnSpec.minWidth | let minWidth: Int
 WorkshopPanelsV4.PanelDataTableColumnSpec.priority | let priority: Int
 WorkshopPanelsV4.PanelDataTableColumnSpec.sortable | let sortable: Bool
 WorkshopPanelsV4.PanelDataTableColumnSpec.title | let title: String
+WorkshopPanelsV4.PanelDataTableInlineSizing | struct PanelDataTableInlineSizing
+WorkshopPanelsV4.PanelDataTableInlineSizing.footerHeight | let footerHeight: Double
+WorkshopPanelsV4.PanelDataTableInlineSizing.hairline | let hairline: Double
+WorkshopPanelsV4.PanelDataTableInlineSizing.headerHeight | let headerHeight: Double
+WorkshopPanelsV4.PanelDataTableInlineSizing.idealHeight(rowCount:) | func idealHeight(rowCount: Int) -> Double
+WorkshopPanelsV4.PanelDataTableInlineSizing.init(rowHeight:headerHeight:hairline:footerHeight:maximumRows:) | init(rowHeight: Double = 36, headerHeight: Double, hairline: Double, footerHeight: Double = 40, maximumRows: Int = 8)
+WorkshopPanelsV4.PanelDataTableInlineSizing.maximumRows | let maximumRows: Int
+WorkshopPanelsV4.PanelDataTableInlineSizing.rowHeight | let rowHeight: Double
 WorkshopPanelsV4.PanelDataTableModel | struct PanelDataTableModel
 WorkshopPanelsV4.PanelDataTableModel.columns | let columns: [PanelDataTableColumnSpec]
 WorkshopPanelsV4.PanelDataTableModel.emptyMessage | let emptyMessage: String?

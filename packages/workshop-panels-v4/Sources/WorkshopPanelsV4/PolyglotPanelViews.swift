@@ -244,6 +244,37 @@ public struct PanelMetricCardView: InspectableComponent {
 
 // MARK: - 2. DataTable (Organism)
 
+/// The height that a table asks for when nothing bounds it, as in a scrolling transcript.
+///
+/// `DataTable` fits its page to the height it gets. Without this, it got a fixed 160 points in a transcript:
+/// three rows and a page bar, whatever the table held. Now a short table shows every row, and a long one
+/// always takes the same height, so the reader's place in the transcript never moves when its page changes.
+public struct PanelDataTableInlineSizing: Equatable, Sendable {
+    public let rowHeight: Double
+    public let headerHeight: Double
+    public let hairline: Double
+    public let footerHeight: Double
+    /// The most rows on one page before the table pages.
+    public let maximumRows: Int
+
+    public init(rowHeight: Double = 36, headerHeight: Double, hairline: Double, footerHeight: Double = 40, maximumRows: Int = 8) {
+        self.rowHeight = max(24, rowHeight)
+        self.headerHeight = max(0, headerHeight)
+        self.hairline = max(0, hairline)
+        self.footerHeight = max(0, footerHeight)
+        self.maximumRows = max(1, maximumRows)
+    }
+
+    /// The header, the rows of the first page with their dividers, and the page bar when the table pages.
+    public func idealHeight(rowCount: Int) -> Double {
+        // An empty table shows a message where its rows would be.
+        guard rowCount > 0 else { return headerHeight + rowHeight * 2 }
+        let shown = min(rowCount, maximumRows)
+        let rows = Double(shown) * (rowHeight + hairline)
+        return headerHeight + rows + (rowCount > maximumRows ? footerHeight : 0)
+    }
+}
+
 public struct PanelDataTableView: InspectableComponent {
     @Environment(\.workshopTheme) private var theme
 
@@ -372,6 +403,8 @@ public struct PanelDataTableView: InspectableComponent {
     }
 
     public var componentBody: some View {
+        // Decoded once per update: the rows feed both the table and its height.
+        let rows = resolvedRows
         VStack(alignment: .leading, spacing: theme.space.s2) {
             if let title = model.title, !title.isEmpty {
                 HStack(spacing: theme.space.s2) {
@@ -390,7 +423,7 @@ public struct PanelDataTableView: InspectableComponent {
             }
 
             DataTable(
-                rows: resolvedRows,
+                rows: rows,
                 columns: tableColumns,
                 selectedID: selectedID,
                 itemLabel: model.title?.lowercased() ?? "items",
@@ -400,8 +433,14 @@ public struct PanelDataTableView: InspectableComponent {
                     onSelectRow?(row.id)
                 }
             )
-            .frame(minHeight: 160)
+            // A bounded panel still fills its space. Only an unbounded one, like the transcript, takes the ideal height.
+            .frame(minHeight: min(160, inlineHeight(rows.count)), idealHeight: inlineHeight(rows.count))
         }
+    }
+
+    private func inlineHeight(_ rowCount: Int) -> Double {
+        PanelDataTableInlineSizing(headerHeight: theme.size.controlSm + Metrics.hairline, hairline: Metrics.hairline)
+            .idealHeight(rowCount: rowCount)
     }
 }
 
