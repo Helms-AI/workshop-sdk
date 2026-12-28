@@ -83,6 +83,11 @@ public enum GenerativeCanvasPolicy: Sendable {
 
     /// Parses a `{ kind: "resize", height: <number> }` bridge payload and clamps to `120...720pt`.
     public static func parseResizeHeight(_ rawBody: Any) -> CGFloat? {
+        parseRawResizeHeight(rawBody).map(clampedHeight)
+    }
+
+    /// The content height that a resize payload reports, before clamping. Above `maxHeight`, the canvas scrolls itself.
+    public static func parseRawResizeHeight(_ rawBody: Any) -> CGFloat? {
         guard let dict = rawBody as? [String: Any],
               (dict["kind"] as? String) == "resize" else {
             return nil
@@ -100,7 +105,7 @@ public enum GenerativeCanvasPolicy: Sendable {
         guard let height = numericHeight, height.isFinite, height > 0 else {
             return nil
         }
-        return clampedHeight(CGFloat(height))
+        return CGFloat(height)
     }
 
     /// Returns the CSS custom property map for a `ThemeTokens` palette.
@@ -470,6 +475,18 @@ public enum GenerativeCanvasPolicy: Sendable {
     }
 }
 
+/// Who scrolls when the pointer is over a canvas in a scrolling transcript.
+///
+/// A canvas grows to its content, up to `GenerativeCanvasPolicy.maxHeight`. Until then it has nothing to
+/// scroll, and a web view that kept the wheel would stop the transcript under the pointer. So it passes
+/// vertical moves on, and keeps them only when its own content is taller than its frame, or the move is sideways.
+public enum GenerativeCanvasWheelPolicy {
+    public static func forwardsToTranscript(contentHeight: CGFloat, deltaX: CGFloat, deltaY: CGFloat) -> Bool {
+        guard abs(deltaY) >= abs(deltaX) else { return false }
+        return contentHeight <= GenerativeCanvasPolicy.maxHeight
+    }
+}
+
 /// Tier-2 lazy viewport-mounted, network-denied `WKWebView` surface (`@helms-ai/generative-canvas@1`).
 /// Renders a purposeful static poster when offscreen or blocked; mounts live WebKit only while visible,
 /// resizes dynamically via `ResizeObserver`, and updates all 4 Workshop themes live without reloading DOM.
@@ -834,6 +851,22 @@ public struct GenerativeCanvasSurfaceView: InspectableComponent {
     }
 }
 
+/// A canvas web view that passes the wheel on while it has nothing of its own to scroll.
+internal final class TranscriptCanvasWebView: WKWebView {
+    weak var coordinator: SandboxedCanvasWebViewRepresentable.Coordinator?
+
+    override func scrollWheel(with event: NSEvent) {
+        let contentHeight = coordinator?.contentHeight ?? 0
+        if GenerativeCanvasWheelPolicy.forwardsToTranscript(
+            contentHeight: contentHeight, deltaX: event.scrollingDeltaX, deltaY: event.scrollingDeltaY
+        ), let target = enclosingScrollView ?? nextResponder {
+            target.scrollWheel(with: event)
+        } else {
+            super.scrollWheel(with: event)
+        }
+    }
+}
+
 internal struct SandboxedCanvasWebViewRepresentable: NSViewRepresentable {
     let rawHTML: String
     let theme: ThemeTokens
@@ -867,6 +900,8 @@ internal struct SandboxedCanvasWebViewRepresentable: NSViewRepresentable {
         var projectionStore: PanelProjectionStore
         var onSnapshotCaptured: (NSImage?) -> Void
         var onResize: (CGFloat) -> Void
+        /// The content height that the document last reported, before clamping.
+        var contentHeight: CGFloat = 0
         var onCommandResult: (PanelCommandExecutionResult, PanelCommandTrigger, [String: PolyglotJSONValue]) -> Void
         var onReplyResult: (PanelReplyDeliveryResult, String) -> Void
 
@@ -957,8 +992,9 @@ internal struct SandboxedCanvasWebViewRepresentable: NSViewRepresentable {
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.name == GenerativeCanvasPolicy.messageHandlerName else { return }
-            if let resizedHeight = GenerativeCanvasPolicy.parseResizeHeight(message.body) {
-                onResize(resizedHeight)
+            if let rawHeight = GenerativeCanvasPolicy.parseRawResizeHeight(message.body) {
+                contentHeight = rawHeight
+                onResize(GenerativeCanvasPolicy.clampedHeight(rawHeight))
                 return
             }
             if GenerativeCanvasPolicy.handleStatePatchPayload(message.body, store: projectionStore) {
@@ -1026,7 +1062,8 @@ internal struct SandboxedCanvasWebViewRepresentable: NSViewRepresentable {
         config.websiteDataStore = .nonPersistent()
         config.userContentController = controller
         config.preferences.isElementFullscreenEnabled = false
-        let webView = WKWebView(frame: .zero, configuration: config)
+        let webView = TranscriptCanvasWebView(frame: .zero, configuration: config)
+        webView.coordinator = context.coordinator
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.setValue(false, forKey: "drawsBackground")
