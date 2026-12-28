@@ -23,7 +23,7 @@ scope=${1:-all}
 if [[ "$scope" == all || "$scope" == libraries || "$scope" == views ]]; then
   while read -r name; do
     case "$name" in
-      workshop-ui|workshop-panels) group=views ;;
+      workshop-ui|workshop-panels|workshop-panels-v4) group=views ;;
       *) group=libraries ;;
     esac
     if [[ "$scope" == all || "$scope" == "$group" ]]; then
