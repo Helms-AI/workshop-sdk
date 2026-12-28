@@ -16,7 +16,7 @@ class GeneratedReleaseTests(unittest.TestCase):
         manifest = Path("Package.swift")
         self.assertTrue(manifest.is_file())
         for product in ("UIBase", "WorkshopTheme", "SPIKernel", "WorkshopContracts", "WorkshopUI",
-                        "WorkshopPanels", "WorkshopKit", "WorkshopMCP"):
+                        "WorkshopPanels", "WorkshopPanelsV4", "WorkshopKit", "WorkshopMCP"):
             self.assertIn(f'.library(name: "{product}", targets: ["{product}"])', manifest.read_text())
 
 from dataclasses import replace

@@ -1,5 +1,5 @@
 {
-  "version": "0.10.29",
+  "version": "0.10.30",
   "abiEpoch": 2,
   "swift": "6.0",
   "macOS": 14,
@@ -10,6 +10,7 @@
     {"name":"WorkshopContracts","package":"workshop-contracts","dependencies":["WorkshopTheme"]},
     {"name":"WorkshopUI","package":"workshop-ui","dependencies":["UIBase","WorkshopTheme"]},
     {"name":"WorkshopPanels","package":"workshop-panels","dependencies":["UIBase","WorkshopTheme","WorkshopUI","WorkshopContracts"]},
+    {"name":"WorkshopPanelsV4","package":"workshop-panels-v4","dependencies":["UIBase","WorkshopTheme","WorkshopUI","WorkshopContracts","WorkshopPanels"]},
     {"name":"WorkshopKit","package":"workshop-kit","dependencies":["WorkshopContracts","WorkshopTheme"]},
     {"name":"WorkshopMCP","package":"workshop-kit","dependencies":[]},
     {"name":"WorkshopManifest","package":"workshop-manifest","dependencies":[],"fixtures":true,"executable":"workshop-manifest","cli":"ManifestCLI"},
@@ -17,6 +18,6 @@
   ],
   "sharedModules": [
     "UIBase", "WorkshopTheme", "SPIKernel", "WorkshopContracts", "WorkshopUI",
-    "WorkshopPanels", "WorkshopKit", "WorkshopManifest", "WorkshopBindings"
+    "WorkshopPanels", "WorkshopPanelsV4", "WorkshopKit", "WorkshopManifest", "WorkshopBindings"
   ]
 }
